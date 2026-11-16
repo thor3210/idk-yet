@@ -1,0 +1,35 @@
+# Bronnen voor de weekly digest
+# ------------------------------------------------------------
+# Eén bron per regel. Twee soorten:
+#   Naam | https://link-naar-rss-feed
+#   news: zoekwoorden          -> zoekt automatisch in Google News (laatste 7 dagen)
+#
+# Regels die met # beginnen worden genegeerd.
+# Werkt een feed niet? Geen probleem, het script slaat hem gewoon over.
+
+# --- Tech & nieuwe producten ---
+TechCrunch | https://techcrunch.com/feed/
+The Verge | https://www.theverge.com/rss/index.xml
+Ars Technica | https://feeds.arstechnica.com/arstechnica/index
+Wired | https://www.wired.com/feed/rss
+OpenAI News | https://openai.com/news/rss.xml
+Google Blog | https://blog.google/rss/
+Hacker News (populair) | https://hnrss.org/frontpage?points=300
+Tweakers | https://tweakers.net/feeds/nieuws.xml
+
+# --- Regelgeving (EU) ---
+Euractiv Tech | https://www.euractiv.com/sections/digital/feed/
+
+# --- Gerichte zoekopdrachten (Google News) ---
+news: AI shopping assistant ChatGPT
+news: Reddit Answers reviews
+news: AI product reviews consumers
+news: consumer organisation AI
+news: EU AI Act
+news: Digital Services Act consumers
+news: Digital Fairness Act
+news: fake reviews regulation
+news: price comparison AI search
+news: consumer protection EU new rules
+news: BEUC
+news: Euroconsumers
