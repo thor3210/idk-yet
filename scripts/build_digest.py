@@ -678,8 +678,12 @@ Hieronder staan Reddit-posts uit Belgische subreddits van de voorbije week.
 TAAK 1: Herken welke posts een CONSUMENTENVRAAG of KLACHT zijn (aankopen, prijzen, contracten, levering,
 huur, energie, telecom, bank, verzekering, oplichting, productkeuze, rechten als consument...).
 Gewone nieuws-, politiek- of meme-posts tellen NIET.
-Geef per consumentenpost: id, thema (een van: {themes}) en of Testaankoop al een antwoord heeft (1/0),
-op basis van deze lijst met wat we al hebben:
+Geef per consumentenpost: id, thema (een van: {themes}) en "have": true of false.
+"have" is TRUE zodra het onderwerp van de vraag past bij EEN regel uit onderstaande lijst
+(een test, vergelijker, gids, dossier, juridisch advies of het klachtenplatform). Wees ruim:
+een vraag over een energiecontract, telecomprijs, bankkosten, huurwaarborg of een toestel
+heeft bijna altijd een antwoord. Alleen als niets in de lijst past, is "have" false.
+Wat we al hebben:
 {answers}
 
 TAAK 2: Kies de {rs['top_questions']} consumentenvragen die het interessantst zijn voor Testaankoop
@@ -696,7 +700,7 @@ Zijn er geen relevante vermeldingen, geef dan nullen en lege teksten.
 
 Antwoord ALLEEN met JSON:
 {{
-  "consumer": [[<id>, "<thema>", <1 of 0>], ...],
+  "consumer": [{{"id": <id>, "theme": "<thema>", "have": true/false}}, ...],
   "top": [{{"id": <id>, "theme": "<thema>", "have": true/false,
            "what": {{"nl": "...", "fr": "...", "en": "..."}},
            "action": {{"nl": "...", "fr": "...", "en": "..."}}}}],
@@ -746,6 +750,10 @@ def run_reddit(settings: dict, now: dt.datetime) -> None:
         return
     posts.sort(key=lambda p: (p["score"] or 0) + 2 * (p["comments"] or 0), reverse=True)
     posts = posts[: rs["max_posts_for_ai"]]
+    us = re.compile(r"test[\s-]?aankoop|test[\s-]?achats", re.I)
+    for p in posts:  # ook vermeldingen in de gevolgde subreddits meetellen
+        if us.search(p["title"] + " " + p["snippet"]) and p["id"] not in {m["id"] for m in mentions}:
+            mentions.append(p)
     week_ago = (now - dt.timedelta(days=7)).astimezone(dt.timezone.utc).isoformat()
     m7 = [m for m in mentions if m["created"] >= week_ago]
 
@@ -754,14 +762,30 @@ def run_reddit(settings: dict, now: dt.datetime) -> None:
     data = {"date": now.date().isoformat(), "generated_at": now.isoformat(timespec="minutes"),
             "subs": ok_subs, "n_posts": len(posts), "mentions_7": len(m7), "mentions_30": len(mentions)}
     if ai:
-        consumer = []
+        def truthy(v) -> int:
+            return 1 if str(v).strip().lower() in ("1", "true", "yes", "ja", "y") else 0
+
+        cmap: dict[int, list] = {}
         for row in ai.get("consumer", []):
             try:
-                i, th, have = int(row[0]), str(row[1]), int(row[2])
+                if isinstance(row, dict):
+                    i, th, have = int(row["id"]), str(row.get("theme", "other")), truthy(row.get("have"))
+                else:
+                    i, th, have = int(row[0]), str(row[1]), truthy(row[2] if len(row) > 2 else 0)
                 if 0 <= i < len(posts):
-                    consumer.append((i, th if th in themes else "other", 1 if have else 0))
-            except (ValueError, IndexError, TypeError):
+                    cmap[i] = [th if th in themes else "other", have]
+            except (ValueError, IndexError, TypeError, KeyError):
                 continue
+        # de topvragen zijn grondiger bekeken: die winnen bij twijfel
+        for t in ai.get("top", []):
+            try:
+                i = int(t["id"])
+            except (KeyError, ValueError, TypeError):
+                continue
+            if 0 <= i < len(posts):
+                th = t.get("theme") if t.get("theme") in themes else cmap.get(i, ["other"])[0]
+                cmap[i] = [th, truthy(t.get("have"))]
+        consumer = [(i, th, h) for i, (th, h) in cmap.items()]
         tcount: dict[str, int] = {}
         for _, th, _ in consumer:
             tcount[th] = tcount.get(th, 0) + 1
@@ -773,7 +797,7 @@ def run_reddit(settings: dict, now: dt.datetime) -> None:
                 continue
             th = t.get("theme") if t.get("theme") in themes else "other"
             top.append({**{k: p[k] for k in ("sub", "title", "url", "score", "comments", "created")},
-                        "theme": th, "have": bool(t.get("have")),
+                        "theme": th, "have": bool(truthy(t.get("have"))),
                         "what": tri(t.get("what")), "action": tri(t.get("action"))})
         m = ai.get("mentions") or {}
         data.update({"questions": len(consumer), "answered": sum(h for _, _, h in consumer),
