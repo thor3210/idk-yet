@@ -1,6 +1,6 @@
 {
   "date": "2026-11-16",
-  "generated_at": "2026-11-16T13:27+01:00",
+  "generated_at": "2026-11-16T13:43+01:00",
   "subs": [
     "belgium",
     "BEFire",
@@ -12,81 +12,22 @@
   "n_posts": 249,
   "mentions_7": 0,
   "mentions_30": 0,
-  "questions": 29,
-  "answered": 4,
+  "questions": 37,
+  "answered": 0,
   "themes": {
-    "scams": 2,
-    "products": 7,
+    "scams": 1,
+    "products": 8,
     "telecom": 3,
     "energy": 4,
-    "banking": 5,
-    "other": 3,
+    "banking": 6,
+    "other": 4,
+    "food": 2,
     "health": 1,
-    "housing": 2,
-    "mobility": 1,
-    "parcels": 1
+    "housing": 3,
+    "mobility": 3,
+    "travel": 2
   },
   "top": [
-    {
-      "sub": "belgium",
-      "title": "Consumenten advies",
-      "url": "https://www.reddit.com/r/belgium/comments/1xruusn/consumenten_advies/",
-      "score": null,
-      "comments": null,
-      "created": "2026-11-09T15:38:14+00:00",
-      "theme": "mobility",
-      "have": true,
-      "what": {
-        "nl": "Juridisch advies en voorbeeldbrieven voor geschillen bij aankoop van een tweedehands- of nieuwe wagen",
-        "fr": "Conseils juridiques et modèles de lettres pour les litiges liés à l'achat d'une voiture neuve ou d'occasion",
-        "en": "Legal advice and template letters for disputes regarding the purchase of a new or used car"
-      },
-      "action": {
-        "nl": "Juridisch team inschakelen voor reactie",
-        "fr": "Saisir l'équipe juridique",
-        "en": "Involve legal team for response"
-      }
-    },
-    {
-      "sub": "belgium",
-      "title": "Achteraf betalen wordt krediet: dit verandert er vanaf 20 november voor Klarna, Riverty en co",
-      "url": "https://www.reddit.com/r/belgium/comments/1xsrvhc/achteraf_betalen_wordt_krediet_dit_verandert_er/",
-      "score": null,
-      "comments": null,
-      "created": "2026-11-10T16:46:56+00:00",
-      "theme": "scams",
-      "have": true,
-      "what": {
-        "nl": "Gids over de risico's en wettelijke wijzigingen rond achteraf betalen en kredieten",
-        "fr": "Guide sur les risques et les modifications légales concernant le paiement différé et le crédit",
-        "en": "Guide on the risks and legal changes regarding buy-now-pay-later and credit services"
-      },
-      "action": {
-        "nl": "Link naar onze gids delen",
-        "fr": "Partager le lien vers notre guide",
-        "en": "Share link to our guide"
-      }
-    },
-    {
-      "sub": "brussels",
-      "title": "Hiring own expert at move out",
-      "url": "https://www.reddit.com/r/brussels/comments/1xwuu36/hiring_own_expert_at_move_out/",
-      "score": null,
-      "comments": null,
-      "created": "2026-11-15T12:56:38+00:00",
-      "theme": "housing",
-      "have": true,
-      "what": {
-        "nl": "Juridisch advies voor leden rond huurwaarborg en conflicten met de verhuurder",
-        "fr": "Conseils juridiques pour les membres concernant la garantie locative et les conflits avec le propriétaire",
-        "en": "Legal advice for members regarding rental deposits and landlord disputes"
-      },
-      "action": {
-        "nl": "Advies over huurwaarborg posten",
-        "fr": "Publier des conseils sur la garantie locative",
-        "en": "Post advice on rental guarantee"
-      }
-    },
     {
       "sub": "belgium",
       "title": "Nettarieven voor stroom dreigen volgend jaar weer te stijgen",
@@ -97,34 +38,14 @@
       "theme": "energy",
       "have": true,
       "what": {
-        "nl": "Energievergelijker en analyses over de evolutie van nettarieven en energiekosten",
-        "fr": "Comparateur d'énergie et analyses sur l'évolution des tarifs de réseau et des coûts énergétiques",
-        "en": "Energy comparator and analyses on the evolution of network tariffs and energy costs"
+        "nl": "Artikel over stijgende nettarieven en tips om energiekosten te beheersen",
+        "fr": "Article sur la hausse des tarifs de réseau et conseils pour maîtriser les coûts énergétiques",
+        "en": "Article on rising grid tariffs and tips to control energy costs"
       },
       "action": {
-        "nl": "Onze energievergelijker aanbevelen",
-        "fr": "Recommander notre comparateur d'énergie",
-        "en": "Recommend our energy comparator"
-      }
-    },
-    {
-      "sub": "belgium",
-      "title": "Verbruik warmtepomp",
-      "url": "https://www.reddit.com/r/belgium/comments/1xsiiu7/verbruik_warmtepomp/",
-      "score": null,
-      "comments": null,
-      "created": "2026-11-10T09:26:23+00:00",
-      "theme": "energy",
-      "have": false,
-      "what": {
-        "nl": "Geen specifieke test of verbruiksgids voor specifieke warmtepompen en verwarmingsfouten",
-        "fr": "Pas de test spécifique ni de guide de consommation pour les pompes à chaleur et erreurs de chauffage",
-        "en": "No specific test or consumption guide for specific heat pumps and heating issues"
-      },
-      "action": {
-        "nl": "Vraag doorsturen naar energieteam",
-        "fr": "Transmettre la question à l'équipe énergie",
-        "en": "Forward question to energy team"
+        "nl": "Artikel delen met energietips",
+        "fr": "Partager l'article avec des conseils",
+        "en": "Share article with energy tips"
       }
     },
     {
@@ -137,54 +58,134 @@
       "theme": "telecom",
       "have": true,
       "what": {
-        "nl": "Telecom-vergelijker en acties rond klantentrouw en tarieven bij providers",
-        "fr": "Comparateur telecom et actions sur la fidélité des clients et les tarifs des opérateurs",
-        "en": "Telecom comparator and actions regarding customer loyalty and provider rates"
+        "nl": "Telecomvergelijker en gids over abonnementsvoorwaarden voor trouwe klanten",
+        "fr": "Comparateur télécom et guide sur les conditions d'abonnement",
+        "en": "Telecom comparator and guide on subscription conditions"
       },
       "action": {
-        "nl": "Link naar telecomvergelijker delen",
-        "fr": "Partager le lien vers le comparateur telecom",
-        "en": "Share link to telecom comparator"
+        "nl": "Link naar telecomvergelijker plaatsen",
+        "fr": "Partager le comparateur télécom",
+        "en": "Post link to telecom comparator"
       }
     },
     {
       "sub": "belgium",
-      "title": "Capaciteitstarief Minimum 2,5 kW",
-      "url": "https://www.reddit.com/r/belgium/comments/1xt1owx/capaciteitstarief_minimum_25_kw/",
+      "title": "Wat vinden jullie van deze airco offerte",
+      "url": "https://www.reddit.com/r/belgium/comments/1xrrzmp/wat_vinden_jullie_van_deze_airco_offerte/",
       "score": null,
       "comments": null,
-      "created": "2026-11-10T23:09:52+00:00",
-      "theme": "energy",
+      "created": "2026-11-09T13:43:37+00:00",
+      "theme": "products",
+      "have": true,
+      "what": {
+        "nl": "Test van airco's en koopgids met prijsrichtlijnen voor installatie",
+        "fr": "Test de climatiseurs et guide d'achat avec prix indicatifs",
+        "en": "Air conditioner test and buying guide with price benchmarks"
+      },
+      "action": {
+        "nl": "Koopgids en testresultaten delen",
+        "fr": "Partager le guide d'achat",
+        "en": "Share buying guide and test results"
+      }
+    },
+    {
+      "sub": "belgium",
+      "title": "Consumenten advies",
+      "url": "https://www.reddit.com/r/belgium/comments/1xruusn/consumenten_advies/",
+      "score": null,
+      "comments": null,
+      "created": "2026-11-09T15:38:14+00:00",
+      "theme": "mobility",
       "have": false,
       "what": {
-        "nl": "Geen gedetailleerde juridische of praktische uitleg over de minimumtoepassing van het capaciteitstarief",
-        "fr": "Pas d'explication juridique ou pratique détaillée sur l'application minimale du tarif capacitaire",
-        "en": "No detailed legal or practical explanation on the minimum application of capacity tariffs"
+        "nl": "Geen juridisch advies over tweedehands autoaankoop en verborgen gebreken",
+        "fr": "Pas de conseils juridiques sur l'achat de voitures d'occasion",
+        "en": "No legal advice on used car purchases and hidden defects"
       },
       "action": {
-        "nl": "Uitleg capaciteitstarief voorstellen",
-        "fr": "Proposer des explications sur le tarif capacitaire",
-        "en": "Propose capacity tariff explanation"
+        "nl": "Juridisch advies voor autokopers posten",
+        "fr": "Publier des conseils juridiques",
+        "en": "Post legal advice for car buyers"
+      }
+    },
+    {
+      "sub": "brussels",
+      "title": "Hiring own expert at move out",
+      "url": "https://www.reddit.com/r/brussels/comments/1xwuu36/hiring_own_expert_at_move_out/",
+      "score": null,
+      "comments": null,
+      "created": "2026-11-15T12:56:38+00:00",
+      "theme": "housing",
+      "have": true,
+      "what": {
+        "nl": "Draaibocht voor huurwaarborg en uittredende plaatsbeschrijving",
+        "fr": "Guide sur la garantie locative et l'état des lieux de sortie",
+        "en": "Guide on rental deposit and move-out inspection"
+      },
+      "action": {
+        "nl": "Rechten bij huurwaarborg uitleggen",
+        "fr": "Expliquer les droits sur la garantie",
+        "en": "Explain rental deposit rights"
       }
     },
     {
       "sub": "belgium",
-      "title": "Iemand hier die al een oplossing heeft voor zijn Kinepolis Movie Club?",
-      "url": "https://www.reddit.com/r/belgium/comments/1xtfa1b/iemand_hier_die_al_een_oplossing_heeft_voor_zijn/",
+      "title": "Why does Belgium still have no deposit system for cans and plastic bottles?",
+      "url": "https://www.reddit.com/r/belgium/comments/1xu51hd/why_does_belgium_still_have_no_deposit_system_for/",
       "score": null,
       "comments": null,
-      "created": "2026-11-11T11:21:06+00:00",
+      "created": "2026-11-12T06:00:41+00:00",
       "theme": "products",
       "have": false,
       "what": {
-        "nl": "Geen specifieke test of platformklacht over de vernieuwde Kinepolis-website en reserveringen",
-        "fr": "Pas de test spécifique ni de plainte sur la plateforme concernant le nouveau site web de Kinepolis",
-        "en": "No specific test or platform complaint regarding the renewed Kinepolis website and bookings"
+        "nl": "Geen standpunt of dossier over statiegeld op blikjes en flesjes in België",
+        "fr": "Pas de dossier sur la consigne des canettes et bouteilles en Belgique",
+        "en": "No dossier on deposit system for cans and bottles in Belgium"
       },
       "action": {
-        "nl": "Klacht registreren op platform",
-        "fr": "Enregistrer la plainte sur la plateforme",
-        "en": "Register complaint on platform"
+        "nl": "Standpunt over statiegeld toelichten",
+        "fr": "Clarifier notre position sur la consigne",
+        "en": "Clarify stance on deposit scheme"
+      }
+    },
+    {
+      "sub": "belgium",
+      "title": "Verbruik warmtepomp",
+      "url": "https://www.reddit.com/r/belgium/comments/1xsiiu7/verbruik_warmtepomp/",
+      "score": null,
+      "comments": null,
+      "created": "2026-11-10T09:26:23+00:00",
+      "theme": "energy",
+      "have": true,
+      "what": {
+        "nl": "Test en adviespagina over warmtepompen en verbruik",
+        "fr": "Test et page de conseils sur les pompes à chaleur",
+        "en": "Test and advice page on heat pumps and consumption"
+      },
+      "action": {
+        "nl": "Tips voor zuinig warmtepompverbruik delen",
+        "fr": "Partager des conseils de consommation",
+        "en": "Share heat pump efficiency tips"
+      }
+    },
+    {
+      "sub": "belgium",
+      "title": "Is er een nieuwe scam aan de gang waar ik geen weet van heb?",
+      "url": "https://www.reddit.com/r/belgium/comments/1xwt8j5/is_er_een_nieuwe_scam_aan_de_gang_waar_ik_geen/",
+      "score": null,
+      "comments": null,
+      "created": "2026-11-15T11:29:26+00:00",
+      "theme": "scams",
+      "have": true,
+      "what": {
+        "nl": "Waarschuwingen en advies over online oplichting en verkoop",
+        "fr": "Mises en garde et conseils sur les arnaques en ligne",
+        "en": "Warnings and advice on online scams and marketplace fraud"
+      },
+      "action": {
+        "nl": "Tips tegen tweedehandsoplichting posten",
+        "fr": "Publier des conseils anti-arnaques",
+        "en": "Post anti-scam tips for marketplace"
       }
     }
   ],
@@ -195,9 +196,9 @@
     "neg": 0
   },
   "summary": {
-    "nl": "Er zijn deze week geen relevante vermeldingen van Testaankoop of Test Achats teruggevonden in de geparseerde berichten.",
-    "fr": "Aucune mention pertinente de Testaankoop ou Test Achats n'a été trouvée dans les messages analysés cette semaine.",
-    "en": "No relevant mentions of Testaankoop or Test Achats were found in the parsed posts this week."
+    "nl": "Er zijn geen relevante vermeldingen van Test Aankoop gevonden in de posts van deze week.",
+    "fr": "Aucune mention pertinente de Test Achats n'a été trouvée dans les publications de cette semaine.",
+    "en": "No relevant mentions of Test Achats were found in this week's posts."
   },
   "quotes": []
 }
