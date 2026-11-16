@@ -1,11 +1,27 @@
 {
-  "tldr": "De Europese Commissie heeft het langverwachte Digital Fairness Act-voorstel gepresenteerd om consumenten te beschermen tegen dark patterns en verslavende app-functies. Tegelijkertijd transformeren techspelers het winkelen met AI-agenten en slimme overzichten uit community-data.",
+  "tldr": {
+    "nl": "De Europese Commissie heeft de langverwachte Digital Fairness Act voorgesteld om consumenten online te beschermen tegen dark patterns en misleidende praktijken. Tegelijkertijd integreren techbedrijven zoals OpenAI en Reddit massaal AI in het online winkel- en zoekproces.",
+    "fr": "La Commission européenne a présenté le Digital Fairness Act pour protéger les consommateurs en ligne contre les interfaces trompeuses. Parallèlement, des géants technologiques intègrent massivement l'IA dans l'achat et la recherche.",
+    "en": "The European Commission has proposed the Digital Fairness Act to protect online consumers against dark patterns and deceptive practices. Meanwhile, tech giants are rapidly integrating AI into shopping and search experiences."
+  },
   "items": [
     {
       "category": "Regelgeving",
-      "headline": "Europese Commissie presenteert Digital Fairness Act",
-      "summary": "De EU heeft het officiële wetsvoorstel voor de Digital Fairness Act ingediend om online consumenten te beschermen tegen dark patterns, abonnementsvallen en verslavende ontwerpen.",
-      "why": "Dit is de belangrijkste consumentenwetgeving van de komende jaren waar Euroconsumers direct op moet inspelen.",
+      "headline": {
+        "nl": "Europese Commissie presenteert Digital Fairness Act",
+        "fr": "La Commission européenne présente le Digital Fairness Act",
+        "en": "European Commission presents Digital Fairness Act"
+      },
+      "summary": {
+        "nl": "De EU heeft het officiële wetsvoorstel ingediend om online consumenten beter te beschermen tegen dark patterns, verslavend design en abonnementsvalstrikken, met boetes tot 6% van de omzet.",
+        "fr": "L'UE a soumis sa proposition officielle pour mieux protéger les consommateurs contre les interfaces trompeuses, les abonnements pièges et les techniques addictives, prévoyant des amendes allant jusqu'à 6% du chiffre d'affaires.",
+        "en": "The EU has tabled its official proposal to protect online consumers against dark patterns, subscription traps, and addictive design, featuring fines up to 6% of turnover."
+      },
+      "why": {
+        "nl": "Dit is de grootste update van de Europese consumentenwetgeving in jaren en raakt direct de kern van onze belangenbehartiging.",
+        "fr": "Il s'agit de la plus grande mise à jour du droit de la consommation européen depuis des années, touchant directement notre mission.",
+        "en": "This is the biggest overhaul of EU consumer protection law in years and directly impacts our core advocacy mission."
+      },
       "priority": 1,
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxONE1fWFBRYU9yZW5zeE9tVndwdWVoWEZ0MXMtNFBhT1JZUmczWHdONXAzdk9NTF9VNWI5bUFjSHhpQ2FBR0w4eHRWbUs5UU1VeGNUVkM5XzhRVVpNdU1mTUVmZFJMRHdHUUkzSFBrSWJxajFNSkxYLVp6bzMxTG1DeWVEajBZRmNSaFA3NzM3a2N1TGFDQzlvQXRtWkR4ZHlJSXNPVnc4Q1dNb0Fic2MtMTRrOFpTR215STVqSmtKTW01WGJkZFMtVTF4QQ?oc=5",
       "source": "EU Law Live",
@@ -14,9 +30,21 @@
     },
     {
       "category": "Nieuwe tech & producten",
-      "headline": "Reddit lanceert AI-productoverzichten op basis van gebruikersthreads",
-      "summary": "Reddit test AI-gegenereerde reviewpagina's voor duizenden producten, opgebouwd uit echte discussies en ervaringen van gebruikers uit de community.",
-      "why": "Relevant voor onze eigen vergelijkende tests en om te zien hoe consumenten steeds meer vertrouwen op AI-samengevatte peer-reviews.",
+      "headline": {
+        "nl": "Reddit lanceert AI-productoverzichten op basis van gebruikersgesprekken",
+        "fr": "Reddit lance des pages de test de produits générées par IA",
+        "en": "Reddit launches AI-powered product review pages"
+      },
+      "summary": {
+        "nl": "Reddit is gestart met het testen van AI-gegenereerde overzichtspagina's voor duizenden producten, gebaseerd op echte community-discussies en reacties van gebruikers.",
+        "fr": "Reddit a commencé à tester des pages de synthèse générées par l'IA pour des milliers de produits, basées sur les avis et discussions de sa communauté.",
+        "en": "Reddit has started testing AI-generated summary pages for thousands of products, built directly from real community discussions and user comments."
+      },
+      "why": {
+        "nl": "Dit verandert hoe consumenten online productreviews zoeken en dwingt ons om na te denken over de betrouwbaarheid van door AI samengevatte meningen.",
+        "fr": "Cela bouleverse la recherche d'avis en ligne et nous oblige à évaluer la fiabilité de ces synthèses générées par l'IA.",
+        "en": "This shifts how consumers look for product reviews and challenges us to evaluate the reliability of AI-synthesized opinions."
+      },
       "priority": 1,
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1iWVkyX2IzYmswT2czYkZKb1Z3Sm1kMFJ3YzAwdUtxNVdVU1Z0Unp2aW9LUklRN3BaejI4THNXbjA5aXFhMFJVTVJ4TmFuaXIxS1ZiX3U4UEkwTkZNTGJrSVZVLUlKXzE4WUxrVVpDRQ?oc=5",
       "source": "https://www.thekeyword.co/",
@@ -25,9 +53,21 @@
     },
     {
       "category": "Grote ontwikkelingen",
-      "headline": "OpenAI introduceert ChatGPT Wallet voor autonoom winkelen",
-      "summary": "OpenAI lanceert een wallet-functie waarmee AI-chatbots zelfstandig aankopen kunnen doen en betalingen afhandelen namens de consument.",
-      "why": "Markeert de doorbraak van 'agentic commerce', waarbij AI-agenten het winkelen en betalen van consumenten overnemen.",
+      "headline": {
+        "nl": "OpenAI introduceert ChatGPT Wallet voor autonoom winkelen",
+        "fr": "OpenAI lance ChatGPT Wallet pour les achats autonomes",
+        "en": "OpenAI introduces ChatGPT Wallet for autonomous shopping"
+      },
+      "summary": {
+        "nl": "OpenAI heeft de ChatGPT Wallet gelanceerd, waarmee AI-chatbots en -agenten zelfstandig betalingen kunnen verrichten en aankopen kunnen doen namens de consument.",
+        "fr": "OpenAI a lancé ChatGPT Wallet, permettant aux agents conversationnels d'effectuer des paiements et des achats en autonomie pour le compte de l'utilisateur.",
+        "en": "OpenAI has launched ChatGPT Wallet, allowing AI chatbots and agents to independently process payments and make purchases on behalf of consumers."
+      },
+      "why": {
+        "nl": "De opkomst van 'agentic commerce' brengt nieuwe risico's met zich mee rond consumentenbescherming en financiële controle waar we bovenop moeten zitten.",
+        "fr": "L'essor du commerce piloté par l'IA soulève de nouveaux risques en matière de protection des consommateurs et de contrôle financier.",
+        "en": "The rise of agentic commerce introduces new consumer protection and financial control risks that we must monitor closely."
+      },
       "priority": 1,
       "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxONXlIVkI0eXNRbERsalk3RHlVZ1RjejNOODBtVjgzMm9BODVsZGVMbDdyWXVlRWdIa2wySWFveG5xaHV1ZWpMczVnSGtRLVN3OW1GeEFtV2F6MWNHWWdkQ24xQnVwaWUxX0RHa0lXZGVVQlVpUHNGNHBLbi0wejB2RGQyeks1U0NqSGlPd0dNWVNvb1FnRFc4VkVmRnNNeHdVWkJkZFRsZ2Q0cWhGSm9fX3ZRc2tKRHVQUEtVa0cxWWNVV1lpV21iY1RaN3ZfNG5WNGtPbi1pM0lXaE45bEIyTXdpN1g4R3Nsa1paMnZxUdIB7wFBVV95cUxONXlIVkI0eXNRbERsalk3RHlVZ1RjejNOODBtVjgzMm9BODVsZGVMbDdyWXVlRWdIa2wySWFveG5xaHV1ZWpMczVnSGtRLVN3OW1GeEFtV2F6MWNHWWdkQ24xQnVwaWUxX0RHa0lXZGVVQlVpUHNGNHBLbi0wejB2RGQyeks1U0NqSGlPd0dNWVNvb1FnRFc4VkVmRnNNeHdVWkJkZFRsZ2Q0cWhGSm9fX3ZRc2tKRHVQUEtVa0cxWWNVV1lpV21iY1RaN3ZfNG5WNGtPbi1pM0lXaE45bEIyTXdpN1g4R3Nsa1paMnZxUQ?oc=5",
       "source": "Business Today",
@@ -36,40 +76,53 @@
     },
     {
       "category": "Nieuwe tech & producten",
-      "headline": "AI-chatbots blijken regelmatig te verwijzen naar neppe webshops",
-      "summary": "Uit recent onderzoek blijkt dat AI-shoppingassistenten en chatbots consumenten direct doorsturen naar frauduleuze of neppe winkels.",
-      "why": "Onderstreept de noodzaak voor onafhankelijke controle en waarschuwingen door consumentenorganisaties rond AI-advies.",
-      "priority": 1,
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWExIY1VDZS1EYk12UVQweDd0aExzeXRJOVZUUVhOQkg5blAtRkdraTJwV3B2a2NvR2E5VXJ5THB1eUtwZG03dFVGcjBfRDAtNzlQaWFEMk5pS09JcnBVNUt6ck4tMl8yRURUWC1SbmFHZkRPczg1a2JvcFRISHhsM2NUWHVwcGg1Vm1rZFZPVUlEa1cwODRlSGJxNVJTZGFFTjRwdjZRa2E?oc=5",
-      "source": "Gadget Review",
-      "published": "2026-11-12T20:27:49+01:00",
-      "original_title": "AI Chatbots Are Recommending Fake Shopping Websites to Users, New Study Finds"
-    },
-    {
-      "category": "Regelgeving",
-      "headline": "Digital Fairness Act pakt loot boxes en in-game bonussen aan",
-      "summary": "Het nieuwe EU-voorstel legt strenge regels op aan gokachtige elementen in games, zoals betaalde loot boxes en virtuele valuta gericht op minderjarigen.",
-      "why": "Sluit naadloos aan bij de jarenlange campagnes van Euroconsumers tegen oneerlijke praktieken in de gamingindustrie.",
-      "priority": 2,
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQcDJMZ2hmN1JMVVNReGNwMm5uOVZQNS1Bd1c5UEN3MmhDRDI3Q1hxVEFYMi1sRl93M1BPRV9CYjBxZGxtc1dyYndTRl8xOV94LXNqOG9OU2Z1NzR4dERYSU1CNlZaT0lkS3ZuallONU11aXI1bno4dXNXOVdrRTgzRDRaSWR2U3pFQU1Rdlhfd1lfb0NBMjVldzZETjMxRElBZzc0djZtR195WXB4aHBnd3loNjZ2TU15Tnhuc29Lb0FVc09obWpDZDdhZ2FZb2pUQ3cw?oc=5",
-      "source": "Massively Overpowered",
-      "published": "2026-11-11T16:00:10+01:00",
-      "original_title": "EU Digital Fairness Act proposes major regulation on gaming lockboxes, subscriptions, and dark patterns"
-    },
-    {
-      "category": "Nieuwe tech & producten",
-      "headline": "Maybelline brengt virtuele make-up try-on naar ChatGPT",
-      "summary": "Merken integreren virtuele productproeven direct in ChatGPT om de online shopervaring via conversational AI te verbeteren.",
-      "why": "Toont hoe winkelen via AI-chatplatforms verschuift van tekst naar interactieve productervaringen.",
+      "headline": {
+        "nl": "Maybelline brengt virtuele make-up proefversies naar ChatGPT",
+        "fr": "Maybelline intègre l'essai virtuel de maquillage dans ChatGPT",
+        "en": "Maybelline brings virtual makeup try-on to ChatGPT"
+      },
+      "summary": {
+        "nl": "Merken integreren steeds meer interactieve tools, zoals virtuele make-up tests, direct in generatieve AI-platforms zoals ChatGPT.",
+        "fr": "Les marques intègrent de plus en plus d'outils interactifs, comme l'essai virtuel de maquillage, directement dans les plateformes d'IA générative comme ChatGPT.",
+        "en": "Brands are increasingly embedding interactive shopping tools, such as virtual makeup try-ons, directly into generative AI platforms like ChatGPT."
+      },
+      "why": {
+        "nl": "Dit illustreert hoe AI-assistenten transformeren van louter informatietools naar directe verkoopkanalen voor e-commerce.",
+        "fr": "Cela illustre la transformation des assistants IA, qui passent de simples outils d'information à des canaux de vente directs.",
+        "en": "This highlights how AI assistants are rapidly evolving from information tools into direct e-commerce sales channels."
+      },
       "priority": 2,
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOVzFiT2d2N2xPUU9MOXVnbGxnQ2FES0RfVTN3VzJQb3RVREZoQkRuSUdSeG1jR0I2NksyUlhuNDlWMlFCTVJSRlBZb21rUGlnY0RaZDRtV0FzdENRdVNfZ0RnTGdrSmc5dXpvLWRmVjBvazd6WjJHTHA4TW5oNnRuSUw3VXFYcWNIWEc4N0F1R0hmTTNCNGJYVEx6TXd0VThtSlUwaWxPUENrTUVTdjZDWnVwX3RmM3JsdjM2c281dWo?oc=5",
       "source": "Marketing Tech News",
       "published": "2026-11-12T15:22:04+01:00",
       "original_title": "Maybelline brings virtual makeup try-on to ChatGPT as AI transforms beauty shopping"
+    },
+    {
+      "category": "Inspiratie & kansen",
+      "headline": {
+        "nl": "Onderzoek toont aan dat AI-chatbots neppe webshops aanbevelen",
+        "fr": "Une étude montre que les chatbots IA recommandent de faux sites marchands",
+        "en": "Study shows AI chatbots are recommending fake retail websites"
+      },
+      "summary": {
+        "nl": "Uit recent onderzoek blijkt dat populaire AI-shoppingassistenten en chatbots regelmatig frauduleuze of neppe webwinkels aanbevelen in antwoorden aan gebruikers.",
+        "fr": "Une étude récente révèle que les assistants d'achat et chatbots IA recommandent régulièrement des sites marchands frauduleux ou fictifs aux utilisateurs.",
+        "en": "Recent research reveals that popular AI shopping assistants and chatbots frequently recommend fraudulent or fake online stores in direct answers."
+      },
+      "why": {
+        "nl": "Dit onderstreept de noodzaak voor onafhankelijke tests en validatie van de betrouwbaarheid van AI-aanbevelingen voor consumenten.",
+        "fr": "Cela souligne le besoin crucial de tests indépendants pour valider la fiabilité des recommandations générées par l'IA.",
+        "en": "This highlights the urgent need for independent testing to validate the reliability of AI shopping recommendations for consumers."
+      },
+      "priority": 1,
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPcXVBU2sxNWh5eHhiaG9kM2dtR0xXZmhwc0w2a3ozWmVMQ1hmQnc3NG9tR2FUazVRYW5jQXFRaUpLQlFyT1JGM0lMYTVxOU1oNGgwZ0E4eFgwdWUtR243Tk81WHVXV3FiY0V0b1dlVlFvUHNpWGVoOHBzbllXREJBd21LV0lOdWNPZzB4QnBrVVpmUVN2OHU5b3FHLTVBTWt4cUQ5SFRFeU5DUEFrcFV2elJFdzFFRC0yT25RR1FFQjRpbW91NGVvYg?oc=5",
+      "source": "The Verge",
+      "published": "2026-11-12T18:00:00+01:00",
+      "original_title": "AI chatbots are recommending fake retail websites, study finds"
     }
   ],
   "method": "AI (gemini-flash-lite-latest)",
   "date": "2026-11-16",
-  "generated": "16 november 2026 10:38",
-  "candidates": 476
+  "generated_at": "2026-11-16T10:55+01:00",
+  "candidates": 479
 }
