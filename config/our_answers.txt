@@ -1,0 +1,18 @@
+# Waar heeft Testaankoop / Test Achats al een antwoord op?
+# ------------------------------------------------------------
+# De AI vergelijkt elke Reddit-vraag met deze lijst en zegt dan
+# "We hebben een antwoord" of "Nog geen antwoord".
+# Eén onderwerp per regel, kort, met wat we hebben.
+#
+# LET OP: dit zijn VOORBEELDEN. Pas ze aan naar wat jullie echt hebben!
+
+Matrassen: vergelijking + koopgids
+Energie: energievergelijker + uitleg vast of variabel contract
+Pakjes niet geleverd: klachtenplatform + gids "pakje kwijt"
+Huurwaarborg en conflicten met verhuurder: juridisch advies voor leden
+Telecom-abonnementen: vergelijker
+Bankrekeningen en bankkosten: vergelijking
+Verzekeringen (auto, woning, familiale): vergelijking
+Smartphones, laptops, tv's: tests en vergelijkingen
+Wasmachines, droogkasten, stofzuigers: tests
+Klachten tegen bedrijven: klachtenplatform
