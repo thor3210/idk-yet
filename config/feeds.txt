@@ -33,3 +33,6 @@ news: price comparison AI search
 news: consumer protection EU new rules
 news: BEUC
 news: Euroconsumers
+r/belgium | https://www.reddit.com/r/belgium/.rss
+r/belgium zoek: duur | https://www.reddit.com/r/belgium/search.rss?q=duur+OR+prijs+OR+oplichting&restrict_sr=1&sort=new
+r/BEFire | https://www.reddit.com/r/BEFire/.rss
