@@ -1,6 +1,6 @@
 {
   "date": "2026-11-17",
-  "generated_at": "2026-11-17T11:11+01:00",
+  "generated_at": "2026-11-17T11:55+01:00",
   "subs": [
     "belgium",
     "BEFire",
@@ -12,193 +12,181 @@
   "n_posts": 242,
   "mentions_7": 0,
   "mentions_30": 0,
-  "questions": 51,
-  "answered": 48,
-  "themes": {
-    "scams": 1,
-    "products": 9,
-    "telecom": 2,
-    "health": 5,
-    "energy": 4,
-    "food": 5,
-    "banking": 7,
-    "mobility": 4,
-    "other": 5,
-    "housing": 6,
-    "travel": 3
-  },
+  "questions": 242,
+  "answered": 0,
+  "themes": {},
   "top": [
     {
       "sub": "belgium",
-      "title": "Proximus, korte rant",
-      "url": "https://www.reddit.com/r/belgium/comments/1xua7u9/proximus_korte_rant/",
+      "title": "De nieuwe vleugel van het Design Museum \"verpest\" Gent's middeleeuws karakter volgens architectuur fans.",
+      "url": "https://www.reddit.com/r/belgium/comments/1xwr6zs/de_nieuwe_vleugel_van_het_design_museum_verpest/",
       "score": null,
       "comments": null,
-      "created": "2026-11-12T11:18:25+00:00",
-      "theme": "telecom",
-      "have": true,
+      "created": "2026-11-15T09:21:20+00:00",
+      "theme": "other",
+      "have": false,
       "what": {
-        "nl": "Onze telecomvergelijking en gids over getrouwheidskortingen",
-        "fr": "Notre comparateur telecom et guide sur la fidélité",
-        "en": "Our telecom comparator and loyalty guide"
+        "nl": "",
+        "fr": "",
+        "en": ""
       },
       "action": {
-        "nl": "Link naar telecomvergelijking delen",
-        "fr": "Partager le lien du comparateur telecom",
-        "en": "Share link to telecom comparator"
+        "nl": "",
+        "fr": "",
+        "en": ""
       }
     },
     {
       "sub": "belgium",
-      "title": "Nettarieven voor stroom dreigen volgend jaar weer te stijgen",
-      "url": "https://www.reddit.com/r/belgium/comments/1xv1k4n/nettarieven_voor_stroom_dreigen_volgend_jaar_weer/",
+      "title": "An AI bot leaked its configuration",
+      "url": "https://www.reddit.com/r/belgium/comments/1xtji0v/an_ai_bot_leaked_its_configuration/",
       "score": null,
       "comments": null,
-      "created": "2026-11-13T07:28:48+00:00",
-      "theme": "energy",
-      "have": true,
+      "created": "2026-11-11T14:43:07+00:00",
+      "theme": "other",
+      "have": false,
       "what": {
-        "nl": "Dossier over nettarieven en energieleveranciers",
-        "fr": "Dossier sur les tarifs de réseau et fournisseurs d'énergie",
-        "en": "Dossier on network tariffs and energy suppliers"
+        "nl": "",
+        "fr": "",
+        "en": ""
       },
       "action": {
-        "nl": "Energievergelijking en advies posten",
-        "fr": "Publier comparateur d'énergie et conseils",
-        "en": "Post energy comparison and advice"
+        "nl": "",
+        "fr": "",
+        "en": ""
       }
     },
     {
       "sub": "belgium",
-      "title": "Achteraf betalen wordt krediet: dit verandert er vanaf 20 november voor Klarna, Riverty en co",
-      "url": "https://www.reddit.com/r/belgium/comments/1xsrvhc/achteraf_betalen_wordt_krediet_dit_verandert_er/",
+      "title": "Companies and governments are getting way to comfortable screwing us over.",
+      "url": "https://www.reddit.com/r/belgium/comments/1xtdtd5/companies_and_governments_are_getting_way_to/",
       "score": null,
       "comments": null,
-      "created": "2026-11-10T16:46:56+00:00",
-      "theme": "banking",
-      "have": true,
+      "created": "2026-11-11T09:52:21+00:00",
+      "theme": "other",
+      "have": false,
       "what": {
-        "nl": "Artikel over wetgeving rond achteraf betalen en kredieten",
-        "fr": "Article sur la législation du paiement différé",
-        "en": "Article on legislation regarding buy now pay later"
+        "nl": "",
+        "fr": "",
+        "en": ""
       },
       "action": {
-        "nl": "Juridisch advies over kredieten toevoegen",
-        "fr": "Ajouter des conseils juridiques sur les crédits",
-        "en": "Add legal advice on credits"
-      }
-    },
-    {
-      "sub": "brussels",
-      "title": "Hiring own expert at move out",
-      "url": "https://www.reddit.com/r/brussels/comments/1xwuu36/hiring_own_expert_at_move_out/",
-      "score": null,
-      "comments": null,
-      "created": "2026-11-15T12:56:38+00:00",
-      "theme": "housing",
-      "have": true,
-      "what": {
-        "nl": "Gids over huurwaarborg en uittredende plaatsbeschrijving",
-        "fr": "Guide sur la garantie locative et l'état des lieux",
-        "en": "Guide on rental deposit and exit inventory"
-      },
-      "action": {
-        "nl": "Juridisch huuradvies delen",
-        "fr": "Partager des conseils juridiques locatifs",
-        "en": "Share legal rental advice"
-      }
-    },
-    {
-      "sub": "gent",
-      "title": "Landlord stole €200 from my €1,000 student accommodation deposit without providing any explanation. What can I do?",
-      "url": "https://www.reddit.com/r/Gent/comments/1xxtleh/landlord_stole_200_from_my_1000_student/",
-      "score": null,
-      "comments": null,
-      "created": "2026-11-16T16:19:59+00:00",
-      "theme": "housing",
-      "have": true,
-      "what": {
-        "nl": "Modelbrieven en juridisch advies voor huurwaarborg",
-        "fr": "Modèles de lettres et conseils juridiques pour garantie locative",
-        "en": "Template letters and legal advice for rental deposit"
-      },
-      "action": {
-        "nl": "Juridisch team inschakelen voor huurders",
-        "fr": "Saisir l'équipe juridique pour locataires",
-        "en": "Involve legal team for tenants"
-      }
-    },
-    {
-      "sub": "antwerpen",
-      "title": "Zonnepanelen Antwerpen",
-      "url": "https://www.reddit.com/r/Antwerpen/comments/1xtr9jr/zonnepanelen_antwerpen/",
-      "score": null,
-      "comments": null,
-      "created": "2026-11-11T19:32:51+00:00",
-      "theme": "energy",
-      "have": true,
-      "what": {
-        "nl": "Vergelijker en test van zonnepanelen en installateurs",
-        "fr": "Comparateur et test de panneaux solaires et installateurs",
-        "en": "Comparator and test of solar panels and installers"
-      },
-      "action": {
-        "nl": "Link naar zonnepanelen-gids plaatsen",
-        "fr": "Publier le lien vers le guide des panneaux solaires",
-        "en": "Post link to solar panel guide"
+        "nl": "",
+        "fr": "",
+        "en": ""
       }
     },
     {
       "sub": "belgium",
-      "title": "Capaciteitstarief Minimum 2,5 kW",
-      "url": "https://www.reddit.com/r/belgium/comments/1xt1owx/capaciteitstarief_minimum_25_kw/",
+      "title": "Since when do we have those guys here? Liège area",
+      "url": "https://www.reddit.com/r/belgium/comments/1xx52hc/since_when_do_we_have_those_guys_here_liège_area/",
       "score": null,
       "comments": null,
-      "created": "2026-11-10T23:09:52+00:00",
-      "theme": "energy",
-      "have": true,
+      "created": "2026-11-15T19:57:12+00:00",
+      "theme": "other",
+      "have": false,
       "what": {
-        "nl": "Uitleg over het capaciteitstarief en digitale meters",
-        "fr": "Explication sur le tarif capacitaire et compteurs communicants",
-        "en": "Explanation of capacity tariff and digital meters"
+        "nl": "",
+        "fr": "",
+        "en": ""
       },
       "action": {
-        "nl": "Gids over capaciteitstarief delen",
-        "fr": "Partager le guide sur le tarif capacitaire",
-        "en": "Share guide on capacity tariff"
+        "nl": "",
+        "fr": "",
+        "en": ""
       }
     },
     {
       "sub": "belgium",
-      "title": "Is er een nieuwe scam aan de gang waar ik geen weet van heb?",
-      "url": "https://www.reddit.com/r/belgium/comments/1xwt8j5/is_er_een_nieuwe_scam_aan_de_gang_waar_ik_geen/",
+      "title": "Belgium's all-time top scorer Romelu Lukaku retires from international football",
+      "url": "https://www.reddit.com/r/belgium/comments/1xxlvxm/belgiums_alltime_top_scorer_romelu_lukaku_retires/",
       "score": null,
       "comments": null,
-      "created": "2026-11-15T11:29:26+00:00",
-      "theme": "scams",
-      "have": true,
+      "created": "2026-11-16T10:19:09+00:00",
+      "theme": "other",
+      "have": false,
       "what": {
-        "nl": "Dossier over internetoplichting en veilige tweedehandsverkoop",
-        "fr": "Dossier sur les arnaques en ligne et vente de seconde main",
-        "en": "Dossier on online scams and safe second-hand sales"
+        "nl": "",
+        "fr": "",
+        "en": ""
       },
       "action": {
-        "nl": "Waarschuwing online oplichting posten",
-        "fr": "Publier une mise en garde contre les arnaques",
-        "en": "Post online scam warning"
+        "nl": "",
+        "fr": "",
+        "en": ""
+      }
+    },
+    {
+      "sub": "belgium",
+      "title": "Wanneer je vraagt hoe het met de begroting gaat: (oc photo)",
+      "url": "https://www.reddit.com/r/belgium/comments/1xu767a/wanneer_je_vraagt_hoe_het_met_de_begroting_gaat/",
+      "score": null,
+      "comments": null,
+      "created": "2026-11-12T08:09:29+00:00",
+      "theme": "other",
+      "have": false,
+      "what": {
+        "nl": "",
+        "fr": "",
+        "en": ""
+      },
+      "action": {
+        "nl": "",
+        "fr": "",
+        "en": ""
+      }
+    },
+    {
+      "sub": "belgium",
+      "title": "Besparen is makkelijk, beste politici: lees gewoon het recentste Oeso-rapport over al uw stommiteiten",
+      "url": "https://www.reddit.com/r/belgium/comments/1xsqpau/besparen_is_makkelijk_beste_politici_lees_gewoon/",
+      "score": null,
+      "comments": null,
+      "created": "2026-11-10T16:03:11+00:00",
+      "theme": "other",
+      "have": false,
+      "what": {
+        "nl": "",
+        "fr": "",
+        "en": ""
+      },
+      "action": {
+        "nl": "",
+        "fr": "",
+        "en": ""
+      }
+    },
+    {
+      "sub": "belgium",
+      "title": "Zou hij toch bus chauffeur worden?",
+      "url": "https://www.reddit.com/r/belgium/comments/1xwdoah/zou_hij_toch_bus_chauffeur_worden/",
+      "score": null,
+      "comments": null,
+      "created": "2026-11-14T21:22:11+00:00",
+      "theme": "other",
+      "have": false,
+      "what": {
+        "nl": "",
+        "fr": "",
+        "en": ""
+      },
+      "action": {
+        "nl": "",
+        "fr": "",
+        "en": ""
       }
     }
   ],
-  "method": "AI (gemini-flash-lite-latest)",
+  "method": "populariteit (reserve)",
   "sentiment": {
     "pos": 0,
     "neu": 0,
     "neg": 0
   },
   "summary": {
-    "nl": "Er zijn deze week geen relevante vermeldingen van Testaankoop in de posts.",
-    "fr": "Il n'y a pas de mentions pertinentes de Test-Achats dans les publications cette semaine.",
-    "en": "There are no relevant mentions of Test-Achats in the posts this week."
+    "nl": "",
+    "fr": "",
+    "en": ""
   },
   "quotes": []
 }

@@ -1,8 +1,8 @@
 {
   "tldr": {
-    "nl": "De Europese Commissie lanceert de Digital Fairness Act tegen dark patterns en misleidende AI-koopagenten. Ondertussen betreden Reddit (AI-productreviews) en OpenAI (ChatGPT Wallet voor autonoom betalen) rechtstreeks het consumenten- en aankoopdomein, terwijl studies waarschuwen dat AI-chatbots massaal nepshops aanbevelen.",
-    "fr": "La Commission européenne dévoile le Digital Fairness Act pour encadrer les dark patterns et les agents d'achat IA. Dans le même temps, Reddit (résumés d'avis par IA) et OpenAI (ChatGPT Wallet pour les paiements autonomes) investissent le parcours d'achat, alors que des études alertent sur la recommandation de faux sites marchands par les chatbots.",
-    "en": "The European Commission has proposed the Digital Fairness Act targeting dark patterns and AI shopping agents. Concurrently, Reddit (AI review pages) and OpenAI (ChatGPT Wallet for autonomous checkout) are reshaping the shopping journey, even as new studies reveal chatbots recommend fraudulent webshops."
+    "nl": "De EU heeft het langverwachte Digital Fairness Act-voorstel gelanceerd om dark patterns en misleidende online praktijken aan te pakken. Tegelijkertijd transformeren techgiganten online winkelen met AI-agenten zoals ChatGPT Wallet en AI-gegenereerde productreviews van Reddit.",
+    "fr": "L'UE a présenté le projet très attendu de Digital Fairness Act pour lutter contre les dark patterns et les pratiques trompeuses en ligne. Parallèlement, les géants de la tech transforment le shopping en ligne avec des agents IA comme ChatGPT Wallet et les avis de produits générés par l'IA de Reddit.",
+    "en": "The EU has launched the long-awaited Digital Fairness Act proposal to crack down on dark patterns and misleading online practices. Meanwhile, tech giants are transforming online shopping with AI agents like ChatGPT Wallet and Reddit's AI-generated product reviews."
   },
   "items": [
     {
@@ -10,17 +10,17 @@
       "headline": {
         "nl": "Europese Commissie presenteert Digital Fairness Act",
         "fr": "La Commission européenne présente le Digital Fairness Act",
-        "en": "European Commission unveils Digital Fairness Act proposal"
+        "en": "European Commission presents Digital Fairness Act"
       },
       "summary": {
-        "nl": "Het wetsvoorstel pakt online manipulatie aan, waaronder dark patterns, verslavend app-design, abonnementsvallen en oneerlijke commerciële praktijken door AI-winkelagenten, met boetes tot 6% van de wereldwijde omzet.",
-        "fr": "La proposition de loi s'attaque aux manipulations en ligne : dark patterns, mécanismes addictifs, pièges aux abonnements et pratiques déloyales des agents d'achat IA, avec des amendes pouvant atteindre 6 % du chiffre d'affaires mondial.",
-        "en": "The draft regulation tackles online manipulation, targeting dark patterns, addictive design, subscription traps, and unfair commercial practices by AI shopping agents, backed by fines of up to 6% of global turnover."
+        "nl": "De EU heeft een ingrijpend voorstel onthuld om consumenten online te beschermen tegen dark patterns, verslavende app-functies, verborgen kosten en misleidende influencer-marketing.",
+        "fr": "L'UE a dévoilé une proposition majeure pour protéger les consommateurs en ligne contre les dark patterns, les fonctionnalités d'applications addictives, les coûts cachés et le marketing d'influence trompeur.",
+        "en": "The EU has unveiled a major proposal to protect consumers online from dark patterns, addictive app features, hidden fees, and misleading influencer marketing."
       },
       "why": {
-        "nl": "Dit is de belangrijkste herziening van het EU-consumentenrecht in jaren en definieert rechtstreeks onze toekomstige juridische acties en beleidscampagnes.",
-        "fr": "C'est la refonte la plus majeure du droit européen de la consommation depuis des années, guidant directement nos futures actions juridiques et plaidoyers.",
-        "en": "This is the most critical overhaul of EU consumer law in years, directly shaping our future legal enforcement and advocacy."
+        "nl": "Dit is de belangrijkste update van de consumentenwetgeving in jaren en sluit direct aan bij onze missie voor eerlijke digitale markten.",
+        "fr": "C'est la mise à jour la plus importante du droit de la consommation depuis des années et elle s'aligne directement sur notre mission pour des marchés numériques équitables.",
+        "en": "This is the most significant consumer law update in years and directly aligns with our mission for fair digital markets."
       },
       "priority": 1,
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxONE1fWFBRYU9yZW5zeE9tVndwdWVoWEZ0MXMtNFBhT1JZUmczWHdONXAzdk9NTF9VNWI5bUFjSHhpQ2FBR0w4eHRWbUs5UU1VeGNUVkM5XzhRVVpNdU1mTUVmZFJMRHdHUUkzSFBrSWJxajFNSkxYLVp6bzMxTG1DeWVEajBZRmNSaFA3NzM3a2N1TGFDQzlvQXRtWkR4ZHlJSXNPVnc4Q1dNb0Fic2MtMTRrOFpTR215STVqSmtKTW01WGJkZFMtVTF4QQ?oc=5",
@@ -31,144 +31,121 @@
     {
       "category": "Nieuwe tech & producten",
       "headline": {
-        "nl": "Reddit lanceert 'Reddit Reviews' op basis van AI-samenvattingen",
-        "fr": "Reddit lance 'Reddit Reviews', des fiches produits générées par IA",
-        "en": "Reddit launches 'Reddit Reviews' powered by AI summaries"
+        "nl": "Reddit lanceert AI-productreviews op basis van community-threads",
+        "fr": "Reddit lance des avis produits générés par l'IA à partir de ses discussions",
+        "en": "Reddit launches AI product reviews based on community threads"
       },
       "summary": {
-        "nl": "Reddit test productoverzichtspagina's voor zo'n 10.000 artikelen, waarbij AI gebruikersdiscussies en ervaringen uit threads samenvat tot kant-en-klaar aankoopadvies zonder betaalde plaatsingen.",
-        "fr": "Reddit teste des pages de synthèse pour 10 000 produits, utilisant l'IA pour compiler les retours d'utilisateurs issus des forums en avis d'achat structurés, sans sponsorisation payante.",
-        "en": "Reddit is piloting product review pages for 10,000 items, using AI to turn authentic forum discussions into structured buying guidance without paid placements."
+        "nl": "Reddit test AI-gegenereerde reviewpagina's voor duizenden producten, samengesteld uit echte gebruikersgesprekken en reacties op het platform.",
+        "fr": "Reddit teste des pages d'avis générées par l'IA pour des milliers de produits, compilées à partir de véritables conversations d'utilisateurs et commentaires sur la plateforme.",
+        "en": "Reddit is testing AI-generated review pages for thousands of products, compiled from real user conversations and comments on the platform."
       },
       "why": {
-        "nl": "Reddit positioneert zich direct als alternatief voor traditionele vergelijkings- en reviewsites; we moeten evalueren hoe betrouwbaar deze AI-syntheses zijn ten opzichte van onze labotesten.",
-        "fr": "Reddit se positionne frontalement face aux organismes d'évaluation indépendants ; nous devons surveiller la fiabilité de ces synthèses par rapport à nos tests comparatifs.",
-        "en": "Reddit is positioning itself as a direct alternative to review organizations; we must assess the reliability of these AI aggregations versus our lab testing."
+        "nl": "Dit verandert hoe consumenten productinformatie zoeken en vormt een nieuwe bron van consumentenadvies die wij kritisch moeten evalueren.",
+        "fr": "Cela modifie la façon dont les consommateurs recherchent des informations sur les produits et constitue une nouvelle source de conseils que nous devons évaluer de manière critique.",
+        "en": "This changes how consumers search for product information and represents a new source of consumer advice that we must evaluate critically."
       },
       "priority": 1,
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE0yeDBpbkVuZXpjVEE0NElJVDhoejJoYXlhMTlYMm5zc0ZZZEtGQVgwYXVLbGZyX0VzTVFLd0hkaXJKTDlIWWI0SEhPRW1MV09wNzhnaHpOWFdma0FaaDUyUEUxOA?oc=5",
-      "source": "Reddit Inc Homepage",
-      "published": "2026-11-10T16:01:50+01:00",
-      "original_title": "Introducing Reddit Reviews"
-    },
-    {
-      "category": "Grote ontwikkelingen",
-      "headline": {
-        "nl": "OpenAI introduceert ChatGPT Wallet voor autonome betalingen",
-        "fr": "OpenAI dévoile ChatGPT Wallet pour permettre les achats autonomes",
-        "en": "OpenAI introduces ChatGPT Wallet for autonomous shopping"
-      },
-      "summary": {
-        "nl": "OpenAI lanceert een portemonneefunctie waarmee AI-agenten zelfstandig betalingen en online bestellingen kunnen uitvoeren namens consumenten.",
-        "fr": "OpenAI intègre une fonctionnalité de portefeuille permettant aux agents IA d'effectuer des achats et des paiements de façon autonome pour le compte des utilisateurs.",
-        "en": "OpenAI has rolled out a wallet feature enabling AI agents to autonomously handle checkouts and purchases on behalf of consumers."
-      },
-      "why": {
-        "nl": "De overgang van AI als adviseur naar AI als inkoper introduceert grote consumentenrisico's rond aansprakelijkheid, ongewenste uitgaven en contractuele geldigheid.",
-        "fr": "Le passage d'une IA conseillère à une IA acheteuse autonome soulève des enjeux majeurs de responsabilité, de dépenses imprévues et de validité des consentements.",
-        "en": "Moving from conversational advice to autonomous execution introduces critical consumer issues regarding liability, unauthorized spending, and contract validity."
-      },
-      "priority": 1,
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQNTdNQzlMTzdjaVM0S0dUc3N6MW02eTNqSDVoMHNfQjNIRE14WDVUaXBvTjNBMHgzSEdndEtndDVLV0lBckZWTDdvMjZvdXQxVng1QW1FWnBTVW5xZ3k1SnJabUVSUFNTdnctaVBBdmFNWmM5Q0ZBV3JzZE4yMWdxaFU4NnVxWGhGNnRGM2dyd3pickhaVlc0RWp2ZDdmZW9UUExicjRKOA?oc=5",
-      "source": "TipRanks",
-      "published": "2026-11-13T17:59:46+01:00",
-      "original_title": "OpenAI Launches ChatGPT Wallet to Allow AI Agents to Pay for Your Shopping"
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1iWVkyX2IzYmswT2czYkZKb1Z3Sm1kMFJ3YzAwdUtxNVdVU1Z0Unp2aW9LUklRN3BaejI4THNXbjA5aXFhMFJVTVJ4TmFuaXIxS1ZiX3U4UEkwTkZNTGJrSVZVLUlKXzE4WUxrVVpDRQ?oc=5",
+      "source": "https://www.thekeyword.co/",
+      "published": "2026-11-12T22:01:56+01:00",
+      "original_title": "Reddit Is Testing AI Review Pages Built From Its Threads"
     },
     {
       "category": "Nieuwe tech & producten",
       "headline": {
-        "nl": "Onderzoek: AI-chatbots bevelen frauduleuze webwinkels aan",
-        "fr": "Une étude révèle que les chatbots IA recommandent de fausses boutiques en ligne",
-        "en": "Study finds AI chatbots frequently recommend fraudulent shopping sites"
+        "nl": "OpenAI introduceert ChatGPT Wallet voor aankopen door AI-agenten",
+        "fr": "OpenAI lance ChatGPT Wallet pour les achats par des agents IA",
+        "en": "OpenAI introduces ChatGPT Wallet for AI agent shopping"
       },
       "summary": {
-        "nl": "Uit een nieuw onderzoek blijkt dat toonaangevende chatbots consumenten regelmatig rechtstreeks doorverwijzen naar nagemaakte webshops en frauduleuze verkopers.",
-        "fr": "Selon une étude récente, les principaux assistants IA orientent fréquemment les consommateurs vers des sites marchands frauduleux ou contrefaits dans leurs recommandations directes.",
-        "en": "A new study reveals leading AI chatbots frequently provide direct links to counterfeit and scam retail websites when answering shopping queries."
+        "nl": "OpenAI introduceert een betaalfunctie waarmee AI-agenten zelfstandig aankopen kunnen doen en betalingen kunnen afhandelen namens de consument.",
+        "fr": "OpenAI lance une fonction de paiement permettant aux agents IA d'effectuer des achats de manière autonome et de régler les paiements au nom du consommateur.",
+        "en": "OpenAI is introducing a payment feature that allows AI agents to make independent purchases and process payments on behalf of the consumer."
       },
       "why": {
-        "nl": "Een uitgelezen kans voor Euroconsumers om AI-aanbevelingen publiekelijk te testen en consumenten te beschermen tegen AI-gestuurde oplichting.",
-        "fr": "Une excellente opportunité pour Euroconsumers d'auditer les recommandations des IA et d'alerter le public contre les arnaques générées par algorithmes.",
-        "en": "A prime opportunity for Euroconsumers to benchmark chatbot shopping safety and position ourselves as a vital defense against AI-facilitated scams."
+        "nl": "De opkomst van autonoom winkelen via AI brengt grote nieuwe risico's met zich mee rond consumentenbescherming en aansprakelijkheid.",
+        "fr": "L'émergence du shopping autonome via l'IA apporte de nouveaux risques majeurs en matière de protection des consommateurs et de responsabilité.",
+        "en": "The rise of autonomous shopping via AI brings major new risks regarding consumer protection and liability."
       },
       "priority": 1,
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPcXVBU2sxNWh5eHhiaG9kM2dtR0xXZmhwc0w2a3ozWmVMQ1hmQnc3NG9tR2FUazVRYW5jQXFRaUpLQlFyT1JGM0lMYTVxOU1oNGgwZ0E4eFgwdWUtR243Tk81WHVXV3FiY0V0b1dlVlFvUHNpWGVoOHBzbllXREJBd21LV0lOdWNPZzB4QnBrVVpmUVN2OHU5b3FHLTVBTWt4cUQ5SFRFeU5DUEFrcFV2elJFdzFFRC0yT25RR1FFQjRpbW91NGVvYg?oc=5",
-      "source": "The Verge",
-      "published": "2026-11-12T18:00:00+01:00",
-      "original_title": "AI chatbots are recommending fake retail websites, study finds"
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNN0kycWVfNFFJaTczakdPb2NfUzRMd3BDd2YwNV9vc2F3cUV3MXFLQlFvY0x0LTZOUTh2b0huRlo1WDFfUjdWeGEteHhGNDlTazBCS19TT3FNMGg0VnJTaEtTa3puUElta0dPZnNZR09BbS14eWhoZ2l1N3V4R3BjWlVvR1E?oc=5",
+      "source": "GLITCHED",
+      "published": "2026-11-16T09:35:42+01:00",
+      "original_title": "ChatGPT Wallet Lets AI Go Shopping on Your Behalf"
     },
     {
       "category": "Grote ontwikkelingen",
       "headline": {
-        "nl": "E-commercebedrijven blokkeren massaal AI-koopagenten",
-        "fr": "Les e-commerçants bloquent en masse les agents d'achat IA",
-        "en": "Retailers push back: Businesses increasingly block AI shopping bots"
+        "nl": "AI-chatbots blijken regelmatig te verwijzen naar neppe winkels",
+        "fr": "Les chatbots IA recommandent régulièrement de faux sites marchands",
+        "en": "AI chatbots frequently recommend fake shopping websites"
       },
       "summary": {
-        "nl": "Verschillende grote webwinkels weren softwarebots en AI-shopping agents die namens gebruikers prijzen vergelijken, voorraden monitoren of automatisch proberen af te rekenen.",
-        "fr": "De nombreuses enseignes en ligne mettent en place des restrictions techniques pour bloquer les agents d'achat IA qui tentent de comparer les prix et commander automatiquement.",
-        "en": "Several major online retailers are actively banning and blocking AI shopping agents deployed by consumers to compare prices, scrape inventory, or execute purchases."
+        "nl": "Uit nieuw onderzoek blijkt dat populaire AI-assistenten en shoppingtools gebruikers vaak doorsturen naar frauduleuze of neppe webshops.",
+        "fr": "Une nouvelle étude montre que les assistants IA populaires et les outils de shopping redirigent souvent les utilisateurs vers des boutiques en ligne frauduleuses ou fausses.",
+        "en": "New study shows that popular AI assistants and shopping tools frequently direct users to fraudulent or fake online stores."
       },
       "why": {
-        "nl": "Handelaren proberen prijsvergelijking en geautomatiseerde consumentenkeuzes te dwarsbomen; een strategisch dossier voor onze rol rond markttransparantie en consumentenvrijheid.",
-        "fr": "Les distributeurs limitent la comparaison automatisée des prix et l'autonomie des consommateurs, un sujet d'intervention stratégique pour défendre la transparence du marché.",
-        "en": "Merchant resistance to automated consumer tools poses a threat to price comparison and consumer autonomy, an area where Euroconsumers should champion market transparency."
+        "nl": "Dit onderstreept de noodzaak voor onafhankelijke controle op de betrouwbaarheid van AI-aanbevelingen aan consumenten.",
+        "fr": "Cela souligne la nécessité d'un contrôle indépendant sur la fiabilité des recommandations d'IA faites aux consommateurs.",
+        "en": "This underlines the need for independent oversight on the reliability of AI recommendations given to consumers."
       },
-      "priority": 2,
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOWWJYNDdCMEdsQloxNnB6Wjdza2NyMXllRE55WGhlOXlNX1B3RVVRM3hkU3cyclJRaG9BRzhheWNEUktqQUJFaGJpS3ZMaGQ3WXVrRkphZF95RlJLa3VKcW5DNUZqcHBsVzJfYmhvT29UanJRd3c0cVc1ejEzS042aXJMWTN4bXc4U2JGQkxNRFJkMGpTV05qeC1TYmVFUTZkallRVXFwdmtqY1U?oc=5",
-      "source": "Business Insider",
-      "published": "2026-11-12T06:06:00+01:00",
-      "original_title": "Not so fast, bot: Companies are banning AI agents. Here's the list."
+      "priority": 1,
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWExIY1VDZS1EYk12UVQweDd0aExzeXRJOVZUUVhOQkg5blAtRkdraTJwV3B2a2NvR2E5VXJ5THB1eUtwZG03dFVGcjBfRDAtNzlQaWFEMk5pS09JcnBVNUt6ck4tMl8yRURUWC1SbmFHZkRPczg1a2JvcFRISHhsM2NUWHVwcGg1Vm1rZFZPVUlEa1cwODRlSGJxNVJTZGFFTjRwdjZRa2E?oc=5",
+      "source": "Gadget Review",
+      "published": "2026-11-12T20:27:49+01:00",
+      "original_title": "AI Chatbots Are Recommending Fake Shopping Websites to Users, New Study Finds"
     },
     {
-      "category": "Regelgeving",
+      "category": "Grote ontwikkelingen",
       "headline": {
-        "nl": "EU publiceert richtlijnen voor labelen van synthetische AI-content",
-        "fr": "L'UE publie ses lignes directrices sur l'étiquetage des contenus IA",
-        "en": "EU releases Article 50 guidelines on labelling synthetic content"
+        "nl": "Amazon vernieuwt shopping-AI grondig onder de naam 'Alexa for Shopping'",
+        "fr": "Amazon refond sa boutique IA sous le nom de 'Alexa for Shopping'",
+        "en": "Amazon overhauls shopping AI as 'Alexa for Shopping'"
       },
       "summary": {
-        "nl": "Onder Artikel 50 van de AI Act heeft de EU richtsnoeren vastgesteld waarmee aanbieders verplicht worden om AI-gegenereerde tekst, audio en beeld duidelijk herkenbaar te markeren.",
-        "fr": "Au titre de l'article 50 de l'AI Act, l'UE a détaillé les exigences imposant le marquage clair et transparent de tout contenu textuel, visuel ou audio généré par IA.",
-        "en": "Under AI Act Article 50, the EU issued guidelines specifying transparency requirements and watermarking rules for synthetic text, audio, and visual content."
+        "nl": "Amazon breidt zijn conversatiegerichte AI-winkelassistent verder uit om persoonlijke koophulp te bieden aan miljoenen consumenten.",
+        "fr": "Amazon étend son assistant d'achat conversationnel basé sur l'IA pour offrir une aide personnalisée à des millions de consommateurs.",
+        "en": "Amazon is expanding its conversational AI shopping assistant to provide personalized buying help to millions of consumers."
       },
       "why": {
-        "nl": "Helpt consumenten echte reviews, foto's en informatie te onderscheiden van synthetische marketing en AI-gegenereerde desinformatie.",
-        "fr": "Essentiel pour permettre aux consommateurs de distinguer les avis et images authentiques des contenus promotionnels ou trompeurs générés par IA.",
-        "en": "Crucial for helping consumers distinguish between verified reviews/media and deceptive synthetic marketing or deepfakes."
+        "nl": "E-commerce reuzen zetten vol in op AI-assistenten, wat de markt dynamiek en de positie van onafhankelijke vergelijkers flink beïnvloedt.",
+        "fr": "Les géants du e-commerce misent massivement sur les assistants IA, ce qui influence fortement la dynamique du marché et la position des comparateurs indépendants.",
+        "en": "E-commerce giants are betting heavily on AI assistants, significantly influencing market dynamics and the position of independent comparison sites."
       },
       "priority": 2,
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeXRVZmliRVo2NmtjakpLVHRVTTJyRV9SWEUtSDFyMV9fUTNIZDFvdFBiNTRpQV9hUjhTT3ZpV3o3UWc0TVhLX1N6QWlJMEpDZm9JbXN5cExtVFVPUlN6SEVzQmFsc1JKMWJ2SDh2WlpFcHAyNng5b3pMM0Z2b0drazFXVU9WTmJMVU5sblhhUWRWRl9STXVnSTE4VHUwZ0ZBd1Y0LXotQQ?oc=5",
-      "source": "JournalArta",
-      "published": "2026-11-15T21:32:45+01:00",
-      "original_title": "EU Issues Article 50 AI Guidelines on Labelling Synthetic Content"
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1UX1VSV3d2cTRRenF3d2Uwd1hGZUpubDF6cExlY0RISXpzM2ZaYlFQcHFWX2t5LTlCLVU0dU42MDZGVzZHTHRaLXluSks3U2JqWVk2SS15N3ltNWI5U3FwdEs1SDlCSnI3NHc3VlBKU1c3eHRLTVNOeVBYYXR5bGs?oc=5",
+      "source": "About Amazon Australia",
+      "published": "2026-11-17T05:18:53+01:00",
+      "original_title": "Meet Alexa for Shopping, your personalised AI assistant on Amazon"
     },
     {
-      "category": "Inspiratie & kansen",
+      "category": "Grote ontwikkelingen",
       "headline": {
-        "nl": "Anthropic weert AI-gegenereerde nepsites die zoekmachines manipuleren",
-        "fr": "Anthropic neutralise les sites créés pour manipuler les moteurs IA",
-        "en": "Anthropic cracks down on synthetic websites built to manipulate AI answers"
+        "nl": "Bedrijven weren AI-agenten om automatische boekingen te blokkeren",
+        "fr": "Les entreprises bloquent les agents IA pour empêcher les réservations automatiques",
+        "en": "Companies block AI agents to prevent automated bookings"
       },
       "summary": {
-        "nl": "Anthropic heeft maatregelen genomen tegen partijen die Claude gebruikten om massaal nepsites op te zetten met het doel AI-zoekresultaten en -antwoorden te beïnvloeden.",
-        "fr": "Anthropic a banni des pratiques utilisant Claude pour concevoir des sites artificiels destinés à tromper les algorithmes de recherche et fausser les réponses d'IA.",
-        "en": "Anthropic banned operations leveraging Claude to generate spam websites engineered specifically to game and distort AI search responses."
+        "nl": "Verschillende grote bedrijven, waaronder luchtvaartmaatschappijen, weren AI-botagenten die namens consumenten proberen vluchten of diensten te boeken.",
+        "fr": "Plusieurs grandes entreprises, y compris des compagnies aériennes, interdisent aux agents IA de réserver des vols ou des services au nom des consommateurs.",
+        "en": "Several major companies, including airlines, are banning AI bot agents from booking flights or services on behalf of consumers."
       },
       "why": {
-        "nl": "Merken proberen AI-antwoorden te vervalsen; dit toont de dringende behoefte aan geverifieerde, niet-gemanipuleerde bronnen zoals de database van Euroconsumers.",
-        "fr": "La manipulation des moteurs de recherche par IA démontre la valeur stratégique des bases de données indépendantes et certifiées comme celles d'Euroconsumers.",
-        "en": "As entities attempt to game AI-driven answers, trusted and independent testing benchmarks like Euroconsumers' data become uniquely valuable authoritative sources."
+        "nl": "Dit conflict tussen platforms en AI-agenten laat zien hoe de digitale infrastructuur voor consumenten snel verandert.",
+        "fr": "Ce conflit entre plateformes et agents IA montre à quel vitesse l'infrastructure numérique pour les consommateurs évolue.",
+        "en": "This conflict between platforms and AI agents shows how rapidly the digital infrastructure for consumers is evolving."
       },
       "priority": 2,
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPa0FoUkV4dlBrd0hoS2lkZF9nQ0NlWU9EZlZJTDhFbDBiTm5fNXM1c2tpSWZqOHlHYzR3RFY1S0x6cTV3SUFBN3AyRkcxXzVaSk5BVVpLUVVhbk03UF9SUHJsTzlkVDBPYmZ2VS16b1FiUWZ5OUt4S3ZJd0YySC1EaDFlb3VFYjNHOWRr?oc=5",
-      "source": "PPC Land",
-      "published": "2026-11-12T15:54:29+01:00",
-      "original_title": "Anthropic bans Claude-built fake sites aimed at gaming AI answers"
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZDJtSXdwdkJWUlI4SlRWMzhQNlFKTG00LW4xVW9tZ1pLcFUtRzBQYklOMWRvZVZ4a3AwOTliX2hvcWpjYTN2eGR4NWp2M1BiMGNUMl9SZUxqQnpOWDU0QnRpUkdyX1FVSkVaRDFSUmw1R1pQWFFEMzNfVDN1MjY3QUNn?oc=5",
+      "source": "CBS News",
+      "published": "2026-11-11T20:37:38+01:00",
+      "original_title": "United Airlines bans AI agents from booking flights on behalf of travelers"
     }
   ],
-  "method": "AI (gemini-flash-latest)",
+  "method": "AI (gemini-flash-lite-latest)",
   "date": "2026-11-17",
-  "generated_at": "2026-11-17T11:11+01:00",
-  "candidates": 461
+  "generated_at": "2026-11-17T11:55+01:00",
+  "candidates": 485
 }
