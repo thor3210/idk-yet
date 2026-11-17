@@ -1,0 +1,204 @@
+{
+  "date": "2026-11-17",
+  "generated_at": "2026-11-17T09:50+01:00",
+  "subs": [
+    "belgium",
+    "BEFire",
+    "brussels",
+    "gent",
+    "antwerpen",
+    "Leuven"
+  ],
+  "n_posts": 241,
+  "mentions_7": 0,
+  "mentions_30": 0,
+  "questions": 44,
+  "answered": 44,
+  "themes": {
+    "scams": 1,
+    "other": 4,
+    "telecom": 3,
+    "energy": 4,
+    "food": 5,
+    "products": 5,
+    "banking": 5,
+    "health": 3,
+    "housing": 6,
+    "mobility": 5,
+    "travel": 3
+  },
+  "top": [
+    {
+      "sub": "belgium",
+      "title": "Proximus, korte rant",
+      "url": "https://www.reddit.com/r/belgium/comments/1xua7u9/proximus_korte_rant/",
+      "score": null,
+      "comments": null,
+      "created": "2026-11-12T11:18:25+00:00",
+      "theme": "telecom",
+      "have": true,
+      "what": {
+        "nl": "Telecomvergelijker en gids over klantenrechten",
+        "fr": "Comparateur télécom et guide sur les droits clients",
+        "en": "Telecom comparator and guide on customer rights"
+      },
+      "action": {
+        "nl": "Vergelijker en tips delen",
+        "fr": "Partager comparateur et conseils",
+        "en": "Share comparator and tips"
+      }
+    },
+    {
+      "sub": "belgium",
+      "title": "Verbruik warmtepomp",
+      "url": "https://www.reddit.com/r/belgium/comments/1xsiiu7/verbruik_warmtepomp/",
+      "score": null,
+      "comments": null,
+      "created": "2026-11-10T09:26:23+00:00",
+      "theme": "energy",
+      "have": true,
+      "what": {
+        "nl": "Dossier over warmtepompen en verbruik",
+        "fr": "Dossier sur les pompes à chaleur et consommation",
+        "en": "Dossier on heat pumps and consumption"
+      },
+      "action": {
+        "nl": "Advies over warmtepompverbruik posten",
+        "fr": "Publier conseils conso pompe à chaleur",
+        "en": "Post heat pump consumption advice"
+      }
+    },
+    {
+      "sub": "belgium",
+      "title": "Nettarieven voor stroom dreigen volgend jaar weer te stijgen",
+      "url": "https://www.reddit.com/r/belgium/comments/1xv1k4n/nettarieven_voor_stroom_dreigen_volgend_jaar_weer/",
+      "score": null,
+      "comments": null,
+      "created": "2026-11-13T07:28:48+00:00",
+      "theme": "energy",
+      "have": true,
+      "what": {
+        "nl": "Artikel over nettarieven en energiekosten",
+        "fr": "Article sur les tarifs de réseau et coûts",
+        "en": "Article on network tariffs and energy costs"
+      },
+      "action": {
+        "nl": "Energietips en vergelijker tonen",
+        "fr": "Montrer conseils énergie et comparateur",
+        "en": "Show energy tips and comparator"
+      }
+    },
+    {
+      "sub": "belgium",
+      "title": "Carrefour self-checkout is becoming more and more frustrating 🙄",
+      "url": "https://www.reddit.com/r/belgium/comments/1xxodfj/carrefour_selfcheckout_is_becoming_more_and_more/",
+      "score": null,
+      "comments": null,
+      "created": "2026-11-16T12:41:10+00:00",
+      "theme": "food",
+      "have": true,
+      "what": {
+        "nl": "Klachtenplatform en supermarktvergelijking",
+        "fr": "Plateforme de plaintes et comparatif supermarchés",
+        "en": "Complaints platform and supermarket comparison"
+      },
+      "action": {
+        "nl": "Klachtenplatform vermelden bij frustratie",
+        "fr": "Mentionner la plateforme de plaintes",
+        "en": "Mention complaints platform for issues"
+      }
+    },
+    {
+      "sub": "belgium",
+      "title": "1 op de 3 Belgen had voorbije jaar minstens 1 keer moeite om woonlening af te betalen | VRT NWS Nieuws",
+      "url": "https://www.reddit.com/r/belgium/comments/1xxlrgk/1_op_de_3_belgen_had_voorbije_jaar_minstens_1/",
+      "score": null,
+      "comments": null,
+      "created": "2026-11-16T10:11:33+00:00",
+      "theme": "banking",
+      "have": true,
+      "what": {
+        "nl": "Dossier over woonleningen en aflossingsproblemen",
+        "fr": "Dossier sur les crédits hypothécaires et difficultés",
+        "en": "Dossier on mortgages and repayment issues"
+      },
+      "action": {
+        "nl": "Juridisch advies rond leningen aanbieden",
+        "fr": "Proposer conseils juridiques sur prêts",
+        "en": "Offer legal advice on loans"
+      }
+    },
+    {
+      "sub": "belgium",
+      "title": "Achteraf betalen wordt krediet: dit verandert er vanaf 20 november voor Klarna, Riverty en co",
+      "url": "https://www.reddit.com/r/belgium/comments/1xsrvhc/achteraf_betalen_wordt_krediet_dit_verandert_er/",
+      "score": null,
+      "comments": null,
+      "created": "2026-11-10T16:46:56+00:00",
+      "theme": "banking",
+      "have": true,
+      "what": {
+        "nl": "Gids over wetgeving rond achteraf betalen en krediet",
+        "fr": "Guide sur la législation du paiement différé",
+        "en": "Guide on deferred payment legislation"
+      },
+      "action": {
+        "nl": "Waarschuwing over koop-nu-betaal-later delen",
+        "fr": "Partager mise en garde paiement échelonné",
+        "en": "Share warning on buy-now-pay-later"
+      }
+    },
+    {
+      "sub": "belgium",
+      "title": "Capaciteitstarief Minimum 2,5 kW",
+      "url": "https://www.reddit.com/r/belgium/comments/1xt1owx/capaciteitstarief_minimum_25_kw/",
+      "score": null,
+      "comments": null,
+      "created": "2026-11-10T23:09:52+00:00",
+      "theme": "energy",
+      "have": true,
+      "what": {
+        "nl": "Uitleg en gids over het capaciteitstarief",
+        "fr": "Explication et guide sur le tarif capacitaire",
+        "en": "Explanation and guide on capacity tariff"
+      },
+      "action": {
+        "nl": "Handleiding capaciteitstarief doorsturen",
+        "fr": "Transmettre guide tarif capacitaire",
+        "en": "Send capacity tariff guide"
+      }
+    },
+    {
+      "sub": "gent",
+      "title": "Landlord stole €200 from my €1,000 student accommodation deposit without providing any explanation. What can I do?",
+      "url": "https://www.reddit.com/r/Gent/comments/1xxtleh/landlord_stole_200_from_my_1000_student/",
+      "score": null,
+      "comments": null,
+      "created": "2026-11-16T16:19:59+00:00",
+      "theme": "housing",
+      "have": true,
+      "what": {
+        "nl": "Juridisch advies over huurwaarborg en inhoudingen",
+        "fr": "Conseil juridique sur la garantie locative",
+        "en": "Legal advice on rental deposit and deductions"
+      },
+      "action": {
+        "nl": "Juridisch team inschakelen voor huurders",
+        "fr": "Saisir l'équipe juridique pour locataires",
+        "en": "Involve legal team for tenants"
+      }
+    }
+  ],
+  "method": "AI (gemini-flash-lite-latest)",
+  "sentiment": {
+    "pos": 0,
+    "neu": 0,
+    "neg": 0
+  },
+  "summary": {
+    "nl": "Er zijn deze week geen relevante vermeldingen van Test Aankoop in de geparseerde Reddit-posts.",
+    "fr": "Il n'y a pas de mentions pertinentes de Test Achats dans les posts Reddit analysés cette semaine.",
+    "en": "There are no relevant mentions of Test Achats in the parsed Reddit posts this week."
+  },
+  "quotes": []
+}
