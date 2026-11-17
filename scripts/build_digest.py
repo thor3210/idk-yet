@@ -453,7 +453,8 @@ def _search_text(i: dict) -> str:
 
 
 def topbar(prefix: str, active: str) -> str:
-    tabs = [("digest", "index.html", UI["tab_digest"]), ("reddit", "reddit.html", UI["tab_reddit"])]
+    tabs = [("digest", "index.html", UI["tab_digest"]), ("reddit", "reddit.html", UI["tab_reddit"]),
+            ("ai", "ai.html", UI["tab_ai"])]
     nav = "".join(f'<a class="tab{" on" if k == active else ""}" href="{prefix}{href}">{T(lab)}</a>'
                   for k, href, lab in tabs)
     return (f'<div class="top"><div class="wrap"><a class="brand" href="{prefix}index.html"><i></i>'
@@ -988,6 +989,275 @@ def render_reddit_site() -> None:
     log("Reddit-radar pagina gebouwd.")
 
 
+# ---------------------------------------------------------------- AI-zichtbaarheid
+# Stelt elke week dezelfde consumentenvragen aan Gemini en meet of Testaankoop genoemd
+# of als bron gelinkt wordt. Toont het resultaat op ai.html.
+
+AIDATA = DOCS / "ai" / "data"
+
+UI.update({
+    "tab_ai":    {"nl": "AI-zichtbaarheid", "fr": "Visibilité IA", "en": "AI visibility"},
+    "a_title":   {"nl": "Raadt AI ons aan?", "fr": "L'IA nous recommande-t-elle ?", "en": "Does AI recommend us?"},
+    "a_sub":     {"nl": "Elke week stellen we dezelfde consumentenvragen aan Gemini en meten we of Testaankoop genoemd wordt.",
+                  "fr": "Chaque semaine, nous posons les mêmes questions de consommateurs à Gemini et mesurons si Test Achats est cité.",
+                  "en": "Every week we ask Gemini the same consumer questions and measure whether Test Aankoop is mentioned."},
+    "a_ment":    {"nl": "Testaankoop genoemd", "fr": "Test Achats cité", "en": "Test Aankoop mentioned"},
+    "a_ment_s":  {"nl": "van {n} vragen", "fr": "sur {n} questions", "en": "of {n} questions"},
+    "a_cite":    {"nl": "Als bron gelinkt", "fr": "Cité comme source", "en": "Linked as a source"},
+    "a_cite_s":  {"nl": "in de bronnen van het antwoord", "fr": "dans les sources de la réponse", "en": "in the answer's sources"},
+    "a_cite_na": {"nl": "niet gemeten (zonder Google Search)", "fr": "non mesuré (sans Google Search)", "en": "not measured (no Google Search)"},
+    "a_comp":    {"nl": "Vaakst genoemd", "fr": "Le plus cité", "en": "Mentioned most"},
+    "a_comp_s":  {"nl": "keer, buiten ons", "fr": "fois, hors nous", "en": "times, excluding us"},
+    "a_trend":   {"nl": "Verschil met vorige week", "fr": "Différence vs semaine dernière", "en": "Change vs last week"},
+    "a_trend_s": {"nl": "procentpunten", "fr": "points de pourcentage", "en": "percentage points"},
+    "a_first":   {"nl": "eerste meting", "fr": "première mesure", "en": "first measurement"},
+    "a_bytheme": {"nl": "Genoemd per thema", "fr": "Cité par thème", "en": "Mentioned per theme"},
+    "a_sov":     {"nl": "Wie noemt de AI?", "fr": "Qui l'IA cite-t-elle ?", "en": "Who does the AI mention?"},
+    "a_sov_s":   {"nl": "aantal vragen waarin elk merk of elke bron voorkomt",
+                  "fr": "nombre de questions où chaque marque ou source apparaît",
+                  "en": "number of questions where each brand or source appears"},
+    "a_hist":    {"nl": "Verloop over de weken", "fr": "Évolution dans le temps", "en": "Over the weeks"},
+    "a_qs":      {"nl": "Alle vragen", "fr": "Toutes les questions", "en": "All questions"},
+    "a_yes":     {"nl": "Genoemd", "fr": "Cité", "en": "Mentioned"},
+    "a_no":      {"nl": "Niet genoemd", "fr": "Pas cité", "en": "Not mentioned"},
+    "a_src":     {"nl": "bron", "fr": "source", "en": "source"},
+    "a_others":  {"nl": "Wel genoemd:", "fr": "Cités :", "en": "Mentioned instead:"},
+    "a_answer":  {"nl": "Bekijk het antwoord van de AI", "fr": "Voir la réponse de l'IA", "en": "Show the AI's answer"},
+    "a_grounded": {"nl": "Gemeten met Google Search (zoals Gemini op het web antwoordt).",
+                   "fr": "Mesuré avec Google Search (comme Gemini répond sur le web).",
+                   "en": "Measured with Google Search (as Gemini answers on the web)."},
+    "a_ungrounded": {"nl": "Gemeten zonder Google Search: dit toont wat de AI uit zichzelf weet en aanraadt.",
+                     "fr": "Mesuré sans Google Search : cela montre ce que l'IA sait et recommande d'elle-même.",
+                     "en": "Measured without Google Search: this shows what the AI knows and recommends by itself."},
+    "a_nodata":  {"nl": "Nog geen metingen. De meter vult zich na de eerste run.",
+                  "fr": "Pas encore de mesures. Le compteur se remplit après la première exécution.",
+                  "en": "No measurements yet. The meter fills up after the first run."},
+    "a_note":    {"nl": "Eén meting per week, dus het kan wat schommelen. Kijk vooral naar de trend.",
+                  "fr": "Une mesure par semaine, donc cela peut varier. Regardez surtout la tendance.",
+                  "en": "One measurement per week, so it can fluctuate. Focus on the trend."},
+})
+
+THEME_FALLBACK = {"other": {"nl": "Algemeen", "fr": "Général", "en": "General"}}
+
+
+def load_ai_config() -> tuple[dict, list[tuple[str, str]], tuple, list[tuple[str, re.Pattern]]]:
+    st = json.loads((CONFIG / "ai_settings.json").read_text(encoding="utf-8"))
+    qs = []
+    for raw in (CONFIG / "ai_questions.txt").read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if line and not line.startswith("#") and "|" in line:
+            th, q = (x.strip() for x in line.split("|", 1))
+            qs.append((th, q))
+    us, others = None, []
+    for raw in (CONFIG / "ai_brands.txt").read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "|" not in line:
+            continue
+        name, pats = (x.strip() for x in line.split("|", 1))
+        rx = re.compile("|".join(p.strip() for p in pats.split(",") if p.strip()), re.I)
+        if name.upper().startswith("ONS:"):
+            us = (name[4:].strip(), rx)
+        else:
+            others.append((name, rx))
+    return st, qs, us, others
+
+
+class NoSearch(Exception):
+    pass
+
+
+def ask_gemini(q: str, model: str, grounded: bool) -> tuple[str, list[str]]:
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    body = {"contents": [{"role": "user", "parts": [{"text": q}]}],
+            "generationConfig": {"temperature": 0.4, "maxOutputTokens": 1200}}
+    if grounded:
+        body["tools"] = [{"google_search": {}}]
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                         headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                data = json.loads(r.read())
+            cand = (data.get("candidates") or [{}])[0]
+            text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []))
+            srcs = []
+            for ch in (cand.get("groundingMetadata") or {}).get("groundingChunks", []) or []:
+                w = ch.get("web") or {}
+                srcs.append((w.get("title") or w.get("uri") or "").strip())
+            return text, [s for s in srcs if s]
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode(errors="ignore")[:400]
+            if grounded and (e.code in (400, 403) or re.search(r"search|ground|billing|not available|not supported", detail, re.I)):
+                raise NoSearch(detail)
+            if e.code in (429, 500, 503) and attempt < 2:
+                time.sleep(25 * (attempt + 1))
+                continue
+            raise RuntimeError(f"HTTP {e.code}: {detail[:160]}")
+    raise RuntimeError("geen antwoord")
+
+
+def run_ai_visibility(now: dt.datetime) -> None:
+    if not os.environ.get("GEMINI_API_KEY", "").strip():
+        log("AI-zichtbaarheid: geen GEMINI_API_KEY, overgeslagen.")
+        return
+    st, qs, us, others = load_ai_config()
+    if not qs or not us:
+        return
+    AIDATA.mkdir(parents=True, exist_ok=True)
+    grounded = bool(st.get("try_google_search", True))
+    models = list(st["models"])
+    log(f"AI-zichtbaarheid: {len(qs)} vragen stellen…")
+    results = []
+    for th, q in qs:
+        text, srcs, used = None, [], None
+        for model in list(models):
+            try:
+                text, srcs = ask_gemini(q, model, grounded)
+                used = model
+                break
+            except NoSearch as e:
+                log(f"  Google Search niet beschikbaar ({str(e)[:90]}…). Ik meet verder zonder.")
+                grounded = False
+                try:
+                    text, srcs = ask_gemini(q, model, False)
+                    used = model
+                    break
+                except Exception as e2:  # noqa: BLE001
+                    log(f"  ! {model}: {e2}")
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! {model}: {e}")
+                if len(models) > 1:
+                    models.remove(model)  # dit model werkt vandaag niet, volgende proberen
+        if text is None:
+            continue
+        blob = text + " " + " ".join(srcs)
+        found = [name for name, rx in others if rx.search(blob)]
+        results.append({"theme": th, "q": q, "model": used,
+                        "mentioned": bool(us[1].search(text)) or any(us[1].search(s) for s in srcs),
+                        "cited": any(us[1].search(s) for s in srcs),
+                        "brands": found, "sources": srcs[:8], "answer": text[:1500]})
+        log(f"  {'✓' if results[-1]['mentioned'] else '·'} {q[:70]}")
+        time.sleep(st.get("pause_seconds", 5))
+    if not results:
+        log("AI-zichtbaarheid: geen antwoorden gekregen.")
+        return
+    data = {"date": now.date().isoformat(), "generated_at": now.isoformat(timespec="minutes"),
+            "grounded": grounded, "us": us[0], "results": results,
+            "model": ", ".join(sorted({r["model"] for r in results if r.get("model")}))}
+    (AIDATA / f"{now:%Y-%m-%d}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    render_ai_site()
+
+
+A_CSS = """
+.qa{border-top:1px solid var(--line);padding:14px 0}.qa:first-of-type{border-top:0}
+.qa h4{margin:4px 0 6px;font-size:16px;line-height:1.35}
+.pill{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}
+.pill.y{background:#dcfce7;color:#166534}.pill.n{background:#fff1d6;color:#9a5b00}.pill.s{background:var(--sky2);color:var(--navy)}
+.others{font-size:13px;color:var(--muted);margin:4px 0}
+details{margin-top:6px}summary{cursor:pointer;font-size:13px;color:var(--navy);font-weight:600}
+details pre{white-space:pre-wrap;font:13px/1.5 inherit;font-family:inherit;background:var(--grey);border-radius:10px;padding:12px;margin:8px 0 0;max-height:320px;overflow:auto}
+.bar.us u{background:var(--yellow)}
+.spark{width:100%;height:120px}
+.method{font-size:13px;color:var(--soft);margin:-10px 0 18px}
+"""
+
+
+def render_ai_site() -> None:
+    AIDATA.mkdir(parents=True, exist_ok=True)
+    settings = load_settings()
+    themes = {**load_reddit_settings()["themes"], **THEME_FALLBACK}
+    tl = lambda k: T(themes.get(k, THEME_FALLBACK["other"]))
+    weeks = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(AIDATA.glob("*.json"), reverse=True)]
+    e = html.escape
+    if not weeks:
+        body, foot, kicker = f'<div class="panel" style="margin-top:26px">{T(UI["a_nodata"])}</div>', "", "AI"
+    else:
+        cur = weeks[0]
+        R = cur["results"]
+        n = len(R)
+        pct = lambda w: round(100 * sum(r["mentioned"] for r in w["results"]) / max(1, len(w["results"])))
+        p_now = pct(cur)
+        cite = (f'<b>{round(100 * sum(r["cited"] for r in R) / n)}%</b><span class="ks">{T(UI["a_cite_s"])}</span>'
+                if cur.get("grounded") else f'<b>–</b><span class="ks">{T(UI["a_cite_na"])}</span>')
+        counts: dict[str, int] = {}
+        for r in R:
+            for b in r["brands"]:
+                counts[b] = counts.get(b, 0) + 1
+        top_other = max(counts.items(), key=lambda kv: kv[1], default=None)
+        if len(weeks) > 1:
+            d = p_now - pct(weeks[1])
+            trend = f'<b class="{"good" if d >= 0 else ""}">{"+" if d >= 0 else ""}{d}</b><span class="ks">{T(UI["a_trend_s"])}</span>'
+        else:
+            trend = f'<b>–</b><span class="ks">{T(UI["a_first"])}</span>'
+        kpis = (f'<div class="kpis">'
+                f'<div class="kpi"><small>{T(UI["a_ment"])}</small><b class="good">{p_now}%</b>'
+                f'<span class="ks">{T({l: UI["a_ment_s"][l].format(n=n) for l in LANGS})}</span></div>'
+                f'<div class="kpi"><small>{T(UI["a_cite"])}</small>{cite}</div>'
+                f'<div class="kpi hot"><small>{T(UI["a_comp"])}</small><b>{e(top_other[0]) if top_other else "–"}</b>'
+                f'<span class="ks">{top_other[1] if top_other else 0} {T(UI["a_comp_s"])}</span></div>'
+                f'<div class="kpi"><small>{T(UI["a_trend"])}</small>{trend}</div></div>')
+        method = f'<p class="method">{T(UI["a_grounded"] if cur.get("grounded") else UI["a_ungrounded"])} {T(UI["a_note"])}</p>'
+        # per thema
+        th_tot: dict[str, list[int]] = {}
+        for r in R:
+            th_tot.setdefault(r["theme"], [0, 0])
+            th_tot[r["theme"]][0] += r["mentioned"]
+            th_tot[r["theme"]][1] += 1
+        tb = "".join(
+            f'<div class="bar"><div>{tl(k)}<span>{m}/{t}</span></div><i><u style="width:{round(100 * m / t)}%"></u></i></div>'
+            for k, (m, t) in sorted(th_tot.items(), key=lambda kv: -kv[1][0] / kv[1][1]))
+        # share of voice (wij + anderen)
+        sov = [(us_name := cur.get("us", "Testaankoop"), sum(r["mentioned"] for r in R), True)] + \
+              [(k, v, False) for k, v in sorted(counts.items(), key=lambda kv: -kv[1])[:10]]
+        mx = max([v for _, v, _ in sov] + [1])
+        sb = "".join(f'<div class="bar{" us" if isus else ""}"><div>{e(k)}<span>{v}</span></div>'
+                     f'<i><u style="width:{round(100 * v / mx)}%"></u></i></div>' for k, v, isus in sov)
+        # verloop
+        hist = ""
+        if len(weeks) > 1:
+            pts = list(reversed([(w["date"], pct(w)) for w in weeks[:12]]))
+            W, H = 300, 110
+            step = W / max(1, len(pts) - 1)
+            xy = [(round(i * step, 1), round(H - 10 - (H - 20) * v / 100, 1)) for i, (_, v) in enumerate(pts)]
+            poly = " ".join(f"{x},{y}" for x, y in xy)
+            dots = "".join(f'<circle cx="{x}" cy="{y}" r="3.5" fill="#005a9a"><title>{d}: {v}%</title></circle>'
+                           for (x, y), (d, v) in zip(xy, pts))
+            hist = (f'<div class="panel"><h3>{T(UI["a_hist"])}</h3><svg class="spark" viewBox="-6 0 {W + 12} {H}" preserveAspectRatio="none">'
+                    f'<polyline points="{poly}" fill="none" stroke="#005a9a" stroke-width="2.5"/>{dots}</svg>'
+                    f'<p class="fine">{pts[0][0]} → {pts[-1][0]}</p></div>')
+        # vragen
+        qrows = []
+        for r in sorted(R, key=lambda r: (r["mentioned"], r["theme"])):
+            pill = (f'<span class="pill y">✓ {T(UI["a_yes"])}</span>' if r["mentioned"]
+                    else f'<span class="pill n">✗ {T(UI["a_no"])}</span>')
+            if r.get("cited"):
+                pill += f' <span class="pill s">🔗 {T(UI["a_src"])}</span>'
+            oth = (f'<div class="others">{T(UI["a_others"])} {e(", ".join(r["brands"]))}</div>' if r["brands"] else "")
+            qrows.append(f'<div class="qa"><div class="qmeta"><span class="tag">{tl(r["theme"])}</span> {pill}</div>'
+                         f'<h4>{e(r["q"])}</h4>{oth}<details><summary>{T(UI["a_answer"])}</summary>'
+                         f'<pre>{e(r["answer"])}</pre></details></div>')
+        main = f'<div class="panel"><h3>{T(UI["a_qs"])}</h3>{"".join(qrows)}</div>'
+        side = (f'<aside><div class="panel"><h3>{T(UI["a_bytheme"])}</h3>{tb}</div>'
+                f'<div class="panel"><h3>{T(UI["a_sov"])}</h3><p class="fine" style="margin-top:-8px">{T(UI["a_sov_s"])}</p>{sb}</div>'
+                f'{hist}</aside>')
+        body = f'{kpis}{method}<div class="grid"><div>{main}</div>{side}</div>'
+        g = dt.datetime.fromisoformat(cur["generated_at"])
+        foot = (f'{T(UI["made"])} {T({l: f"{fmt_date(g.date(), l)} {g:%H:%M}" for l in LANGS})} · '
+                f'{n} vragen · {e(cur.get("model", ""))}')
+        kicker = f'{T(UI["week"])} {date_T(dt.date.fromisoformat(cur["date"]))}'
+    page = f"""<!DOCTYPE html>
+<html lang="nl" data-lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI-zichtbaarheid · {e(settings['site_title'])}</title><style>{CSS}{R_CSS}{A_CSS}</style><script>{JS}</script></head>
+<body class="wide">{topbar("", "ai")}
+<header class="hero"><div class="wrap"><div class="kicker">{kicker}</div>
+<h1>{T(UI['a_title'])}</h1><p>{T(UI['a_sub'])}</p></div></header>
+<main class="wrap">{body}<footer>{foot}</footer></main></body></html>"""
+    (DOCS / "ai.html").write_text(page, encoding="utf-8")
+    log("AI-zichtbaarheid pagina gebouwd.")
+
+
 # ---------------------------------------------------------------- main
 
 def main() -> int:
@@ -998,6 +1268,7 @@ def main() -> int:
     if os.environ.get("RENDER_ONLY") == "1":
         render_site(settings)
         render_reddit_site()
+        render_ai_site()
         return 0
     if not should_run(now):
         return 0
@@ -1018,6 +1289,10 @@ def main() -> int:
         run_reddit(settings, now)
     except Exception as e:  # noqa: BLE001
         log(f"! Reddit-radar mislukt: {e}")
+    try:  # AI-zichtbaarheid: ook hier mag een fout de rest nooit breken
+        run_ai_visibility(now)
+    except Exception as e:  # noqa: BLE001
+        log(f"! AI-zichtbaarheid mislukt: {e}")
     return 0
 
 
