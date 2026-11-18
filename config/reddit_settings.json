@@ -1,6 +1,6 @@
 {
   "top_questions": 8,
-  "max_posts_for_ai": 300,
+  "max_posts_for_ai": 200,
   "themes": {
     "parcels":   {"nl": "Pakjes & levering", "fr": "Colis & livraison", "en": "Parcels & delivery"},
     "energy":    {"nl": "Energie", "fr": "Énergie", "en": "Energy"},
