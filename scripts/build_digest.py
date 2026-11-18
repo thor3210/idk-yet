@@ -187,27 +187,40 @@ ARTIKELS:
 """ + "\n".join(lines)
 
 
-def call_gemini(prompt: str, settings: dict) -> dict | None:
+def _json_from_text(text: str):
+    text = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        a, b = text.find("{"), text.rfind("}")  # soms staat er tekst rond de JSON
+        if a >= 0 and b > a:
+            return json.loads(text[a:b + 1])
+        raise
+
+
+def call_gemini(prompt: str, settings: dict, models: list | None = None, timeout: int = 240,
+                max_tokens: int = 16000) -> dict | None:
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         log("Geen GEMINI_API_KEY gevonden, ik gebruik de reservemethode.")
         return None
     body = json.dumps({
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3},
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3,
+                             "maxOutputTokens": max_tokens},
     }).encode()
-    for model in settings["models"]:
+    for model in (models or settings["models"]):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         for attempt in range(3):
             try:
                 req = urllib.request.Request(url, data=body, method="POST", headers={
                     "Content-Type": "application/json", "x-goog-api-key": key})
-                with urllib.request.urlopen(req, timeout=100) as r:
+                with urllib.request.urlopen(req, timeout=timeout) as r:
                     data = json.loads(r.read())
-                text = data["candidates"][0]["content"]["parts"][0]["text"]
-                text = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
-                result = json.loads(text)
-                log(f"AI-selectie gelukt met {model}.")
+                cand = data["candidates"][0]
+                text = "".join(p.get("text", "") for p in cand["content"]["parts"])
+                result = _json_from_text(text)
+                log(f"AI gelukt met {model}.")
                 result["model"] = model
                 return result
             except urllib.error.HTTPError as e:
@@ -217,8 +230,13 @@ def call_gemini(prompt: str, settings: dict) -> dict | None:
                     time.sleep(20 * (attempt + 1))
                     continue
                 break  # ander probleem (bv. model bestaat niet) -> volgend model
+            except (TimeoutError, OSError) as e:
+                log(f"  ! {model}: duurde te lang of verbinding weg ({e})")
+                if attempt < 1:
+                    continue
+                break
             except Exception as e:  # noqa: BLE001
-                log(f"  ! {model}: {e}")
+                log(f"  ! {model}: antwoord onbruikbaar ({str(e)[:120]})")
                 break
     return None
 
@@ -452,12 +470,19 @@ def _search_text(i: dict) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", txt) if unicodedata.category(c) != "Mn")
 
 
+ONLY_TABS: set = set()  # leeg = alle bestaande tabbladen tonen
+
+
 def topbar(prefix: str, active: str) -> str:
     tabs = [("digest", "index.html", UI["tab_digest"]), ("reddit", "reddit.html", UI["tab_reddit"]),
             ("ai", "ai.html", UI["tab_ai"])]
+    # alleen tabbladen tonen die echt bestaan (zo werkt bv. een losse Reddit-radar ook)
+    tabs = [t for t in tabs if t[0] == active or (DOCS / t[1]).exists()]
+    if ONLY_TABS:
+        tabs = [t for t in tabs if t[0] in ONLY_TABS]
     nav = "".join(f'<a class="tab{" on" if k == active else ""}" href="{prefix}{href}">{T(lab)}</a>'
-                  for k, href, lab in tabs)
-    return (f'<div class="top"><div class="wrap"><a class="brand" href="{prefix}index.html"><i></i>'
+                  for k, href, lab in tabs) if len(tabs) > 1 else ""
+    return (f'<div class="top"><div class="wrap"><a class="brand" href="{prefix}{tabs[0][1] if tabs else "index.html"}"><i></i>'
             f'<span class="brandtxt">{T(UI["team"])}</span></a><nav class="tabs">{nav}</nav>'
             '<nav class="langs" aria-label="Taal / Langue / Language"><button data-l="nl">NL</button>'
             '<button data-l="fr">FR</button><button data-l="en">EN</button></nav></div></div>')
@@ -585,6 +610,9 @@ UI.update({
                    "en": "Quotes are paraphrased by AI, without names."},
     "r_upv":      {"nl": "upvotes", "fr": "votes", "en": "upvotes"},
     "r_com":      {"nl": "reacties", "fr": "commentaires", "en": "comments"},
+    "r_failed":   {"nl": "⚠️ De AI-analyse lukte deze keer niet. Je ziet alleen de populairste posts, zonder thema's of percentages. Start de run opnieuw (Actions → Run workflow).",
+                   "fr": "⚠️ L'analyse IA a échoué cette fois. Vous ne voyez que les posts les plus populaires. Relancez l'exécution (Actions → Run workflow).",
+                   "en": "⚠️ The AI analysis failed this time. You only see the most popular posts, without themes or percentages. Run it again (Actions → Run workflow)."},
     "r_none":     {"nl": "Geen vragen voor deze filter.", "fr": "Aucune question pour ce filtre.", "en": "No questions for this filter."},
 })
 
@@ -670,7 +698,7 @@ def reddit_prompt(posts: list[dict], mentions: list[dict], rs: dict) -> str:
     answers = "\n".join(l.strip() for l in (CONFIG / "our_answers.txt").read_text(encoding="utf-8").splitlines()
                         if l.strip() and not l.strip().startswith("#"))
     themes = ", ".join(f'"{k}" ({v["nl"]})' for k, v in rs["themes"].items())
-    plines = [f"[{i}] r/{p['sub']} | score {p['score']} | {p['comments']} reacties | {p['title']} — {p['snippet']}"
+    plines = [f"[{i}] r/{p['sub']} | score {p['score']} | {p['comments']} reacties | {p['title']} — {p['snippet'][:160]}"
               for i, p in enumerate(posts)]
     mlines = [f"[m{i}] r/{p['sub']} | {p['title']} — {p['snippet']}" for i, p in enumerate(mentions)]
     return f"""Je werkt voor Testaankoop / Test Achats (Belgische consumentenorganisatie, deel van Euroconsumers).
@@ -758,7 +786,16 @@ def run_reddit(settings: dict, now: dt.datetime) -> None:
     week_ago = (now - dt.timedelta(days=7)).astimezone(dt.timezone.utc).isoformat()
     m7 = [m for m in mentions if m["created"] >= week_ago]
 
-    ai = call_gemini(reddit_prompt(posts, mentions[:60], rs), settings)
+    lite_first = [m for m in settings["models"] if "lite" in m] + [m for m in settings["models"] if "lite" not in m]
+    ai = None
+    for n in (rs.get("max_posts_for_ai", 200), 100, 50):  # lukt het niet, dan met minder posts
+        posts_n = posts[:n]
+        log(f"Reddit-radar: AI-analyse van {len(posts_n)} posts…")
+        ai = call_gemini(reddit_prompt(posts_n, mentions[:40], rs), settings, models=lite_first)
+        if ai and ai.get("consumer"):
+            posts = posts_n
+            break
+        ai = None
     themes = rs["themes"]
     data = {"date": now.date().isoformat(), "generated_at": now.isoformat(timespec="minutes"),
             "subs": ok_subs, "n_posts": len(posts), "mentions_7": len(m7), "mentions_30": len(mentions)}
@@ -810,7 +847,7 @@ def run_reddit(settings: dict, now: dt.datetime) -> None:
                      "top": [{**{k: p[k] for k in ("sub", "title", "url", "score", "comments", "created")},
                               "theme": "other", "have": False, "what": tri(""), "action": tri("")}
                              for p in posts[: rs["top_questions"]]],
-                     "method": "populariteit (reserve)", "sentiment": {"pos": 0, "neu": 0, "neg": 0},
+                     "method": "populariteit (reserve)", "ai_failed": True, "sentiment": {"pos": 0, "neu": 0, "neg": 0},
                      "summary": tri(""), "quotes": []})
     (RDATA / f"{now:%Y-%m-%d}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     render_reddit_site()
@@ -965,9 +1002,11 @@ def render_reddit_site() -> None:
                     if ch > 0 and (best is None or ch > best[1]):
                         best = (k, ch)
             riser = best
-        last30 = [w for w in weeks if w["date"] >= (dt.date.fromisoformat(cur["date"]) - dt.timedelta(days=27)).isoformat()]
-        body = (_reddit_block({**cur, "subs": cur.get("subs", [])}, rs, cur.get("mentions_7", 0), riser, "r7")
-                + _reddit_block(_agg(last30), rs, cur.get("mentions_30", 0), None, "r30"))
+        last30 = [w for w in weeks if not w.get("ai_failed") and w["date"] >= (dt.date.fromisoformat(cur["date"]) - dt.timedelta(days=27)).isoformat()]
+        warn = (f'<div class="panel" style="margin-top:26px;border:2px solid var(--yellow);background:#fffaf0">'
+                f'{T(UI["r_failed"])}</div>') if cur.get("ai_failed") else ""
+        body = warn + (_reddit_block({**cur, "subs": cur.get("subs", [])}, rs, cur.get("mentions_7", 0), riser, "r7")
+                + _reddit_block(_agg(last30 or [cur]), rs, cur.get("mentions_30", 0), None, "r30"))
         d = dt.date.fromisoformat(cur["date"])
         g = dt.datetime.fromisoformat(cur["generated_at"])
         foot = (f'{T(UI["made"])} {T({l: f"{fmt_date(g.date(), l)} {g:%H:%M}" for l in LANGS})} · '
