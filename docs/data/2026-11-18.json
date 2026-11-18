@@ -1,0 +1,197 @@
+{
+  "tldr": {
+    "nl": "De Europese Commissie heeft de langverwachte Digital Fairness Act voorgesteld tegen misleidende online patronen en agressieve AI-praktijken. Tegelijk zetten autonome shopping-agents (ChatGPT Wallet, Klarna) grote stappen, maar waarschuwen nieuwe studies al voor AI die consumenten naar nepshops leidt.",
+    "fr": "La Commission européenne a présenté sa proposition de Digital Fairness Act contre les pièges en ligne et les dérives de l'IA. En parallèle, le commerce agentique accélère (ChatGPT Wallet, Klarna), alors que des études alertent déjà sur des chatbots recommandant de faux sites marchands.",
+    "en": "The European Commission has unveiled the Digital Fairness Act tackling deceptive patterns and AI commerce risks. Concurrently, agentic shopping is surging with ChatGPT Wallet and Klarna, while new studies reveal AI bots are already directing consumers to scam websites."
+  },
+  "items": [
+    {
+      "category": "Regelgeving",
+      "headline": {
+        "nl": "Europese Commissie presenteert voorstel voor Digital Fairness Act",
+        "fr": "La Commission européenne dévoile sa proposition de Digital Fairness Act",
+        "en": "European Commission unveils Digital Fairness Act proposal"
+      },
+      "summary": {
+        "nl": "De EU stelt strenge regels voor tegen dark patterns, misleidende abonnementsmodellen, verslavend app-design en ongecontroleerde AI-koopagenten, met boetes tot 6% van de wereldwijde omzet.",
+        "fr": "L'UE propose des règles strictes ciblant les dark patterns, les pièges d'abonnement, le design addictif et les agents d'achat IA, avec des amendes pouvant atteindre 6 % du chiffre d'affaires mondial.",
+        "en": "The EU proposed strict regulations curbing dark patterns, subscription traps, addictive design, and AI shopping agents, backed by fines of up to 6% of global turnover."
+      },
+      "why": {
+        "nl": "Dit is de belangrijkste herziening van het EU-consumentenrecht in jaren en biedt Euroconsumers munitie om manipulatie digitaal aan te pakken.",
+        "fr": "Il s'agit de la réforme du droit de la consommation la plus cruciale depuis des années, renforçant les moyens d'action d'Euroconsumers contre la manipulation en ligne.",
+        "en": "This is the most critical overhaul of EU consumer law in years, empowering Euroconsumers to challenge deceptive online practices."
+      },
+      "priority": 1,
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQaXBwT3B1WV9WM3hqQmJTT2dhdERkT0t4UGpXcFhiNzhMamxzSWtBeXo4V0lzUnpQZzU3cnpXY1pvcWhraTU4eWhEUzNpRHpfd25BbGNTamJxMlgwbGh5MEVvNXZiQ2c0QUdzaU83TWVqZzlqZl90YnUxQW10dEVrcWlGUFY4bnV4Y3lLcWtQazFxNjlqbmpycGgyYUluNVl0aWFaRXNRRWJDS29Pd3NvODR4aWtvZmxEcnFmSkhsMVVIRHcyM2NVVGFRTXVlWTVQSUVEVU8xOGFMdw?oc=5",
+      "source": "Inside Global Tech",
+      "published": "2026-11-18T11:21:17+01:00",
+      "original_title": "The EU Digital Fairness Act Proposal: European Commission Proposes Major Update of EU Consumer Law"
+    },
+    {
+      "category": "Nieuwe tech & producten",
+      "headline": {
+        "nl": "OpenAI introduceert ChatGPT Wallet voor autonome betalingen",
+        "fr": "OpenAI lance ChatGPT Wallet pour permettre à l'IA d'effectuer des achats",
+        "en": "OpenAI launches ChatGPT Wallet enabling autonomous AI payments"
+      },
+      "summary": {
+        "nl": "Met de nieuwe Wallet-functie kan ChatGPT namens gebruikers online aankopen doen en direct afrekenen via AI-agents.",
+        "fr": "Avec sa nouvelle fonctionnalité Wallet, ChatGPT peut désormais réaliser des achats en ligne et payer directement pour le compte de l'utilisateur.",
+        "en": "With the new Wallet feature, ChatGPT can autonomously complete checkout and pay for online purchases on behalf of users."
+      },
+      "why": {
+        "nl": "De overstap van advies naar autonome aankoop verandert consumentengedrag radicaal en roept prangende vragen op over aansprakelijkheid en transparantie.",
+        "fr": "Le passage du conseil à l'acte d'achat autonome bouleverse le shopping et soulève d'importantes questions de responsabilité et de transparence.",
+        "en": "The leap from product advice to autonomous execution reshapes shopping and triggers key questions around consumer liability and transparency."
+      },
+      "priority": 1,
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQNTdNQzlMTzdjaVM0S0dUc3N6MW02eTNqSDVoMHNfQjNIRE14WDVUaXBvTjNBMHgzSEdndEtndDVLV0lBckZWTDdvMjZvdXQxVng1QW1FWnBTVW5xZ3k1SnJabUVSUFNTdnctaVBBdmFNWmM5Q0ZBV3JzZE4yMWdxaFU4NnVxWGhGNnRGM2dyd3pickhaVlc0RWp2ZDdmZW9UUExicjRKOA?oc=5",
+      "source": "TipRanks",
+      "published": "2026-11-13T17:59:46+01:00",
+      "original_title": "OpenAI Launches ChatGPT Wallet to Allow AI Agents to Pay for Your Shopping"
+    },
+    {
+      "category": "Nieuwe tech & producten",
+      "headline": {
+        "nl": "Reddit test door AI gegenereerde productreviewpagina's",
+        "fr": "Reddit teste des pages d'avis produits générées par l'IA",
+        "en": "Reddit tests AI-generated product review pages"
+      },
+      "summary": {
+        "nl": "Reddit bundelt discussies en ervaringen uit threads automatisch tot gestructureerde productrecensies op speciale overzichtspagina's.",
+        "fr": "Reddit regroupe automatiquement les avis et discussions de sa communauté sous forme de fiches produits synthétisées par IA.",
+        "en": "Reddit is aggregating community conversations into dedicated, AI-summarized product review pages."
+      },
+      "why": {
+        "nl": "Reddit daagt traditionele vergelijkers en testorganisaties uit door 'echte consumentenervaringen' schaalbaar en scanbaar te maken.",
+        "fr": "Reddit concurrence directement les comparateurs traditionnels en rendant les avis communautaires facilement exploitables.",
+        "en": "Reddit directly rivals traditional product testing by scaling authentic peer discussions into structured buying guides."
+      },
+      "priority": 1,
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUFZqNl9OdG93Q3k4THpvbzRTbjRCU3V1QlZGalJyV2x4YkdiRDBOOXA2UkR4QThqdVlpdFQ0V0tUWjhDdTY1YXhXUS1XUGdtRnhNSk9iRjB0WGx2V2VZY3RZdDRsc0xkaG4zSFlFRF9HZE1fYVd2dXV1ZjNIcmhTMlVGWGRYTXVqS0UyYlBkbUtRMmNHM0I2UGxn?oc=5",
+      "source": "Yahoo Tech",
+      "published": "2026-11-12T17:02:58+01:00",
+      "original_title": "Reddit Launches AI-Powered Product Review Pages Built From Community Discussions"
+    },
+    {
+      "category": "Nieuwe tech & producten",
+      "headline": {
+        "nl": "Onderzoek: AI-chatbots bevelen neppe webshops aan",
+        "fr": "Une étude révèle que les chatbots IA recommandent de fausses boutiques en ligne",
+        "en": "Study shows AI chatbots recommend fraudulent shopping websites"
+      },
+      "summary": {
+        "nl": "Uit nieuw onderzoek blijkt dat populaire AI-assistenten regelmatig frauduleuze en malafide webwinkels tippen aan gebruikers die productadvies zoeken.",
+        "fr": "Une nouvelle étude démontre que les chatbots IA les plus populaires recommandent régulièrement des sites marchands frauduleux lors de requêtes shopping.",
+        "en": "A new investigation reveals leading conversational AI tools frequently suggest scam webstores to consumers searching for products."
+      },
+      "why": {
+        "nl": "Euroconsumers kan zich profileren als betrouwbare waakhond door benchmarks te publiceren over hoe veilig en betrouwbaar AI-shoppingtools echt zijn.",
+        "fr": "Euroconsumers a une opportunité majeure de tester et dénoncer la fiabilité douteuse des recommandations marchandes faites par l'IA.",
+        "en": "Euroconsumers can establish leadership by benchmarking the accuracy and safety of AI-generated retail recommendations."
+      },
+      "priority": 1,
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPcXVBU2sxNWh5eHhiaG9kM2dtR0xXZmhwc0w2a3ozWmVMQ1hmQnc3NG9tR2FUazVRYW5jQXFRaUpLQlFyT1JGM0lMYTVxOU1oNGgwZ0E4eFgwdWUtR243Tk81WHVXV3FiY0V0b1dlVlFvUHNpWGVoOHBzbllXREJBd21LV0lOdWNPZzB4QnBrVVpmUVN2OHU5b3FHLTVBTWt4cUQ5SFRFeU5DUEFrcFV2elJFdzFFRC0yT25RR1FFQjRpbW91NGVvYg?oc=5",
+      "source": "The Verge",
+      "published": "2026-11-12T18:00:00+01:00",
+      "original_title": "AI chatbots are recommending fake retail websites, study finds"
+    },
+    {
+      "category": "Grote ontwikkelingen",
+      "headline": {
+        "nl": "Klarna breidt autonome AI-assistent uit naar prijsvergelijking en aankoop",
+        "fr": "Klarna fait évoluer son assistant IA vers l'achat autonome et le meilleur prix",
+        "en": "Klarna expands agentic AI assistant to automate price search and checkout"
+      },
+      "summary": {
+        "nl": "Klarna's geüpgradede agent zoekt het beste product tegen de laagste prijs en rondt de aankoop zelfstandig af met uitgestelde betaling.",
+        "fr": "L'assistant IA de Klarna trouve le produit idéal au meilleur prix et gère la commande de bout en bout avec son modèle de paiement différé.",
+        "en": "Klarna upgraded its AI agent to find best-value products and execute purchases end-to-end using its deferred payment model."
+      },
+      "why": {
+        "nl": "Fintech-partijen worden directe concurrenten op ons kerndomein (onafhankelijk prijs- en productvergelijk), gecombineerd met kredietverlening.",
+        "fr": "Les acteurs de la fintech s'attaquent à notre cœur de métier (la comparaison de prix) tout en y intégrant leurs solutions de crédit.",
+        "en": "Fintech players are encroaching on our core value proposition (price comparison) by embedding it into proprietary credit flows."
+      },
+      "priority": 2,
+      "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxPM0ZOTHY5VXBMNVJKSU8tQkFqckY0T2V5TlpWUlZ2a2VzMGVHSzZ5Tlo5YUE3VW5Eb2lWUjJYeGNneXgzMzljTnhtTy15anlCUDllS3lHWk91LWlLcDBVVkNtZml5LXRoLWxRMmUteEZhRnVOVTVnYXotWUo0bjJaT1V2dDhZYURLVmx1VERsZ1ZyQ2ZmTWVJZjI4bHZTSUpvMEF6S3hmUXhpVlZ3N2pkLXRxNFg3V1dXU2pUeXJzeEc0a1dpRzNmVlE3YTlIbTY1elpNSzFsQnk0c2syUFVneXZGRGR5VDIxS2dhWFBKWmdPQjY3QXV1VkhoVlRrVnBqYllkSDAzb0dob3pCVGhuVS1ZVWN1bENFRkRxV1hsZXBfQ25RbnNR?oc=5",
+      "source": "STT Info",
+      "published": "2026-11-17T15:26:00+01:00",
+      "original_title": "From returns to restaurant bookings: Klarna’s AI assistant finds the best product & price, buys it for you, and you don’t pay until it arrives"
+    },
+    {
+      "category": "Regelgeving",
+      "headline": {
+        "nl": "EU waarschuwt Temu voor falende bescherming tegen onveilige producten",
+        "fr": "L'UE accuse Temu de manquer à son devoir face aux produits dangereux",
+        "en": "EU accuses Temu of failing to protect consumers from unsafe products"
+      },
+      "summary": {
+        "nl": "Onder de Digital Services Act pakt Brussel Temu aan wegens het onvoldoende weren van illegale en onveilige consumentenproducten op het platform.",
+        "fr": "Dans le cadre du DSA, Bruxelles accuse la plateforme chinoise Temu d'inaction face à la vente de produits dangereux et illégaux.",
+        "en": "Under the DSA, the European Commission is stepping up action against Temu for failing to prevent the sale of illegal and hazardous goods."
+      },
+      "why": {
+        "nl": "Sluit nauw aan bij onze lopende gezamenlijke campagnes en producttesten naar schadelijke non-food imports via Chinese platforms.",
+        "fr": "S'inscrit directement dans nos campagnes d'alerte et tests comparatifs récents ciblant les produits non conformes vendus sur les plateformes chinoises.",
+        "en": "Directly supports our collective testing and advocacy campaigns targeting unsafe non-food imports on global e-commerce platforms."
+      },
+      "priority": 2,
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPb21TOC02WXh3b0ZjazlDamJsOC1YX2I0d1VFTVBTc3RldTlsZGxMbzNZbmlpWnRXaEhkVjZ1VVJGNUF5cVNFT01QbmJ5d1VHZExGSFhsdmtfcDdoMU1WcENvU2EyR08zelppTXlmRE9jbFlSMXpfNGlNYkl3SUhDdEdiNXZnbmF6MDRxcHdGWTZpam5WVGFia0RKMkZRUVVD?oc=5",
+      "source": "Head Topics",
+      "published": "2026-11-17T13:53:00+01:00",
+      "original_title": "EU Accuses Temu of Failing to Protect Consumers from Unsafe Products"
+    },
+    {
+      "category": "Inspiratie & kansen",
+      "headline": {
+        "nl": "Test van 12 AI-boekingstools toont grote prijsfouten bij hotels",
+        "fr": "Un test sur 12 outils de voyage IA révèle de lourdes erreurs de prix sur les hôtels",
+        "en": "Test of 12 AI travel booking tools exposes widespread hotel pricing errors"
+      },
+      "summary": {
+        "nl": "Onderzoek toont aan dat AI-tools vluchtprijzen vaak correct weergeven, maar bij hotelboekingen stelselmatig verouderde of onjuiste tarieven presenteren.",
+        "fr": "Un banc d'essai montre que si les prix des vols sont fiables via l'IA, les tarifs hôteliers affichés sont très souvent erronés ou obsolètes.",
+        "en": "A benchmark of 12 AI travel tools found flight prices were largely accurate, whereas hotel plugins frequently hallucinated or showed outdated prices."
+      },
+      "why": {
+        "nl": "Perfect format voor onze eigen testlabs: het systematisch benchmarken van 'AI-bespaartools' op accuraatheid en verborgen kosten.",
+        "fr": "Une méthodologie inspirante pour nos laboratoires : évaluer rigoureusement la fiabilité des outils d'optimisation budgétaire par IA.",
+        "en": "Inspiring test protocol for our labs to systematically audit AI travel and savings assistants for hallucinations and hidden fees."
+      },
+      "priority": 2,
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5nUG1OdkRrQmQycGJuV0N1MmZWYUhSQzFPQVN6dzJiT1dFYngxNmNZTHVfMTVSSDVkem9QczFfSmlubXNaLTJoY29LZ2V0Tm5sdk52X3dHTnpLeDZtRFE5OXpkUkRWTGM?oc=5",
+      "source": "Upgraded Points",
+      "published": "2026-11-13T13:30:08+01:00",
+      "original_title": "We Tested 12 AI Travel Booking Tools: Most Airline Tools Got Prices Right, Most Hotel Plugins Didn’t"
+    },
+    {
+      "category": "Nieuwe tech & producten",
+      "headline": {
+        "nl": "Proton brengt privacy-vriendelijke AI-assistent Lumo naar de desktop",
+        "fr": "Proton lance Lumo sur ordinateur, une alternative respectueuse de la vie privée à ChatGPT",
+        "en": "Proton launches privacy-focused AI assistant Lumo on desktop"
+      },
+      "summary": {
+        "nl": "Proton lanceert Lumo Desktop, waarmee consumenten lokale taken kunnen automatiseren met strikte controle over welke persoonlijke data de AI mag inzien.",
+        "fr": "Proton lance Lumo sur desktop, permettant aux utilisateurs d'automatiser des tâches locales tout en gardant un contrôle total sur leurs données personnelles.",
+        "en": "Proton debuted Lumo Desktop, enabling local task automation with granular user permission controls over data access."
+      },
+      "why": {
+        "nl": "Toont aan dat er een consumentenmarkt ontstaat voor privacy-first AI, een domein waar Euroconsumers betrouwbare alternatieven kan aanbevelen.",
+        "fr": "Illustre l'émergence d'une IA respectueuse de la vie privée, une catégorie d'outils qu'Euroconsumers devrait évaluer et promouvoir.",
+        "en": "Highlights the growing market for privacy-first AI tools, an area where Euroconsumers can guide consumers toward ethical alternatives."
+      },
+      "priority": 2,
+      "url": "https://techcrunch.com/2026/11/17/protons-lumo-a-privacy-focused-alternative-to-chatgpt-and-claude-arrives-on-desktop/",
+      "source": "TechCrunch",
+      "published": "2026-11-17T18:32:25+01:00",
+      "original_title": "Proton’s Lumo, a privacy-focused alternative to ChatGPT and Claude, arrives on desktop"
+    }
+  ],
+  "method": "AI (gemini-flash-latest)",
+  "date": "2026-11-18",
+  "generated_at": "2026-11-18T12:09+01:00",
+  "candidates": 492
+}
