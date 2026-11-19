@@ -1,24 +1,11 @@
 {
-  "site_title": "Innovation Weekly",
-  "site_subtitle": "De belangrijkste ontwikkelingen van de week voor Euroconsumers",
-  "language": "Nederlands",
-  "days_back": 7,
-  "max_items": 10,
-  "max_candidates": 250,
-  "categories": [
-    "Nieuwe tech & producten",
-    "Regelgeving",
-    "Grote ontwikkelingen",
-    "Inspiratie & kansen"
-  ],
   "models": [
     "gemini-flash-latest",
-    "gemini-flash-lite-latest",
     "gemini-2.5-flash",
+    "gemini-flash-lite-latest",
     "gemini-2.5-flash-lite"
   ],
-  "fallback_keywords": [
-    "review", "consumer", "AI", "ChatGPT", "regulation", "EU", "shopping",
-    "price", "Reddit", "search", "privacy", "DSA", "AI Act", "comparison", "test"
-  ]
+  "kansen": {"weken_vooruit": 10, "min": 10, "max": 18, "bewaar_dagen": 21},
+  "jobs": {"dagen_terug": 30, "min": 10, "max": 20, "bewaar_dagen": 28},
+  "studie": {"max_per_keer": 8, "kernpunten": 7, "meerkeuze": 10, "open_vragen": 5}
 }

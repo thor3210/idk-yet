@@ -1,0 +1,47 @@
+name: Kansen- en jobradar
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"   # elke maandag rond 6u/7u Belgische tijd
+  workflow_dispatch:
+    inputs:
+      welke:
+        description: "Wat wil je vernieuwen?"
+        type: choice
+        options: [allebei, kansen, jobs]
+        default: allebei
+  push:
+    branches: [nieuwe-tools]   # TIJDELIJK: om te testen, wordt verwijderd
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Zoeken
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WELKE: ${{ github.event.inputs.welke || 'allebei' }}
+        run: |
+          if [ "$WELKE" = "allebei" ]; then python scripts/radar.py; else python scripts/radar.py "$WELKE"; fi
+      - name: Opslaan
+        if: always()
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then echo "Niets nieuws."; exit 0; fi
+          git commit -m "Radar $(TZ=Europe/Brussels date +%F)"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done
+          exit 1
