@@ -124,9 +124,13 @@ def gemini(parts: list, *, search: bool = False, schema: dict | None = None, tim
                 log(f"  Gemini gelukt met {model} ({len(sources)} bronnen).")
                 return {"text": text, "sources": sources, "model": model}
             except urllib.error.HTTPError as e:
-                detail = e.read().decode("utf-8", "ignore")[:300].replace("\n", " ")
-                last = f"{model} HTTP {e.code}: {detail}"
+                raw = e.read().decode("utf-8", "ignore")
+                detail = raw[:200].replace("\n", " ")
+                quota = sorted(set(re.findall(r'"quotaId":\s*"([^"]+)"', raw)))
+                last = f"{model} HTTP {e.code}: {', '.join(quota) or detail}"
                 log(f"  ! {last}")
+                if any("PerDay" in q for q in quota):
+                    break  # daglimiet op: wachten helpt niet, probeer het volgende model
                 if e.code in (429, 500, 503) and attempt < 2:
                     time.sleep(25 * (attempt + 1))
                     continue
