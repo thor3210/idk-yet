@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thor&#x27;s radar</title><style>
+<title>Studiehulp</title><style>
 :root{--bg:#f4eee3;--paper:#fffbf4;--ink:#2f2a23;--muted:#776e61;--soft:#a39a8c;--line:#e8decd;
 --sage:#6f8f6a;--sage-s:#e4ebdc;--clay:#c06f4b;--clay-s:#f5e2d6;--sky:#5f879e;--sky-s:#dde8ee;
 --sun:#c9963a;--sun-s:#f6ead1;--accent:var(--sage);--accent-s:var(--sage-s);
@@ -8,7 +8,6 @@
 @media (prefers-color-scheme:dark){:root{--bg:#1c1a16;--paper:#25221d;--ink:#eee7da;--muted:#ada393;--soft:#7f776a;
 --line:#38332b;--sage-s:#2b3428;--clay-s:#3a2920;--sky-s:#233039;--sun-s:#3a3021;
 --shadow:0 1px 2px rgba(0,0,0,.25),0 10px 30px -12px rgba(0,0,0,.5)}}
-.kansen{--accent:var(--clay);--accent-s:var(--clay-s)}.jobs{--accent:var(--sky);--accent-s:var(--sky-s)}
 .studie{--accent:var(--sage);--accent-s:var(--sage-s)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",-apple-system,system-ui,Roboto,sans-serif;
@@ -26,10 +25,6 @@ header.top{padding:22px 0 0}
 .topin{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Georgia,"Iowan Old Style",serif;font-size:20px}
 .brand b{width:30px;height:30px;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:linear-gradient(135deg,var(--sage),var(--clay));display:block}
-nav.tabs{display:flex;gap:6px;background:color-mix(in srgb,var(--paper) 75%,transparent);padding:5px;border-radius:999px;
-border:1px solid var(--line);backdrop-filter:blur(8px)}
-nav.tabs a{text-decoration:none;padding:7px 15px;border-radius:999px;font-size:14.5px;color:var(--muted);transition:.2s}
-nav.tabs a:hover{color:var(--ink)}nav.tabs a.on{background:var(--ink);color:var(--paper)}
 .hero{padding:54px 0 26px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
@@ -106,9 +101,27 @@ details.open div{margin-top:8px;color:var(--muted)}
 code{background:var(--accent-s);padding:1px 7px;border-radius:6px;font-size:.92em}
 @media (max-width:600px){.item{gap:12px}.date{flex-basis:56px}.card{padding:18px}}
 </style></head>
-<body class=""><div class="blobs"><i></i><i></i><i></i></div>
-<header class="top"><div class="wrap topin"><a class="brand" href="index.html"><b></b>Thor's radar</a>
-<nav class="tabs"><a href="index.html" class="on">Home</a><a href="kansen.html" class="">Kansen</a><a href="jobs.html" class="">Jobs</a><a href="studie.html" class="">Studie</a></nav></div></header>
-<main class="wrap"><section class="hero"><span class="eyebrow">Overzicht</span><h1>Goedemiddag, Thor.</h1><p class="lead">Je eigen radar: kansen om te ontdekken, jobs om te bekijken en cursussen om te leren.</p><p class="meta">Vandaag is het donderdag 19 november 2026</p></section><div class="grid"><a class="card tool kansen" href="kansen.html"><div class="blob"></div><div class="ic">✦</div><h3>Kansen-radar</h3><p>Hackathons, wedstrijden en events in België.</p><div class="num">0<small>kansen</small></div><div class="meta">0 nieuw · nog niet bijgewerkt</div></a><a class="card tool jobs" href="jobs.html"><div class="blob"></div><div class="ic">◎</div><h3>Jobradar</h3><p>Stages en starterjobs rond innovatie.</p><div class="num">0<small>vacatures</small></div><div class="meta">0 nieuw · nog niet bijgewerkt</div></a><a class="card tool studie" href="studie.html"><div class="blob"></div><div class="ic">❋</div><h3>Studiehulp</h3><p>Samenvattingen, flashcards en oefenvragen.</p><div class="num">2<small>cursussen</small></div><div class="meta">20 oefenvragen · bijgewerkt op donderdag 19 november 2026 om 14:16</div></a></div></main>
-<footer class="wrap">Automatisch bijgewerkt via GitHub · laatst gebouwd 19 november 2026</footer>
-</body></html>
+<body class="studie"><div class="blobs"><i></i><i></i><i></i></div>
+<header class="top"><div class="wrap topin"><a class="brand" href="index.html"><b></b>Thor's studiehulp</a></div></header>
+<main class="wrap"><section class="hero"><span class="eyebrow">Studiehulp</span><h1>Rustig leren, stap voor stap.</h1><p class="lead">Je cursussen omgezet in een samenvatting, flashcards en oefenvragen.</p><p class="meta">bijgewerkt op donderdag 19 november 2026 om 14:36</p></section><div class="card"><h3>Zo voeg je cursusmateriaal toe</h3><ol class="howto">
+<li>Open je repo op github.com en klik op de map <code>studie</code>.</li>
+<li>Klik op <b>Add file → Upload files</b> en sleep er een map in met de naam van het vak (bv. <code>Marketing</code>),
+of losse bestanden. Werkt met <b>PDF, PowerPoint (.pptx), Word (.docx)</b> en tekst.</li>
+<li>Klik op <b>Commit changes</b>. Na een paar minuten staan de samenvatting, flashcards en oefenvragen hier.</li>
+<li>Download daarna de zip opnieuw en open <code>docs/index.html</code>.</li></ol></div></main>
+<footer class="wrap">Automatisch gemaakt via GitHub · laatst gebouwd 19 november 2026</footer>
+<script>
+(function(){
+document.querySelectorAll(".fc").forEach(function(c){c.addEventListener("click",function(){c.classList.toggle("flip")})});
+document.querySelectorAll(".quiz").forEach(function(qz){var qs=qz.querySelectorAll(".q"),sc=qz.querySelector(".score"),good=0,done=0;
+qs.forEach(function(q){var right=+q.dataset.r;q.querySelectorAll(".opt").forEach(function(o,i){o.addEventListener("click",function(){
+if(q.classList.contains("done"))return;q.classList.add("done");done++;if(i===right)good++;
+q.querySelectorAll(".opt").forEach(function(x,j){x.disabled=true;if(j===right)x.classList.add("ok");else if(j===i)x.classList.add("bad")});
+sc.textContent="Score: "+good+" / "+done+(done===qs.length?(good===qs.length?" — perfect! 🎉":" — klaar!"):"")})})});
+var r=qz.querySelector(".reset");if(r)r.addEventListener("click",function(){good=0;done=0;sc.textContent="Score: 0 / 0";
+qs.forEach(function(q){q.classList.remove("done");q.querySelectorAll(".opt").forEach(function(x){x.disabled=false;x.classList.remove("ok","bad")})})})});
+var vb=document.querySelectorAll(".chip[data-vak]");vb.forEach(function(b){b.addEventListener("click",function(){
+vb.forEach(function(x){x.classList.remove("on")});b.classList.add("on");var v=b.dataset.vak;
+document.querySelectorAll("details.doc").forEach(function(d){d.style.display=(v==="all"||d.dataset.vak===v)?"":"none"})})});
+})();
+</script></body></html>
