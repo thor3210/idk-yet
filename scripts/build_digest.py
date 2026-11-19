@@ -81,7 +81,7 @@ def parse_feeds_file() -> list[tuple[str, str]]:
         elif "|" in line:
             name, url = (p.strip() for p in line.split("|", 1))
             if "reddit.com" in url:
-                continue  # Reddit heeft een eigen tabblad (config/reddit.txt)
+                continue  # Reddit-links slaan we over (we gebruiken Reddit Pro)
             feeds.append((name, url))
     return feeds
 
@@ -352,7 +352,6 @@ UI.update({
     "reset":    {"nl": "Wis filters", "fr": "Effacer les filtres", "en": "Clear filters"},
     "team":     {"nl": "Euroconsumers · Innovatieteam", "fr": "Euroconsumers · Équipe innovation", "en": "Euroconsumers · Innovation team"},
     "tab_digest": {"nl": "Weekly digest", "fr": "Weekly digest", "en": "Weekly digest"},
-    "tab_reddit": {"nl": "Reddit-radar", "fr": "Radar Reddit", "en": "Reddit radar"},
 })
 
 CSS = """
@@ -474,9 +473,8 @@ ONLY_TABS: set = set()  # leeg = alle bestaande tabbladen tonen
 
 
 def topbar(prefix: str, active: str) -> str:
-    tabs = [("digest", "index.html", UI["tab_digest"]), ("reddit", "reddit.html", UI["tab_reddit"]),
-            ("ai", "ai.html", UI["tab_ai"])]
-    # alleen tabbladen tonen die echt bestaan (zo werkt bv. een losse Reddit-radar ook)
+    tabs = [("digest", "index.html", UI["tab_digest"]), ("ai", "ai.html", UI["tab_ai"])]
+    # alleen tabbladen tonen die echt bestaan
     tabs = [t for t in tabs if t[0] == active or (DOCS / t[1]).exists()]
     if ONLY_TABS:
         tabs = [t for t in tabs if t[0] in ONLY_TABS]
@@ -569,289 +567,7 @@ def render_site(settings: dict) -> None:
     log(f"Website gebouwd: {len(dates)} digest(s).")
 
 
-# ---------------------------------------------------------------- Reddit-radar
-# Haalt elke week de populairste posts op uit Belgische subreddits, laat de AI
-# consumentenvragen herkennen, en toont ze op een aparte pagina (reddit.html).
-# Gebruikersnamen worden NIET bewaard of getoond.
-
-RDATA = DOCS / "reddit" / "data"
-REDDIT_UA = "web:innovation-weekly-digest:v1.0 (internal consumer-trends radar)"
-
-UI.update({
-    "r_title":    {"nl": "Wat vragen Belgen op Reddit?", "fr": "Que demandent les Belges sur Reddit ?", "en": "What are Belgians asking on Reddit?"},
-    "r_sub":      {"nl": "Consumentenvragen en klachten uit Belgische subreddits, gekoppeld aan wat we al weten.",
-                   "fr": "Questions et plaintes de consommateurs sur les subreddits belges, liées à ce que nous savons déjà.",
-                   "en": "Consumer questions and complaints from Belgian subreddits, linked to what we already know."},
-    "r_7":        {"nl": "Laatste 7 dagen", "fr": "7 derniers jours", "en": "Last 7 days"},
-    "r_30":       {"nl": "30 dagen", "fr": "30 jours", "en": "30 days"},
-    "r_q":        {"nl": "Consumentenvragen", "fr": "Questions de consommateurs", "en": "Consumer questions"},
-    "r_q_sub":    {"nl": "in {n} gevolgde subreddits", "fr": "dans {n} subreddits suivis", "en": "across {n} tracked subreddits"},
-    "r_ans":      {"nl": "We hebben al een antwoord", "fr": "Nous avons déjà une réponse", "en": "We already have an answer"},
-    "r_ans_sub":  {"nl": "een test, gids of klachtendossier", "fr": "un test, un guide ou un dossier de plainte", "en": "a test, guide or complaints file"},
-    "r_ment":     {"nl": "Test Aankoop vermeld", "fr": "Test Achats mentionné", "en": "Test Aankoop mentioned"},
-    "r_ment_sub": {"nl": "keer op heel Reddit", "fr": "fois sur tout Reddit", "en": "times across Reddit"},
-    "r_rise":     {"nl": "Snelste stijger", "fr": "Plus forte hausse", "en": "Fastest riser"},
-    "r_most":     {"nl": "Meest besproken", "fr": "Le plus discuté", "en": "Most discussed"},
-    "r_vs":       {"nl": "t.o.v. vorige week", "fr": "par rapport à la semaine dernière", "en": "vs. last week"},
-    "r_posts":    {"nl": "vragen", "fr": "questions", "en": "questions"},
-    "r_top":      {"nl": "Topvragen", "fr": "Questions principales", "en": "Top questions"},
-    "r_have":     {"nl": "We hebben een antwoord", "fr": "Nous avons une réponse", "en": "We have an answer"},
-    "r_nohave":   {"nl": "Nog geen antwoord", "fr": "Pas encore de réponse", "en": "No answer yet"},
-    "r_sugg":     {"nl": "Voorstel:", "fr": "Suggestion :", "en": "Suggested:"},
-    "r_themes":   {"nl": "Klachtenthema's", "fr": "Thèmes de plaintes", "en": "Complaint themes"},
-    "r_us":       {"nl": "Wat zeggen ze over ons?", "fr": "Que disent-ils de nous ?", "en": "What do they say about us?"},
-    "r_pos":      {"nl": "positief", "fr": "positif", "en": "positive"},
-    "r_neu":      {"nl": "neutraal", "fr": "neutre", "en": "neutral"},
-    "r_neg":      {"nl": "negatief", "fr": "négatif", "en": "negative"},
-    "r_nodata":   {"nl": "Nog geen gegevens. De radar vult zich na de eerste run.",
-                   "fr": "Pas encore de données. Le radar se remplit après la première exécution.",
-                   "en": "No data yet. The radar fills up after the first run."},
-    "r_paraphr":  {"nl": "Citaten zijn door AI samengevat, zonder namen.", "fr": "Citations résumées par l'IA, sans noms.",
-                   "en": "Quotes are paraphrased by AI, without names."},
-    "r_upv":      {"nl": "upvotes", "fr": "votes", "en": "upvotes"},
-    "r_com":      {"nl": "reacties", "fr": "commentaires", "en": "comments"},
-    "r_failed":   {"nl": "⚠️ De AI-analyse lukte deze keer niet. Je ziet alleen de populairste posts, zonder thema's of percentages. Start de run opnieuw (Actions → Run workflow).",
-                   "fr": "⚠️ L'analyse IA a échoué cette fois. Vous ne voyez que les posts les plus populaires. Relancez l'exécution (Actions → Run workflow).",
-                   "en": "⚠️ The AI analysis failed this time. You only see the most popular posts, without themes or percentages. Run it again (Actions → Run workflow)."},
-    "r_none":     {"nl": "Geen vragen voor deze filter.", "fr": "Aucune question pour ce filtre.", "en": "No questions for this filter."},
-})
-
-
-def load_reddit_settings() -> dict:
-    return json.loads((CONFIG / "reddit_settings.json").read_text(encoding="utf-8"))
-
-
-def parse_reddit_file() -> tuple[list[str], list[str]]:
-    subs, mentions = [], []
-    for raw in (CONFIG / "reddit.txt").read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
-        if line.lower().startswith("sub:"):
-            subs.append(line[4:].strip().removeprefix("r/").strip())
-        elif line.lower().startswith("mention:"):
-            mentions.append(line[8:].strip())
-    return subs, mentions
-
-
-def reddit_get(url: str):
-    """Reddit beperkt snelle verzoeken (fout 429). Dus: rustig aan en opnieuw proberen."""
-    for attempt in range(4):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": REDDIT_UA, "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                body = r.read()
-            time.sleep(7)
-            return body
-        except urllib.error.HTTPError as e:
-            if e.code == 429 and attempt < 3:
-                wait = 30 * (attempt + 1)
-                log(f"    (Reddit: even wachten, {wait}s)")
-                time.sleep(wait)
-                continue
-            raise
-
-
-def _post_from_json(d: dict, sub_hint: str = "") -> dict | None:
-    if d.get("stickied") or d.get("over_18"):
-        return None
-    return {
-        "id": d.get("id"),
-        "sub": d.get("subreddit") or sub_hint,
-        "title": clean_text(d.get("title", ""), 220),
-        "snippet": clean_text(d.get("selftext", ""), 300),
-        "url": "https://www.reddit.com" + d.get("permalink", ""),
-        "score": d.get("score"),
-        "comments": d.get("num_comments"),
-        "created": dt.datetime.fromtimestamp(d.get("created_utc", 0), dt.timezone.utc).isoformat(),
-    }
-
-
-def fetch_reddit_sub(sub: str) -> list[dict]:
-    """Eerst JSON (met upvotes), anders RSS (zonder upvotes)."""
-    try:
-        data = json.loads(reddit_get(f"https://www.reddit.com/r/{sub}/top.json?t=week&limit=100&raw_json=1"))
-        posts = [_post_from_json(c["data"], sub) for c in data["data"]["children"]]
-        return [p for p in posts if p]
-    except Exception as e:  # noqa: BLE001
-        log(f"    JSON lukt niet voor r/{sub} ({e}), ik probeer RSS")
-    feed = feedparser.parse(reddit_get(f"https://www.reddit.com/r/{sub}/top/.rss?t=week&limit=100"))
-    out = []
-    for e in feed.entries:
-        t = e.get("updated_parsed") or e.get("published_parsed")
-        out.append({"id": e.get("id", e.get("link")), "sub": sub, "title": clean_text(e.get("title", ""), 220),
-                    "snippet": clean_text(e.get("summary", ""), 300), "url": e.get("link", ""),
-                    "score": None, "comments": None,
-                    "created": dt.datetime(*t[:6], tzinfo=dt.timezone.utc).isoformat() if t else ""})
-    return out
-
-
-def fetch_reddit_mentions(q: str) -> list[dict]:
-    url = "https://www.reddit.com/search.json?" + urllib.parse.urlencode(
-        {"q": q, "sort": "new", "t": "month", "limit": 100, "raw_json": 1})
-    data = json.loads(reddit_get(url))
-    posts = [_post_from_json(c["data"]) for c in data["data"]["children"]]
-    return [p for p in posts if p]
-
-
-def reddit_prompt(posts: list[dict], mentions: list[dict], rs: dict) -> str:
-    answers = "\n".join(l.strip() for l in (CONFIG / "our_answers.txt").read_text(encoding="utf-8").splitlines()
-                        if l.strip() and not l.strip().startswith("#"))
-    themes = ", ".join(f'"{k}" ({v["nl"]})' for k, v in rs["themes"].items())
-    plines = [f"[{i}] r/{p['sub']} | score {p['score']} | {p['comments']} reacties | {p['title']} — {p['snippet'][:160]}"
-              for i, p in enumerate(posts)]
-    mlines = [f"[m{i}] r/{p['sub']} | {p['title']} — {p['snippet']}" for i, p in enumerate(mentions)]
-    return f"""Je werkt voor Testaankoop / Test Achats (Belgische consumentenorganisatie, deel van Euroconsumers).
-Hieronder staan Reddit-posts uit Belgische subreddits van de voorbije week.
-
-TAAK 1: Herken welke posts een CONSUMENTENVRAAG of KLACHT zijn (aankopen, prijzen, contracten, levering,
-huur, energie, telecom, bank, verzekering, oplichting, productkeuze, rechten als consument...).
-Gewone nieuws-, politiek- of meme-posts tellen NIET.
-Geef per consumentenpost: id, thema (een van: {themes}) en "have": true of false.
-"have" is TRUE zodra het onderwerp van de vraag past bij EEN regel uit onderstaande lijst
-(een test, vergelijker, gids, dossier, juridisch advies of het klachtenplatform). Wees ruim:
-een vraag over een energiecontract, telecomprijs, bankkosten, huurwaarborg of een toestel
-heeft bijna altijd een antwoord. Alleen als niets in de lijst past, is "have" false.
-Wat we al hebben:
-{answers}
-
-TAAK 2: Kies de {rs['top_questions']} consumentenvragen die het interessantst zijn voor Testaankoop
-(veel interactie, en/of een kans om te helpen of iets nieuws te testen). Geef per vraag in nl, fr en en:
-- "what": als we een antwoord hebben: wat we hebben (bv. "4 modellen in onze vergelijking + koopgids");
-  anders: wat er ontbreekt (bv. "Geen recente test van compacte modellen")
-- "action": een korte actie van 2 à 6 woorden (bv. "Antwoord posten met link naar onze test",
-  "Nieuwe test voorstellen", "Juridisch team verwittigen", "Campagne over leveringsrechten")
-
-TAAK 3: Bekijk de posts die Test Aankoop / Test Achats vermelden (de lijst met [m..]).
-Tel hoeveel positief, neutraal en negatief zijn over ONS. Schrijf 1 zin samenvatting en maximaal 2 korte,
-geparafraseerde citaten (NOOIT namen of gebruikersnamen, max 20 woorden), in nl, fr en en.
-Zijn er geen relevante vermeldingen, geef dan nullen en lege teksten.
-
-Antwoord ALLEEN met JSON:
-{{
-  "consumer": [{{"id": <id>, "theme": "<thema>", "have": true/false}}, ...],
-  "top": [{{"id": <id>, "theme": "<thema>", "have": true/false,
-           "what": {{"nl": "...", "fr": "...", "en": "..."}},
-           "action": {{"nl": "...", "fr": "...", "en": "..."}}}}],
-  "mentions": {{"pos": 0, "neu": 0, "neg": 0,
-               "summary": {{"nl": "...", "fr": "...", "en": "..."}},
-               "quotes": [{{"nl": "...", "fr": "...", "en": "..."}}]}}
-}}
-
-POSTS:
-{chr(10).join(plines)}
-
-VERMELDINGEN VAN ONS:
-{chr(10).join(mlines) if mlines else "(geen)"}
-"""
-
-
-def run_reddit(settings: dict, now: dt.datetime) -> None:
-    rs = load_reddit_settings()
-    subs, mention_qs = parse_reddit_file()
-    if not subs:
-        return
-    RDATA.mkdir(parents=True, exist_ok=True)
-    log("Reddit-radar: posts ophalen…")
-    posts, ok_subs, seen = [], [], set()
-    for sub in subs:
-        try:
-            got = fetch_reddit_sub(sub)
-            log(f"  r/{sub}: {len(got)} posts")
-            if got:
-                ok_subs.append(sub)
-            for p in got:
-                if p["id"] not in seen:
-                    seen.add(p["id"])
-                    posts.append(p)
-        except Exception as e:  # noqa: BLE001
-            log(f"  ! r/{sub}: {e}")
-    mentions = []
-    for q in mention_qs:
-        try:
-            got = fetch_reddit_mentions(q)
-            log(f"  vermeldingen ({q[:30]}…): {len(got)}")
-            mentions += [p for p in got if p["id"] not in {m["id"] for m in mentions}]
-        except Exception as e:  # noqa: BLE001
-            log(f"  ! vermeldingen: {e}")
-    if not posts:
-        log("Reddit-radar: geen posts, niets te doen.")
-        return
-    posts.sort(key=lambda p: (p["score"] or 0) + 2 * (p["comments"] or 0), reverse=True)
-    posts = posts[: rs["max_posts_for_ai"]]
-    us = re.compile(r"test[\s-]?aankoop|test[\s-]?achats", re.I)
-    for p in posts:  # ook vermeldingen in de gevolgde subreddits meetellen
-        if us.search(p["title"] + " " + p["snippet"]) and p["id"] not in {m["id"] for m in mentions}:
-            mentions.append(p)
-    week_ago = (now - dt.timedelta(days=7)).astimezone(dt.timezone.utc).isoformat()
-    m7 = [m for m in mentions if m["created"] >= week_ago]
-
-    lite_first = [m for m in settings["models"] if "lite" in m] + [m for m in settings["models"] if "lite" not in m]
-    ai = None
-    for n in (rs.get("max_posts_for_ai", 200), 100, 50):  # lukt het niet, dan met minder posts
-        posts_n = posts[:n]
-        log(f"Reddit-radar: AI-analyse van {len(posts_n)} posts…")
-        ai = call_gemini(reddit_prompt(posts_n, mentions[:40], rs), settings, models=lite_first)
-        if ai and ai.get("consumer"):
-            posts = posts_n
-            break
-        ai = None
-    themes = rs["themes"]
-    data = {"date": now.date().isoformat(), "generated_at": now.isoformat(timespec="minutes"),
-            "subs": ok_subs, "n_posts": len(posts), "mentions_7": len(m7), "mentions_30": len(mentions)}
-    if ai:
-        def truthy(v) -> int:
-            return 1 if str(v).strip().lower() in ("1", "true", "yes", "ja", "y") else 0
-
-        cmap: dict[int, list] = {}
-        for row in ai.get("consumer", []):
-            try:
-                if isinstance(row, dict):
-                    i, th, have = int(row["id"]), str(row.get("theme", "other")), truthy(row.get("have"))
-                else:
-                    i, th, have = int(row[0]), str(row[1]), truthy(row[2] if len(row) > 2 else 0)
-                if 0 <= i < len(posts):
-                    cmap[i] = [th if th in themes else "other", have]
-            except (ValueError, IndexError, TypeError, KeyError):
-                continue
-        # de topvragen zijn grondiger bekeken: die winnen bij twijfel
-        for t in ai.get("top", []):
-            try:
-                i = int(t["id"])
-            except (KeyError, ValueError, TypeError):
-                continue
-            if 0 <= i < len(posts):
-                th = t.get("theme") if t.get("theme") in themes else cmap.get(i, ["other"])[0]
-                cmap[i] = [th, truthy(t.get("have"))]
-        consumer = [(i, th, h) for i, (th, h) in cmap.items()]
-        tcount: dict[str, int] = {}
-        for _, th, _ in consumer:
-            tcount[th] = tcount.get(th, 0) + 1
-        top = []
-        for t in ai.get("top", []):
-            try:
-                p = posts[int(t["id"])]
-            except (KeyError, ValueError, IndexError, TypeError):
-                continue
-            th = t.get("theme") if t.get("theme") in themes else "other"
-            top.append({**{k: p[k] for k in ("sub", "title", "url", "score", "comments", "created")},
-                        "theme": th, "have": bool(truthy(t.get("have"))),
-                        "what": tri(t.get("what")), "action": tri(t.get("action"))})
-        m = ai.get("mentions") or {}
-        data.update({"questions": len(consumer), "answered": sum(h for _, _, h in consumer),
-                     "themes": tcount, "top": top[: rs["top_questions"]], "method": f"AI ({ai.get('model')})",
-                     "sentiment": {k: int(m.get(k) or 0) for k in ("pos", "neu", "neg")},
-                     "summary": tri(m.get("summary")), "quotes": [tri(q) for q in (m.get("quotes") or [])[:2]]})
-    else:  # reserve: populairste posts, zonder AI-inzichten
-        data.update({"questions": len(posts), "answered": 0, "themes": {},
-                     "top": [{**{k: p[k] for k in ("sub", "title", "url", "score", "comments", "created")},
-                              "theme": "other", "have": False, "what": tri(""), "action": tri("")}
-                             for p in posts[: rs["top_questions"]]],
-                     "method": "populariteit (reserve)", "ai_failed": True, "sentiment": {"pos": 0, "neu": 0, "neg": 0},
-                     "summary": tri(""), "quotes": []})
-    (RDATA / f"{now:%Y-%m-%d}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    render_reddit_site()
-
+# ---------------------------------------------------------------- Gedeelde stijl voor extra pagina's
 
 R_CSS = """
 .rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
@@ -887,146 +603,6 @@ html[data-range="7"] .r30,html[data-range="30"] .r7{display:none!important}
 .quote{background:var(--grey);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px}
 .fine{font-size:12px;color:var(--soft)}
 """
-
-R_JS = """
-(function(){var h=document.documentElement;var r="7";try{r=localStorage.getItem("radar-range")||"7"}catch(e){}
-h.setAttribute("data-range",r);
-document.addEventListener("click",function(e){var b=e.target.closest("[data-r]");if(b){h.setAttribute("data-range",b.getAttribute("data-r"));
- try{localStorage.setItem("radar-range",b.getAttribute("data-r"))}catch(x){}}
- var s=e.target.closest("[data-sub-btn]");if(s){var v=s.getAttribute("data-sub-btn"),box=s.closest(".panel");
-  [].forEach.call(box.querySelectorAll("[data-sub-btn]"),function(x){x.classList.toggle("on",x===s)});
-  var n=0;[].forEach.call(box.querySelectorAll(".q"),function(q){var ok=!v||q.dataset.sub===v;q.hidden=!ok;if(ok)n++});
-  var em=box.querySelector(".qempty");if(em)em.hidden=n>0;}});})();
-"""
-
-
-def _agg(weeks: list[dict]) -> dict:
-    """Tel meerdere weken samen (voor de 30-dagenweergave)."""
-    themes: dict[str, int] = {}
-    for w in weeks:
-        for k, v in w.get("themes", {}).items():
-            themes[k] = themes.get(k, 0) + v
-    top = sorted([t for w in weeks for t in w.get("top", [])],
-                 key=lambda t: (t.get("score") or 0) + 2 * (t.get("comments") or 0), reverse=True)
-    sent = {k: sum(w.get("sentiment", {}).get(k, 0) for w in weeks) for k in ("pos", "neu", "neg")}
-    return {"questions": sum(w.get("questions", 0) for w in weeks), "answered": sum(w.get("answered", 0) for w in weeks),
-            "themes": themes, "top": top[:8], "sentiment": sent,
-            "subs": sorted({s for w in weeks for s in w.get("subs", [])}),
-            "summary": weeks[0].get("summary", tri("")), "quotes": weeks[0].get("quotes", [])}
-
-
-def _reddit_block(view: dict, rs: dict, mentions: int, riser: tuple | None, cls: str) -> str:
-    e = html.escape
-    th = rs["themes"]
-    tlabel = lambda k: T(th.get(k, th["other"]))
-    pct = round(100 * view["answered"] / view["questions"]) if view["questions"] else 0
-    if riser:
-        rk, rp = riser
-        hot = (f'<div class="kpi hot"><small>{T(UI["r_rise"])}</small><b>{tlabel(rk)}</b>'
-               f'<span class="ks">+{rp}% {T(UI["r_vs"])}</span></div>')
-    else:
-        best = max(view["themes"].items(), key=lambda kv: kv[1], default=None)
-        hot = (f'<div class="kpi hot"><small>{T(UI["r_most"])}</small><b>{tlabel(best[0]) if best else "–"}</b>'
-               f'<span class="ks">{best[1] if best else 0} {T(UI["r_posts"])}</span></div>')
-    nsub = len(view["subs"])
-    kpis = (f'<div class="kpis {cls}">'
-            f'<div class="kpi"><small>{T(UI["r_q"])}</small><b>{view["questions"]}</b>'
-            f'<span class="ks">{T({l: UI["r_q_sub"][l].format(n=nsub) for l in LANGS})}</span></div>'
-            f'<div class="kpi"><small>{T(UI["r_ans"])}</small><b class="good">{pct}%</b><span class="ks">{T(UI["r_ans_sub"])}</span></div>'
-            f'<div class="kpi"><small>{T(UI["r_ment"])}</small><b>{mentions}×</b><span class="ks">{T(UI["r_ment_sub"])}</span></div>'
-            f'{hot}</div>')
-    # topvragen
-    chips = f'<button class="chip on" data-sub-btn="">{T(UI["all"])}</button>' + "".join(
-        f'<button class="chip" data-sub-btn="{e(s)}">r/{e(s)}</button>' for s in view["subs"])
-    qs = []
-    for t in view["top"]:
-        meta = [f'<b>r/{e(t["sub"])}</b>']
-        if t.get("score") is not None:
-            meta.append(f'<span>{t["score"]} {T(UI["r_upv"])}</span>')
-        if t.get("comments") is not None:
-            meta.append(f'<span>{t["comments"]} {T(UI["r_com"])}</span>')
-        meta.append(f'<span class="tag">{tlabel(t["theme"])}</span>')
-        what = tri(t.get("what"))
-        ans = ""
-        if what["nl"] or t.get("have"):
-            ans = (f'<div class="ans"><span class="{"y" if t.get("have") else "n"}">'
-                   f'{T(UI["r_have"] if t.get("have") else UI["r_nohave"])}</span><i>{T(what)}</i></div>')
-        act = tri(t.get("action"))
-        sugg = f'<div class="sugg">{T(UI["r_sugg"])} <em>{T(act)}</em></div>' if act["nl"] else ""
-        qs.append(f'<div class="q" data-sub="{e(t["sub"])}"><div class="qmeta">{"".join(meta)}</div>'
-                  f'<h4><a href="{e(t["url"])}" target="_blank" rel="noopener">{e(t["title"])}</a></h4>{ans}{sugg}</div>')
-    top_html = (f'<div class="panel"><h3>{T(UI["r_top"])}</h3><div class="row" style="margin-bottom:10px">{chips}</div>'
-                f'{"".join(qs)}<p class="qempty fine" hidden>{T(UI["r_none"])}</p></div>')
-    # thema's
-    items = sorted(view["themes"].items(), key=lambda kv: kv[1], reverse=True)[:8]
-    mx = max([v for _, v in items], default=1)
-    bars = "".join(f'<div class="bar"><div>{tlabel(k)}<span>{v}</span></div><i><u style="width:{round(100 * v / mx)}%"></u></i></div>'
-                   for k, v in items) or f'<p class="fine">{T(UI["r_nodata"])}</p>'
-    # over ons
-    s = view["sentiment"]
-    tot = sum(s.values())
-    if tot:
-        sent = (f'<div class="sent"><u style="flex:{s["pos"]};background:#1f7a3a"></u>'
-                f'<u style="flex:{s["neu"]};background:#a3a3a3"></u><u style="flex:{s["neg"]};background:var(--yellow)"></u></div>'
-                f'<div class="legend"><b class="p">{s["pos"]} {T(UI["r_pos"])}</b> · {s["neu"]} {T(UI["r_neu"])} · '
-                f'<b class="ng">{s["neg"]} {T(UI["r_neg"])}</b></div>')
-    else:
-        sent = ""
-    summ = tri(view.get("summary"))
-    quotes = "".join(f'<div class="quote">“{T(q)}”</div>' for q in view.get("quotes", []))
-    us = (f'<div class="panel"><h3>{T(UI["r_us"])}</h3>{sent}'
-          f'{"<p>" + T(summ) + "</p>" if summ["nl"] else ""}{quotes}'
-          f'{"<p class=fine>" + T(UI["r_paraphr"]) + "</p>" if quotes else ""}'
-          f'{"" if (tot or summ["nl"]) else "<p class=fine>–</p>"}</div>')
-    side = f'<aside><div class="panel"><h3>{T(UI["r_themes"])}</h3>{bars}</div>{us}</aside>'
-    return f'{kpis}<div class="grid {cls}"><div>{top_html}</div>{side}</div>'
-
-
-def render_reddit_site() -> None:
-    if not RDATA.exists():
-        RDATA.mkdir(parents=True, exist_ok=True)
-    rs = load_reddit_settings()
-    settings = load_settings()
-    weeks = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(RDATA.glob("*.json"), reverse=True)]
-    e = html.escape
-    if weeks:
-        cur = weeks[0]
-        riser = None
-        if len(weeks) > 1:
-            prev = weeks[1].get("themes", {})
-            best = None
-            for k, v in cur.get("themes", {}).items():
-                p = prev.get(k, 0)
-                if v >= 5 and p >= 3:
-                    ch = round(100 * (v - p) / p)
-                    if ch > 0 and (best is None or ch > best[1]):
-                        best = (k, ch)
-            riser = best
-        last30 = [w for w in weeks if not w.get("ai_failed") and w["date"] >= (dt.date.fromisoformat(cur["date"]) - dt.timedelta(days=27)).isoformat()]
-        warn = (f'<div class="panel" style="margin-top:26px;border:2px solid var(--yellow);background:#fffaf0">'
-                f'{T(UI["r_failed"])}</div>') if cur.get("ai_failed") else ""
-        body = warn + (_reddit_block({**cur, "subs": cur.get("subs", [])}, rs, cur.get("mentions_7", 0), riser, "r7")
-                + _reddit_block(_agg(last30 or [cur]), rs, cur.get("mentions_30", 0), None, "r30"))
-        d = dt.date.fromisoformat(cur["date"])
-        g = dt.datetime.fromisoformat(cur["generated_at"])
-        foot = (f'{T(UI["made"])} {T({l: f"{fmt_date(g.date(), l)} {g:%H:%M}" for l in LANGS})} · '
-                f'{cur.get("n_posts", 0)} posts · {e(cur.get("method", ""))}')
-        kicker = f'{T(UI["week"])} {date_T(d)}'
-    else:
-        body = f'<div class="panel" style="margin-top:26px">{T(UI["r_nodata"])}</div>'
-        foot, kicker = "", "Reddit"
-    page = f"""<!DOCTYPE html>
-<html lang="nl" data-lang="nl" data-range="7"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Reddit-radar · {e(settings['site_title'])}</title><style>{CSS}{R_CSS}</style><script>{JS}{R_JS}</script></head>
-<body class="wide">{topbar("", "reddit")}
-<header class="hero"><div class="wrap"><div class="rhead"><div><div class="kicker">{kicker}</div>
-<h1>{T(UI['r_title'])}</h1><p>{T(UI['r_sub'])}</p></div>
-<div class="range"><button data-r="7">{T(UI['r_7'])}</button><button data-r="30">{T(UI['r_30'])}</button></div></div></div></header>
-<main class="wrap">{body}<footer>{foot}</footer></main></body></html>"""
-    (DOCS / "reddit.html").write_text(page, encoding="utf-8")
-    log("Reddit-radar pagina gebouwd.")
-
 
 # ---------------------------------------------------------------- AI-zichtbaarheid
 # Stelt elke week dezelfde consumentenvragen aan Gemini en meet of Testaankoop genoemd
@@ -1077,6 +653,7 @@ UI.update({
 })
 
 THEME_FALLBACK = {"other": {"nl": "Algemeen", "fr": "Général", "en": "General"}}
+THEMES = {"parcels": {"nl": "Pakjes & levering", "fr": "Colis & livraison", "en": "Parcels & delivery"}, "energy": {"nl": "Energie", "fr": "Énergie", "en": "Energy"}, "housing": {"nl": "Huren & wonen", "fr": "Location & logement", "en": "Renting & housing"}, "telecom": {"nl": "Telecom", "fr": "Télécom", "en": "Telecom"}, "banking": {"nl": "Bank & geld", "fr": "Banque & argent", "en": "Banking & money"}, "insurance": {"nl": "Verzekeringen", "fr": "Assurances", "en": "Insurance"}, "food": {"nl": "Voeding & supermarkt", "fr": "Alimentation & supermarché", "en": "Food & groceries"}, "products": {"nl": "Producten & toestellen", "fr": "Produits & appareils", "en": "Products & appliances"}, "mobility": {"nl": "Auto & mobiliteit", "fr": "Voiture & mobilité", "en": "Car & mobility"}, "health": {"nl": "Gezondheid & apotheek", "fr": "Santé & pharmacie", "en": "Health & pharmacy"}, "scams": {"nl": "Oplichting & abonnementen", "fr": "Arnaques & abonnements", "en": "Scams & subscriptions"}, "travel": {"nl": "Reizen & vrije tijd", "fr": "Voyages & loisirs", "en": "Travel & leisure"}, "other": {"nl": "Andere", "fr": "Autre", "en": "Other"}}
 
 
 def load_ai_config() -> tuple[dict, list[tuple[str, str]], tuple, list[tuple[str, re.Pattern]]]:
@@ -1205,7 +782,7 @@ details pre{white-space:pre-wrap;font:13px/1.5 inherit;font-family:inherit;backg
 def render_ai_site() -> None:
     AIDATA.mkdir(parents=True, exist_ok=True)
     settings = load_settings()
-    themes = {**load_reddit_settings()["themes"], **THEME_FALLBACK}
+    themes = {**THEMES, **THEME_FALLBACK}
     tl = lambda k: T(themes.get(k, THEME_FALLBACK["other"]))
     weeks = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(AIDATA.glob("*.json"), reverse=True)]
     e = html.escape
@@ -1306,7 +883,6 @@ def main() -> int:
         p.mkdir(parents=True, exist_ok=True)
     if os.environ.get("RENDER_ONLY") == "1":
         render_site(settings)
-        render_reddit_site()
         render_ai_site()
         return 0
     if not should_run(now):
@@ -1324,10 +900,6 @@ def main() -> int:
                    "candidates": len(articles)})
     (DATA / f"{now:%Y-%m-%d}.json").write_text(json.dumps(digest, ensure_ascii=False, indent=2), encoding="utf-8")
     render_site(settings)
-    try:  # Reddit-radar: een fout hier mag de digest nooit breken
-        run_reddit(settings, now)
-    except Exception as e:  # noqa: BLE001
-        log(f"! Reddit-radar mislukt: {e}")
     try:  # AI-zichtbaarheid: ook hier mag een fout de rest nooit breken
         run_ai_visibility(now)
     except Exception as e:  # noqa: BLE001
