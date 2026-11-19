@@ -1,4 +1,4 @@
-"""Bouwt de website in docs/: een startpagina en een pagina per tool.
+"""Bouwt de Studiehulp-website in docs/index.html.
 
 Alles staat in de HTML zelf, zodat je docs/index.html gewoon kan openen
 na het downloaden van de zip (geen internet of server nodig).
@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import datetime as dt
 import html
-import json
 
 import lib
 
@@ -21,7 +20,6 @@ CSS = """
 @media (prefers-color-scheme:dark){:root{--bg:#1c1a16;--paper:#25221d;--ink:#eee7da;--muted:#ada393;--soft:#7f776a;
 --line:#38332b;--sage-s:#2b3428;--clay-s:#3a2920;--sky-s:#233039;--sun-s:#3a3021;
 --shadow:0 1px 2px rgba(0,0,0,.25),0 10px 30px -12px rgba(0,0,0,.5)}}
-.kansen{--accent:var(--clay);--accent-s:var(--clay-s)}.jobs{--accent:var(--sky);--accent-s:var(--sky-s)}
 .studie{--accent:var(--sage);--accent-s:var(--sage-s)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",-apple-system,system-ui,Roboto,sans-serif;
@@ -39,10 +37,6 @@ header.top{padding:22px 0 0}
 .topin{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Georgia,"Iowan Old Style",serif;font-size:20px}
 .brand b{width:30px;height:30px;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:linear-gradient(135deg,var(--sage),var(--clay));display:block}
-nav.tabs{display:flex;gap:6px;background:color-mix(in srgb,var(--paper) 75%,transparent);padding:5px;border-radius:999px;
-border:1px solid var(--line);backdrop-filter:blur(8px)}
-nav.tabs a{text-decoration:none;padding:7px 15px;border-radius:999px;font-size:14.5px;color:var(--muted);transition:.2s}
-nav.tabs a:hover{color:var(--ink)}nav.tabs a.on{background:var(--ink);color:var(--paper)}
 .hero{padding:54px 0 26px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
@@ -120,16 +114,6 @@ code{background:var(--accent-s);padding:1px 7px;border-radius:6px;font-size:.92e
 @media (max-width:600px){.item{gap:12px}.date{flex-basis:56px}.card{padding:18px}}
 """
 
-JS_FILTER = """
-(function(){var q="",t="all";var items=[].slice.call(document.querySelectorAll("[data-type]"));
-var cnt=document.getElementById("count");
-function go(){var n=0;items.forEach(function(el){var ok=(t==="all"||el.dataset.type===t)&&(!q||el.dataset.text.indexOf(q)>-1);
-el.style.display=ok?"":"none";if(ok)n++});if(cnt)cnt.textContent=n;}
-document.querySelectorAll(".chip[data-f]").forEach(function(b){b.addEventListener("click",function(){
-document.querySelectorAll(".chip[data-f]").forEach(function(x){x.classList.remove("on")});b.classList.add("on");t=b.dataset.f;go()})});
-var s=document.querySelector(".search");if(s)s.addEventListener("input",function(){q=s.value.toLowerCase().trim();go()});go();})();
-"""
-
 JS_STUDIE = """
 (function(){
 document.querySelectorAll(".fc").forEach(function(c){c.addEventListener("click",function(){c.classList.toggle("flip")})});
@@ -146,19 +130,16 @@ document.querySelectorAll("details.doc").forEach(function(d){d.style.display=(v=
 })();
 """
 
-TABS = [("index.html", "Home"), ("kansen.html", "Kansen"), ("jobs.html", "Jobs"), ("studie.html", "Studie")]
 
 
 def page(file: str, title: str, cls: str, body: str, js: str = "") -> None:
-    nav = "".join(f'<a href="{h}" class="{"on" if h == file else ""}">{n}</a>' for h, n in TABS)
     doc = f"""<!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><style>{CSS}</style></head>
 <body class="{cls}"><div class="blobs"><i></i><i></i><i></i></div>
-<header class="top"><div class="wrap topin"><a class="brand" href="index.html"><b></b>Thor's radar</a>
-<nav class="tabs">{nav}</nav></div></header>
+<header class="top"><div class="wrap topin"><a class="brand" href="index.html"><b></b>Thor's studiehulp</a></div></header>
 <main class="wrap">{body}</main>
-<footer class="wrap">Automatisch bijgewerkt via GitHub · laatst gebouwd {e(lib.nice_date(lib.today().isoformat()))}</footer>
+<footer class="wrap">Automatisch gemaakt via GitHub · laatst gebouwd {e(lib.nice_date(lib.today().isoformat()))}</footer>
 {f"<script>{js}</script>" if js else ""}</body></html>"""
     (lib.DOCS / file).write_text(doc, encoding="utf-8")
 
@@ -176,95 +157,8 @@ def _hero(eyebrow: str, title: str, lead: str, meta: str) -> str:
             f'<p class="lead">{lead}</p><p class="meta">{e(meta)}</p></section>')
 
 
-def _chips(types: list[str]) -> str:
-    return ('<button class="chip on" data-f="all">Alles</button>'
-            + "".join(f'<button class="chip" data-f="{e(t)}">{e(t)}</button>' for t in types))
-
-
 def _empty(icon: str, text: str) -> str:
     return f'<div class="card empty"><div class="big">{icon}</div><p>{text}</p></div>'
-
-
-# ------------------------------------------------------------------ kansen
-
-def build_kansen(state: dict) -> None:
-    run = state.get("last_run", "")
-    items = list(state.get("items", {}).values())
-    items.sort(key=lambda i: (i.get("datum") or i.get("deadline") or "9999", i["titel"]))
-    cards = []
-    for it in items:
-        if it.get("datum"):
-            d = dt.date.fromisoformat(it["datum"])
-            date = f'<div class="date"><b>{d.day}</b><span>{lib.MONTHS[d.month - 1]}</span></div>'
-        else:
-            date = '<div class="date none"><b>∞</b><span>doorl.</span></div>'
-        sub = " · ".join(x for x in [it.get("organisator"), it.get("plaats"), it.get("datum_tekst")] if x)
-        tags = [f'<span class="tag">{e(it["type"])}</span>']
-        if it.get("first_seen") == run:
-            tags.append('<span class="tag new">Nieuw</span>')
-        if it.get("deadline"):
-            dl = dt.date.fromisoformat(it["deadline"])
-            soon = (dl - lib.today()).days <= 7
-            tags.append(f'<span class="tag{" warn" if soon else ""}">Inschrijven tot {dl.day} {lib.MONTHS[dl.month - 1]}</span>')
-        if it.get("prijs"):
-            tags.append(f'<span class="tag ghost">{e(it["prijs"])}</span>')
-        if it.get("zoeklink"):
-            tags.append('<span class="tag ghost" title="De originele link werkte niet, dit opent een Google-zoekopdracht">🔎 zoeklink</span>')
-        text = lib.norm(" ".join(str(it.get(k, "")) for k in ("titel", "organisator", "plaats", "waarom", "type")))
-        cards.append(
-            f'<article class="card item" data-type="{e(it["type"])}" data-text="{e(text)}">{date}<div class="body">'
-            f'<h3><a href="{e(it["url"])}" target="_blank" rel="noopener">{e(it["titel"])}</a></h3>'
-            f'<div class="sub">{e(sub)}</div><p class="why">{e(it.get("waarom", ""))}</p>'
-            f'<div class="tags">{"".join(tags)}</div></div></article>')
-    types = sorted({i["type"] for i in items})
-    body = _hero("Kansen-radar", "Wat valt er te beleven?",
-                 "Hackathons, wedstrijden, events en workshops in België die bij jou passen. Elke maandag nieuw.",
-                 _updated(state))
-    if cards:
-        body += (f'<div class="bar">{_chips(types)}<input class="search" placeholder="Zoeken…"></div>'
-                 f'<p class="meta"><span id="count">{len(cards)}</span> kansen</p><div class="list">{"".join(cards)}</div>')
-    else:
-        body += _empty("🌱", "Nog geen kansen. Ze verschijnen na de eerste keer dat de radar draait (maandagochtend).")
-    page("kansen.html", "Kansen-radar", "kansen", body, JS_FILTER)
-
-
-# ------------------------------------------------------------------ jobs
-
-def build_jobs(state: dict) -> None:
-    run = state.get("last_run", "")
-    items = list(state.get("items", {}).values())
-    items.sort(key=lambda i: (i.get("first_seen") != run, -i.get("match", 3), i["titel"]))
-    cards = []
-    for it in items:
-        sub = " · ".join(x for x in [it.get("bedrijf"), it.get("plaats")] if x)
-        dots = "●" * it.get("match", 3) + f'<i>{"●" * (5 - it.get("match", 3))}</i>'
-        tags = [f'<span class="tag">{e(it["type"])}</span>']
-        if it.get("first_seen") == run:
-            tags.append('<span class="tag new">Nieuw</span>')
-        if it.get("bron"):
-            tags.append(f'<span class="tag ghost">via {e(it["bron"])}</span>')
-        if it.get("geplaatst"):
-            tags.append(f'<span class="tag ghost">geplaatst {e(lib.nice_date(it["geplaatst"]))}</span>')
-        if it.get("zoeklink"):
-            tags.append('<span class="tag ghost" title="De originele link werkte niet, dit opent een Google-zoekopdracht">🔎 zoeklink</span>')
-        initial = e((it.get("bedrijf") or it["titel"])[:1].upper())
-        text = lib.norm(" ".join(str(it.get(k, "")) for k in ("titel", "bedrijf", "plaats", "waarom", "type", "bron")))
-        cards.append(
-            f'<article class="card item" data-type="{e(it["type"])}" data-text="{e(text)}">'
-            f'<div class="date"><b>{initial}</b><span class="dots" title="match {it.get("match", 3)}/5">{dots}</span></div>'
-            f'<div class="body"><h3><a href="{e(it["url"])}" target="_blank" rel="noopener">{e(it["titel"])}</a></h3>'
-            f'<div class="sub">{e(sub)}</div><p class="why">{e(it.get("waarom", ""))}</p>'
-            f'<div class="tags">{"".join(tags)}</div></div></article>')
-    types = sorted({i["type"] for i in items})
-    body = _hero("Jobradar", "Waar zou je kunnen starten?",
-                 "Stages, studentenjobs en starterfuncties rond innovatie in België, gesorteerd op hoe goed ze bij je passen.",
-                 _updated(state))
-    if cards:
-        body += (f'<div class="bar">{_chips(types)}<input class="search" placeholder="Zoeken op functie, bedrijf, stad…"></div>'
-                 f'<p class="meta"><span id="count">{len(cards)}</span> vacatures</p><div class="list">{"".join(cards)}</div>')
-    else:
-        body += _empty("🧭", "Nog geen vacatures. Ze verschijnen na de eerste keer dat de radar draait (maandagochtend).")
-    page("jobs.html", "Jobradar", "jobs", body, JS_FILTER)
 
 
 # ------------------------------------------------------------------ studie
@@ -274,7 +168,7 @@ HOWTO = """<div class="card"><h3>Zo voeg je cursusmateriaal toe</h3><ol class="h
 <li>Klik op <b>Add file → Upload files</b> en sleep er een map in met de naam van het vak (bv. <code>Marketing</code>),
 of losse bestanden. Werkt met <b>PDF, PowerPoint (.pptx), Word (.docx)</b> en tekst.</li>
 <li>Klik op <b>Commit changes</b>. Na een paar minuten staan de samenvatting, flashcards en oefenvragen hier.</li>
-<li>Download daarna de zip opnieuw en open <code>docs/studie.html</code>.</li></ol></div>"""
+<li>Download daarna de zip opnieuw en open <code>docs/index.html</code>.</li></ol></div>"""
 
 
 def _doc(key: str, d: dict, i: int) -> str:
@@ -322,48 +216,15 @@ def build_studie(state: dict) -> None:
         body += '<h2>Iets toevoegen?</h2>' + HOWTO
     else:
         body += HOWTO
-    page("studie.html", "Studiehulp", "studie", body, JS_STUDIE)
-
-
-# ------------------------------------------------------------------ home
-
-def build_home(k: dict, j: dict, s: dict) -> None:
-    run_k, run_j = k.get("last_run"), j.get("last_run")
-    new_k = sum(1 for i in k.get("items", {}).values() if i.get("first_seen") == run_k)
-    new_j = sum(1 for i in j.get("items", {}).values() if i.get("first_seen") == run_j)
-    n_docs = sum(1 for d in s.get("docs", {}).values() if not d.get("fout"))
-    n_q = sum(len((d.get("inhoud") or {}).get("meerkeuze", [])) for d in s.get("docs", {}).values())
-    hour = lib.now().hour
-    hi = "Goedemorgen" if hour < 12 else "Goedemiddag" if hour < 18 else "Goedenavond"
-
-    def tool(href, cls, icon, title, text, num, unit, extra):
-        return (f'<a class="card tool {cls}" href="{href}"><div class="blob"></div><div class="ic">{icon}</div>'
-                f'<h3>{title}</h3><p>{text}</p><div class="num">{num}<small>{unit}</small></div>'
-                f'<div class="meta">{extra}</div></a>')
-
-    body = _hero("Overzicht", f"{hi}, Thor.",
-                 "Je eigen radar: kansen om te ontdekken, jobs om te bekijken en cursussen om te leren.",
-                 f"Vandaag is het {lib.nice_date(lib.today().isoformat(), True)}")
-    body += '<div class="grid">'
-    body += tool("kansen.html", "kansen", "✦", "Kansen-radar", "Hackathons, wedstrijden en events in België.",
-                 len(k.get("items", {})), "kansen", f"{new_k} nieuw · {e(_updated(k))}")
-    body += tool("jobs.html", "jobs", "◎", "Jobradar", "Stages en starterjobs rond innovatie.",
-                 len(j.get("items", {})), "vacatures", f"{new_j} nieuw · {e(_updated(j))}")
-    body += tool("studie.html", "studie", "❋", "Studiehulp", "Samenvattingen, flashcards en oefenvragen.",
-                 n_docs, "cursussen", f"{n_q} oefenvragen · {e(_updated(s))}")
-    body += "</div>"
-    page("index.html", "Thor's radar", "", body)
+    page("index.html", "Studiehulp", "studie", body, JS_STUDIE)
 
 
 def build() -> None:
     lib.DOCS.mkdir(parents=True, exist_ok=True)
-    k = lib.load_json(lib.DATA / "kansen.json", {"items": {}})
-    j = lib.load_json(lib.DATA / "jobs.json", {"items": {}})
-    s = lib.load_json(lib.DATA / "studie.json", {"docs": {}})
-    build_kansen(k)
-    build_jobs(j)
-    build_studie(s)
-    build_home(k, j, s)
+    old = lib.DOCS / "studie.html"
+    if old.exists():
+        old.unlink()
+    build_studie(lib.load_json(lib.DATA / "studie.json", {"docs": {}}))
     lib.log("Website gebouwd in docs/.")
 
 

@@ -1,4 +1,4 @@
-"""Gedeelde hulpfuncties: Gemini aanspreken, gegevens opslaan, links controleren."""
+"""Gedeelde hulpfuncties: Gemini aanspreken en gegevens opslaan."""
 from __future__ import annotations
 
 import datetime as dt
@@ -7,7 +7,6 @@ import os
 import re
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -17,7 +16,6 @@ CONFIG = ROOT / "config"
 DOCS = ROOT / "docs"
 DATA = DOCS / "data"
 TZ = ZoneInfo("Europe/Brussels")
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 
 MONTHS = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
 MONTHS_LONG = ["januari", "februari", "maart", "april", "mei", "juni", "juli",
@@ -154,36 +152,3 @@ def parse_json(text: str):
     s = min(starts)
     end = t.rfind("]" if t[s] == "[" else "}")
     return json.loads(t[s:end + 1])
-
-
-# ------------------------------------------------------------------ links
-
-def url_ok(url: str) -> bool:
-    """Bestaat deze link echt? (sites die robots weren tellen als 'waarschijnlijk wel')."""
-    if not url or not url.startswith(("http://", "https://")):
-        return False
-    for method in ("HEAD", "GET"):
-        req = urllib.request.Request(url, method=method, headers={
-            "User-Agent": UA, "Accept-Language": "nl-BE,nl;q=0.9,en;q=0.7"})
-        try:
-            with urllib.request.urlopen(req, timeout=12) as r:
-                return r.status < 400
-        except urllib.error.HTTPError as e:
-            if e.code in (404, 410):
-                return False
-            if e.code in (400, 405, 501) and method == "HEAD":
-                continue
-            return True  # 401/403/429/999...: site blokkeert robots, pagina bestaat wellicht
-        except Exception:  # noqa: BLE001
-            if method == "HEAD":
-                continue
-            return False
-    return False
-
-
-def search_link(query: str) -> str:
-    return "https://www.google.com/search?q=" + urllib.parse.quote_plus(query)
-
-
-def domain(url: str) -> str:
-    return urllib.parse.urlparse(url or "").netloc.lower().removeprefix("www.")
