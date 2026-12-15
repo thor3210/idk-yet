@@ -1,0 +1,29 @@
+name: Dagelijkse nieuws-stories
+
+on:
+  schedule:
+    - cron: "36 5 * * *"   # 06u36 Belgische wintertijd (07u36 in de zomer)
+  workflow_dispatch:        # knop "Run workflow" om zelf te starten
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python generate.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Opslaan
+        run: |
+          git config user.name "nieuws-bot"
+          git config user.email "nieuws-bot@users.noreply.github.com"
+          git add docs/data.json
+          git diff --staged --quiet || git commit -m "Nieuws van $(date +%d/%m)"
+          git push
