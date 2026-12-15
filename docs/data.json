@@ -1,167 +1,137 @@
 {
  "datum": "dinsdag 15 december 2026",
- "bijgewerkt": "15/12 · 15u30",
+ "bijgewerkt": "15/12 · 15u31",
  "stories": [
   {
    "cat": "België",
-   "titel": "De federale regering is gevallen",
+   "titel": "Val van de regering legt begroting en dossiers stil",
    "tekst": [
-    "Premier Bart De Wever (N-VA) bood zaterdag het ontslag van zijn regering aan, en koning Filip nam het deze keer aan.",
-    "De vijf partijen raakten het na maanden niet eens over de begroting: waar besparen en wie meer belastingen betaalt. Vooral Vooruit en MR lagen dwars."
+    "Door de val van de regering-De Wever en het uitblijven van een akkoord zijn belangrijke dossiers in de koelkast beland.",
+    "Er wordt openlijk gewaarschuwd voor de begrotingssituatie en de impact op de economie."
    ],
-   "waarom": "De regering doet nu enkel 'lopende zaken'. Grote nieuwe plannen (pensioenen, belastingen, besparingen) liggen voorlopig stil.",
+   "waarom": "Dit politieke drama bepaalt het nieuws dat elke jonge Belg nu overal hoort.",
    "bronnen": [
     {
-     "n": "NOS",
-     "u": "https://nos.nl/artikel/2643492-belgisch-kabinet-gevallen-over-begroting-waarschijnlijk-nieuwe-verkiezingen"
+     "n": "VRT NWS",
+     "u": "https://vrtnws.be/p.dLR16KQyV"
     },
     {
      "n": "VRT NWS",
-     "u": "https://www.vrt.be/vrtnws/nl/2026/12/14/tabel-begrotingsnacht/"
-    }
-   ]
-  },
-  {
-   "cat": "België",
-   "titel": "Verkiezingen? Nog niet zeker",
-   "tekst": [
-    "Een gevallen regering betekent niet automatisch stemmen. Daarvoor moet de Kamer eerst ontbonden worden, en dan volgen er binnen 40 dagen verkiezingen.",
-    "N-VA en MR willen dat nu net niet: ze praten liever over een doorstart, 'De Wever II'. Andere partijen eisen duidelijkheid."
-   ],
-   "waarom": "Komen er toch verkiezingen, dan stem jij waarschijnlijk begin volgend jaar al opnieuw.",
-   "bronnen": [
-    {
-     "n": "Bruzz",
-     "u": "https://www.bruzz.be/actua/politiek/na-val-regering-de-wever-n-va-wil-kamer-voorlopig-niet-ontbinden-2026-12-13"
-    },
-    {
-     "n": "VRT NWS",
-     "u": "https://www.vrt.be/vrtnws/nl/2026/12/13/bdw-i-is-dood-lang-leve-bdw-ii/"
+     "u": "https://vrtnws.be/p.BlYZ6YAK1"
     }
    ]
   },
   {
    "cat": "Dichtbij",
-   "titel": "Kortrijk: vuurwerk zelfs niet meer bij je hebben",
+   "titel": "Kortrijk wint dubbel en dwars prijzen voor stadsgroen",
    "tekst": [
-    "In Kortrijk, Kuurne en Lendelede mag je tijdens de eindejaarsperiode ook geen vuurwerk meer bezitten of vervoeren. De politie neemt het in beslag.",
-    "Op oudejaarsavond mag je wel kort iets afsteken, tussen 23u30 en 00u30. In Brugge en Mechelen is eigen vuurwerk helemaal verboden."
+    "Kortrijk is in de prijzen gevallen met zilver en brons voor vernieuwende groenprojecten in de stad.",
+    "De stad blijft daardoor inzetten op meer ademruimte en ecologische stadsvernieuwing voor de bewoners."
    ],
-   "waarom": "Plan je oudejaar in Kortrijk of omstreken? Check de regels van de gemeente waar je feest.",
+   "waarom": "Als inwoner van Kortrijk is het tof om te zien dat jouw stad scoort op vlak van groen.",
+   "bronnen": [
+    {
+     "n": "Regio",
+     "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbndlTXdWVHBGQVFJeGJFTHFrN0I5ZkRRZWhEU2FqU3VGR3BFR1ZUV0t2VzJJTDh2RHNtaUdRWnRTOVJpX1lRYW9qbGZKM21ub0tFSXZseXl3aHItVFViTDBPQUdON0lybWdDUTJhVTQyc0RYMHAtMVRxTVFSUHZNNnNkWGI?oc=5"
+    },
+    {
+     "n": "Regio",
+     "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUmxTMndNWlBXZnJGTk5lYk9XQ2NHSFB1ako3eWhFRTZ4REtXQmViZlp3V05TaXFhdnAyaHZmRjB1aVlmaDhVc1dLbTR0QXI3cXlHN1llakdkSkFhanlOMWlhVDdRUGowOVo4YWU0aGNpRUlBbTBGaTI5QVJ1RTZtLXhUZkVSUVpyTlpGVVFkY1RaZnFUYjh3VWtnQ1paUXl6R1ZWQndoVlE?oc=5"
+    }
+   ]
+  },
+  {
+   "cat": "Wereld",
+   "titel": "Grootste gevangenenruil tussen Rusland en Oekraïne gestart",
+   "tekst": [
+    "Oekraïne en Rusland zijn begonnen aan hun allergrootste gevangenenruil sinds het begin van de oorlog.",
+    "Er worden in totaal duizenden krijgsgevangenen vrijgelaten via een grote operatie."
+   ],
+   "waarom": "Dit historisch moment kan een keerpunt betekenen in een oorlog die al jaren aansleept.",
    "bronnen": [
     {
      "n": "VRT NWS",
-     "u": "https://www.vrt.be/vrtnws/nl/2026/12/11/vuurwerkverbod-kortrijk-kuurne-lendelede/"
-    }
-   ]
-  },
-  {
-   "cat": "Wereld",
-   "titel": "G20 in Miami: kerstbestand aangekondigd",
-   "tekst": [
-    "De twintig grootste economieën kwamen samen in de golfresort van Trump in Florida. Trump zei dat Rusland en Oekraïne een tijdelijk staakt-het-vuren rond Kerstmis afspraken.",
-    "Over Oekraïne, klimaat en handel bleven de leiders verdeeld. Zelensky was er niet bij."
-   ],
-   "waarom": "Wat hier beslist wordt over handel en energie, voel je later in prijzen hier in Europa.",
-   "bronnen": [
-    {
-     "n": "MS NOW",
-     "u": "https://www.ms.now/liveblog/g20-summit-trump-miami-live-updates"
+     "u": "https://vrtnws.be/p.jGkRn1D8Y"
     },
     {
-     "n": "NBC Miami",
-     "u": "https://www.nbcmiami.com/g20-miami/live-updates-g20-summit-kicks-off-in-south-florida-with-traffic-impacts-virtual-school/3900159/"
-    }
-   ]
-  },
-  {
-   "cat": "Wereld",
-   "titel": "Zware ontploffing in Servische fabriek",
-   "tekst": [
-    "Zaterdagnacht ontplofte een springstoffenfabriek in Barič, vlak bij Belgrado. Er vielen minstens 14 doden en honderden gewonden.",
-    "Bijna elk huis in het dorp raakte beschadigd. Servië vroeg hulp aan de EU, en Von der Leyen gaat ter plaatse."
-   ],
-   "waarom": "Het toont hoe Europa elkaar helpt bij rampen, ook landen die nog geen EU-lid zijn.",
-   "bronnen": [
-    {
-     "n": "ČTK",
-     "u": "https://www.ceskenoviny.cz/zpravy/mrtvych-po-explozich-v-srbsku-je-jiz-14-v-zemi-plati-statni-smutek/2914902"
-    },
-    {
-     "n": "Korea Times",
-     "u": "https://www.koreatimes.co.kr/world/20261212/a-huge-blast-at-a-serbian-explosives-factory-injures-many-forcing-evacuations"
+     "n": "BBC World",
+     "u": "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo?at_medium=RSS&at_campaign=rss"
     }
    ]
   },
   {
    "cat": "Europa",
-   "titel": "Met de trein naar Parijs voor €19, via Gent",
+   "titel": "Europese leiders vallen hard uit tegen Poetin op G20",
    "tekst": [
-    "Het Nederlandse GoVolta rijdt sinds zondag een rechtstreekse trein Amsterdam–Parijs, met tickets vanaf 19 euro. Hij stopt ook in Gent.",
-    "Het duurt wel zo'n 7 uur, ongeveer dubbel zo lang als de Eurostar. Ritten van of naar België starten vanaf 10 euro."
+    "Tijdens de G20-top in Florida hebben Europese leiders scherpe kritiek geuit op het beleid van Vladimir Poetin.",
+    "Er werd openlijk gedebatteerd over de tol van de oorlog en de nood aan diplomatie."
    ],
-   "waarom": "Een goedkope citytrip naar Parijs of Amsterdam, op een half uurtje van Kortrijk.",
+   "waarom": "Geopolitieke spanningen raken vroeg of laat ieders toekomst in Europa.",
    "bronnen": [
     {
-     "n": "Pixidia",
-     "u": "https://pixidia.com/en/govolta-paris-amsterdam-vs-eurostar-2026/"
+     "n": "Google Nieuws België",
+     "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPY2haT3FaajYzUjJKVmZmYU1qdWRnckRhRC1FN2E5cGs1eVBPYVRDbnRoRkxKVzRyZ0NfZFRTaGxqWFdCZWt0NzdpY1lHQndQZkpHZ0xoY3V0OThPTGtxMUo2Uk9UcC1WQU1QRW00WmpCT0drN3RxNVk2TU5POEFQXzlrekc1bTlreGQ3VlhvVFhMU0xRU3d5TnFmbmRZbUhNaTFocjF6a1VHSDJQRFg4ZWUwRExVdjBQT3hNd3RQZ3ltZ2dEYWMxTQ?oc=5"
     },
     {
-     "n": "IamExpat",
-     "u": "https://www.iamexpat.nl/lifestyle/lifestyle-news/new-affordable-rail-route-launch-between-amsterdam-and-paris"
+     "n": "Euronews",
+     "u": "https://www.euronews.com/2026/12/15/how-many-more-soldiers-merz-confronts-lavrov-over-ukraine-war-at-g20-summit"
     }
    ]
   },
   {
    "cat": "Geld",
-   "titel": "Nieuwe eurobiljetten: vogels of bekende Europeanen?",
+   "titel": "Warren Buffett laat overgrote deel van fortun aan goede doelen",
    "tekst": [
-    "De Europese Centrale Bank kiest tegen eind dit jaar het definitieve ontwerp voor nieuwe eurobriefjes. De keuze is tussen 'Europese cultuur' en 'rivieren en vogels'.",
-    "Je huidige biljetten blijven gewoon geldig. De nieuwe komen pas over enkele jaren in omloop."
+    "Na het overlijden van superinvesteerder Warren Buffett is bekendgemaakt wat er met zijn miljardenfortuin gebeurt.",
+    "De overgrote meerderheid gaat naar goede doelen, met daarnaast kleine extratjes voor enkele medewerkers."
    ],
-   "waarom": "Niks om om te wisselen, maar binnenkort zie je hoe je geld er straks uitziet.",
+   "waarom": "Het einde van een legendarische belegger wiens keuzes de globale economie jarenlang vormden.",
    "bronnen": [
     {
-     "n": "Euronews",
-     "u": "https://www.euronews.com/video/2026/12/15/latest-news-bulletin-december-15th-2026-midday"
+     "n": "VRT NWS",
+     "u": "https://vrtnws.be/p.y31V4bnVa"
     },
     {
-     "n": "Knab",
-     "u": "https://bieb.knab.nl/inkomsten-uitgaven/nieuwe-eurobiljetten"
+     "n": "Economie",
+     "u": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNVDRUbk5aUUhiellxb0YzU1ZETVFoRGcxMFBQRWszVzlXd3pPX0pHR2g3Y09pT1RnWjhEVE5KUl9MRUM1d1RnM1Z2S05uNFVlUExEWWlYdmt4a2ZuQk1pX1BwSXJCS0Jmb1ZiN045cEdIUUItbjZvRWZTWmo0SVVURzZNWHR0VnJVSjgzTVBaSVpoX3dhd1lxU1N3dmttelpGTXZEUkxSMFEydUJSNVFfd2QxU1RQTWs5a0JTTmtUZkI1OGpWOGEzZTFrd2NUdWNnZG80WXV0eV9wQWVMN2djM3BNNmNQTlB5bUVSWkNHdTVNak9BMGxjTVFR?oc=5"
     }
    ]
   },
   {
    "cat": "Tech",
-   "titel": "Nvidia zou AI-chipleveringen aan China stoppen",
+   "titel": "Tesla's autonome rijsysteem krijgt groen licht in hele EU",
    "tekst": [
-    "Volgens berichten stopt Nvidia met het leveren van zijn AI-chips aan China, ook de versies die wél aan de Amerikaanse regels voldeden.",
-    "De beurzen gingen lager door zorgen rond AI en cyberveiligheid. De euro staat ook op zijn laagste punt in 21 maanden tegenover de dollar."
+    "Tesla heeft officieel Europese goedkeuring gekregen voor zijn geavanceerde zelfrijdende technologie.",
+    "Het systeem mag nu overal in de Europese Unie worden ingezet, al blijven critici waken over de veiligheid."
    ],
-   "waarom": "De strijd om AI-chips bepaalt mee hoe duur laptops, gsm's en consoles worden.",
+   "waarom": "Zelfrijdende auto's komen hiermee weer een flinke stap dichter bij onze dagelijke realiteit.",
    "bronnen": [
     {
-     "n": "Newsquawk",
-     "u": "https://www.newsquawk.com/headlines/newsquawk-daily-european-opening-news---15th-december-2026"
+     "n": "Economie",
+     "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPX2FpVlBNX2ZhN1BNVjJTYVpBX1kyR2c5MGEzb2hESWk5Vm43MHZ2MjFWbUhaNTVYbnlTNkVBOEN4dzJDYjdONVhzY3VuMjdiazAydTNWVWJKOXdJVXFzWDNlU0tBUWRxSmxuUmZhVHo5RkVTQ2Q5SzNIeEFZUFNyVndBN216S0dkNUpabHQyTmRWUldyNVE?oc=5"
+    },
+    {
+     "n": "BBC World",
+     "u": "https://www.bbc.co.uk/news/articles/cmd61d5d6dvxo?at_medium=RSS&at_campaign=rss"
     }
    ]
   },
   {
    "cat": "Sport",
-   "titel": "Union walst over Mechelen, topper komt eraan",
+   "titel": "Voetballer Benito Raman opgepakt in groot gokonderzoek",
    "tekst": [
-    "Union won zondag met 0-4 bij KV Mechelen. Club Brugge klopte Westerlo met 2-1, Anderlecht won 3-0 van Charleroi.",
-    "Volgend weekend: Union tegen Club Brugge. Daarna winterstop van 28 december tot 14 januari."
+    "KV Mechelen-speler Benito Raman is door het parket opgepakt in een gerechtelijk onderzoek naar gokpraktijken.",
+    "Zijn club reageerde verrast en de voetbalbond bekijkt nu welke strenge sportieve sancties mogelijk zijn."
    ],
-   "waarom": "Union–Club is dé match om naar uit te kijken voor de winterstop.",
+   "waarom": "Als voetballiefhebber volg je dit soort schandalen in de Jupiler Pro League op de voet.",
    "bronnen": [
     {
-     "n": "Voetbalkrant",
-     "u": "https://www.voetbalkrant.com/belgie/jupiler-pro-league/kalender"
+     "n": "VRT NWS",
+     "u": "https://vrtnws.be/p.nwvm0A1OK"
     },
     {
-     "n": "Voetbalprimeur",
-     "u": "https://www.voetbalprimeur.be/nieuws/2169968/wanneer-valt-de-winterstop-in-de-jupiler-pro-league.html"
+     "n": "Google Nieuws België",
+     "u": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQRWh2ZFZOTVVLM0pHUURuNVFZT091YVNjenJHWlZjSlFMMDZJZVBxUko4aTJ6eWZVWTFqTG9jUGEySTBIVkNtLW40dl9JdGZqSG9pdzZYWFNsQkpRQk9ZMHBsS0NkS2xkbnowZ0xOMnlVd2FIQ01rdl83VnAxYldRMFFQUGE3UUNGUmtUV05BSkRNdDI2cERpOVNpVjMxWGcyVGdIWjBWSEJkcXFWRURNOVFrVnYtTExCd09sd2NkTGt6ekZ0XzVtcDcxd3RlVy1Wd3Uxd1NKX0RxQV9u?oc=5"
     }
    ]
   }
