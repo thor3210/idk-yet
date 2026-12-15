@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 
 import feedparser
 
-MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
+MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 CATS = ["België", "Dichtbij", "Wereld", "Europa", "Geld", "Tech", "Sport"]
 
 # Pas deze lijst gerust aan. Een feed die niet werkt, wordt gewoon overgeslagen.
@@ -126,7 +126,7 @@ def vraag_gemini(prompt, stop=True):
             "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"}}
     for model in MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        for poging in range(2):
+        for poging in range(4):
             try:
                 req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                              headers={"Content-Type": "application/json", "x-goog-api-key": key})
@@ -138,8 +138,8 @@ def vraag_gemini(prompt, stop=True):
                 return json.loads(tekst)
             except urllib.error.HTTPError as e:
                 log(f"  ! {model} HTTP {e.code}: {e.read().decode(errors='ignore')[:150]}")
-                if e.code in (429, 500, 503) and poging == 0:
-                    time.sleep(30)
+                if e.code in (429, 500, 503) and poging < 3:
+                    time.sleep(30 * (poging + 1))
                     continue
                 break
             except Exception as e:  # noqa: BLE001
