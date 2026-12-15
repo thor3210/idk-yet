@@ -20,6 +20,7 @@ De pagina `docs/index.html` toont dat als Instagram-achtige stories op je gsm.
 ## Aanpassen
 - Andere rubrieken of aantal verhalen: pas de tekst `PROMPT` in `generate.py` aan.
 - Ander uur: pas `cron` aan in `.github/workflows/dagelijks.yml` (tijd is in UTC).
-- Ander model: voeg een secret/variabele `GEMINI_MODEL` toe of pas `MODEL` aan.
+- Andere nieuwsbronnen: pas de lijst `FEEDS` in `generate.py` aan.
+- Andere modellen: pas `MODELS` in `generate.py` aan.
 
 Lukt een dag niet (bv. Gemini geeft rommel terug), dan blijft het nieuws van gisteren gewoon staan.
