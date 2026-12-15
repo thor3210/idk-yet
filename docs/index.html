@@ -46,12 +46,23 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 Archiv
 .tap{position:absolute;top:60px;bottom:70px;z-index:4;background:none;border:0;padding:0;cursor:pointer}
 .tap:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
 #prev{left:0;width:33%}#next{right:0;width:67%}
+.more{position:relative;z-index:6;align-self:flex-start;margin-top:14px;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--k);background:transparent;color:var(--k);font:700 15px Archivo,sans-serif;cursor:pointer}
+.more:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+#sheet{position:absolute;inset:0;z-index:20;background:var(--c,#111);color:var(--k,#fff);transform:translateY(100%);transition:transform .32s ease;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 40px)}
+#sheet.open{transform:none}
+#sheet .bar{position:sticky;top:-20px;display:flex;justify-content:space-between;align-items:center;padding:8px 0 12px;background:var(--c,#111)}
+#close{min-width:44px;min-height:44px;border-radius:99px;border:2px solid currentColor;background:transparent;color:inherit;font:700 20px Archivo,sans-serif;cursor:pointer}
+#sheet h2{font-weight:900;font-size:clamp(30px,8vw,40px);line-height:1.05;letter-spacing:-.02em;margin:8px 0 18px}
+#sheet p{margin-bottom:14px;max-width:60ch}
+#sheet h3{font-size:15px;margin:22px 0 6px}
+.lees{display:flex;align-items:center;justify-content:space-between;min-height:52px;margin-top:10px;padding:0 18px;border-radius:14px;background:var(--k);color:var(--c);font-weight:700;text-decoration:none}
 </style>
 <div id="bars"></div>
 <div id="top"><span id="ed"></span><span id="ct"></span></div>
 <div id="track" aria-live="polite"></div>
 <button class="tap" id="prev" aria-label="Vorige"></button>
 <button class="tap" id="next" aria-label="Volgende"></button>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Volledig verhaal"></div>
 </div></div>
 
 <script>
@@ -67,13 +78,14 @@ const S=D.stories;
 const cover=`<section class="s cover" style="--c:#0d0d0d;--k:#fff">
 <h1>Jouw dag in 2 minuten</h1><div class="d">${esc(D.datum)}</div>
 <ul class="toc">${S.map(s=>`<li><i style="--dot:${col(s.cat)[0]}"></i>${esc(s.titel)}</li>`).join('')}</ul>
-<div class="hint">Tik rechts of swipe om te starten →</div></section>`;
+<div class="hint">Swipe of tik rechts om te starten →<br>Interessant? Tik op Lees meer of swipe omhoog.</div></section>`;
 const end=`<section class="s cover" style="--c:#0d0d0d;--k:#fff"><h1>Dat was 't.</h1><div class="d">Morgen om 6u36 staat er een nieuwe editie klaar.</div><div class="hint">Bijgewerkt ${esc(D.bijgewerkt)}</div></section>`;
-tr.innerHTML=cover+S.map(s=>{const [c,k]=col(s.cat);return `<section class="s" style="--c:${c};--k:${k}">
+tr.innerHTML=cover+S.map((s,i)=>{const [c,k]=col(s.cat);return `<section class="s" style="--c:${c};--k:${k}">
 <span class="chip">${esc(s.cat)}</span><h2>${esc(s.titel)}</h2>
 ${s.tekst.map(p=>`<p>${esc(p)}</p>`).join('')}
 <div class="why"><b>Waarom boeit dit?</b>${esc(s.waarom)}</div>
 <div class="src">Bron: ${(s.bronnen||[]).map(b=>`<a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(b.n)}</a>`).join('')}</div>
+${(s.meer&&s.meer.length)?`<button class="more" data-i="${i}">Lees meer ↑</button>`:''}
 <div class="big">${esc(s.cat)}</div></section>`}).join('')+end;
 const n=S.length+2;
 bars.innerHTML=Array.from({length:n},()=>'<span><i></i></span>').join('');
@@ -86,8 +98,25 @@ const onScroll=()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur)
 tr.addEventListener('scroll',onScroll,{passive:true});
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
 document.getElementById('next').addEventListener('click',()=>go(cur+1));
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+document.addEventListener('keydown',e=>{if(document.getElementById('sheet').classList.contains('open'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
 paint();
+const sh=document.getElementById('sheet');
+const openS=i=>{const s=S[i];if(!s||!s.meer||!s.meer.length)return;const [c,k]=col(s.cat);sh.style.setProperty('--c',c);sh.style.setProperty('--k',k);
+const kop=['Wat is er gebeurd?','Achtergrond','Wat nu?'];
+sh.innerHTML=`<div class="bar"><span class="chip">${esc(s.cat)}</span><button id="close" aria-label="Sluiten">×</button></div><h2>${esc(s.titel)}</h2>`+
+s.meer.map((p,j)=>(kop[j]&&s.meer.length>=3?`<h3>${kop[j]}</h3>`:'')+`<p>${esc(p)}</p>`).join('')+
+`<h3>Waarom boeit dit?</h3><p>${esc(s.waarom)}</p>`+
+(s.bronnen||[]).map(b=>`<a class="lees" href="${esc(b.u)}" target="_blank" rel="noopener">Lees het origineel bij ${esc(b.n)} <span>→</span></a>`).join('');
+sh.scrollTop=0;sh.classList.add('open');document.getElementById('close').focus();};
+const closeS=()=>{sh.classList.remove('open');};
+tr.addEventListener('click',e=>{const b=e.target.closest('.more');if(b)openS(+b.dataset.i);});
+sh.addEventListener('click',e=>{if(e.target.closest('#close'))closeS();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeS();});
+let y0=null,x0=null;
+const wrap=document.getElementById('wrap');
+wrap.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;x0=e.touches[0].clientX;},{passive:true});
+wrap.addEventListener('touchend',e=>{if(y0===null)return;const dy=e.changedTouches[0].clientY-y0,dx=e.changedTouches[0].clientX-x0;
+if(Math.abs(dy)>70&&Math.abs(dy)>Math.abs(dx)*1.5){if(dy<0&&!sh.classList.contains('open')&&cur>0&&cur<=S.length)openS(cur-1);if(dy>0&&sh.classList.contains('open')&&sh.scrollTop<=0)closeS();}y0=null;},{passive:true});
 }
 run().catch(()=>{document.getElementById('track').innerHTML='<section class="s cover" style="--c:#0d0d0d;--k:#fff"><h1>Even geen nieuws</h1><div class="d">data.json kon niet geladen worden.</div></section>';});
 </script>

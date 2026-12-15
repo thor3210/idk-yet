@@ -65,7 +65,60 @@ def haal_artikels():
     return arts
 
 
-def vraag_gemini(prompt):
+def artikel_tekst(url):
+    """Haal de leesbare tekst van een artikel op (enkel als input voor Gemini, niet om te publiceren)."""
+    if not url or "news.google.com" in url:
+        return ""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 nieuws-stories"})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            html = r.read(800_000).decode("utf-8", errors="ignore")
+    except Exception:  # noqa: BLE001
+        return ""
+    html = re.sub(r"(?is)<(script|style|nav|footer|header|aside)[^>]*>.*?</\1>", " ", html)
+    paras = [re.sub(r"<[^>]+>", " ", p) for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", html)]
+    paras = [re.sub(r"\s+", " ", p).strip() for p in paras]
+    paras = [p for p in paras if len(p) > 60 and "cookie" not in p.lower()]
+    return " ".join(paras)[:3500]
+
+
+def maak_meer(stories, arts):
+    """Tweede Gemini-vraag: per verhaal een langere uitleg in eigen woorden."""
+    blokken = []
+    for i, s in enumerate(stories):
+        bron = ""
+        for nr in s.get("_ids", []):
+            bron = artikel_tekst(arts[nr]["link"])
+            if bron:
+                break
+        if not bron:
+            bron = " ".join(arts[nr]["tekst"] for nr in s.get("_ids", []))
+        blokken.append(f"### VERHAAL {i}: {s['titel']}\nKorte versie: {' '.join(s['tekst'])}\nBRONTEKST: {bron}")
+    log(f"Brontekst gevonden voor {sum('BRONTEKST: ' in b and len(b) > 600 for b in blokken)} verhalen")
+    prompt = f"""Schrijf voor elk verhaal hieronder een langere uitleg voor een student van 20,
+in het Nederlands (Vlaams), eenvoudige taal, VOLLEDIG in je eigen woorden.
+Neem nooit zinnen letterlijk over uit de brontekst. Gebruik enkel feiten die in de brontekst
+of korte versie staan; verzin niets. Weinig info? Schrijf dan minder.
+
+Per verhaal 3 alinea's van elk 40 à 70 woorden:
+1) wat er precies gebeurd is, 2) de achtergrond / context, 3) wat er nu volgt of wat het betekent.
+
+Geef JSON: {{"meer": {{"0": ["alinea 1", "alinea 2", "alinea 3"], "1": [...], ...}}}}
+
+{chr(10).join(blokken)}"""
+    try:
+        data = vraag_gemini(prompt, stop=False)
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! langere uitleg mislukt: {e}")
+        return
+    meer = (data or {}).get("meer", {})
+    for i, s in enumerate(stories):
+        m = meer.get(str(i)) or meer.get(i)
+        if isinstance(m, list) and m:
+            s["meer"] = [str(x) for x in m][:4]
+
+
+def vraag_gemini(prompt, stop=True):
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         sys.exit("GEMINI_API_KEY ontbreekt.")
@@ -92,6 +145,8 @@ def vraag_gemini(prompt):
             except Exception as e:  # noqa: BLE001
                 log(f"  ! {model}: {str(e)[:150]}")
                 break
+    if not stop:
+        return None
     sys.exit("Geen enkel model gaf een bruikbaar antwoord. Het nieuws van gisteren blijft staan.")
 
 
@@ -131,6 +186,10 @@ ARTIKELS:
             s["tekst"] = [s["tekst"]]
         ids = [i for i in s.pop("ids", []) if isinstance(i, int) and 0 <= i < len(arts)]
         s["bronnen"] = [{"n": arts[i]["bron"], "u": arts[i]["link"]} for i in ids[:2] if arts[i]["link"]]
+        s["_ids"] = ids[:2]
+    maak_meer(stories, arts)
+    for s in stories:
+        s.pop("_ids", None)
 
     out = {"datum": datum, "bijgewerkt": nu.strftime("%d/%m · %Hu%M"), "stories": stories}
     with open("docs/data.json", "w", encoding="utf-8") as f:
