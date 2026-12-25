@@ -122,40 +122,47 @@ def artikel_tekst(url):
 
 
 def maak_meer(stories, arts):
-    """Tweede Gemini-vraag: per verhaal een langere uitleg in eigen woorden."""
-    blokken = []
-    for i, s in enumerate(stories):
-        bron = ""
-        for nr in s.get("_ids", []):
-            bron = artikel_tekst(arts[nr]["link"])
-            if bron:
-                break
-        if not bron:
-            bron = " ".join(arts[nr]["tekst"] for nr in s.get("_ids", []))
-        blokken.append(f"### VERHAAL {i}: {s['titel']}\nKorte versie: {' '.join(s['tekst'])}\nBRONTEKST: {bron}")
-    log(f"Brontekst gevonden voor {sum('BRONTEKST: ' in b and len(b) > 600 for b in blokken)} verhalen")
-    prompt = f"""Schrijf voor elk verhaal hieronder een langere uitleg voor een student van 20,
-in het Nederlands (Vlaams), eenvoudige taal, VOLLEDIG in je eigen woorden.
+    """Per verhaal een langere uitleg in eigen woorden, in groepjes van 5 (kortere antwoorden = minder fouten)."""
+    for start in range(0, len(stories), 5):
+        groep = list(enumerate(stories))[start:start + 5]
+        blokken = []
+        for i, s in groep:
+            bron = ""
+            for nr in s.get("_ids", []):
+                bron = artikel_tekst(arts[nr]["link"])
+                if bron:
+                    break
+            if not bron:
+                bron = " ".join(arts[nr]["tekst"] for nr in s.get("_ids", []))
+            blokken.append(f"### VERHAAL {i}: {s['titel']}\nKorte versie: {' '.join(s['tekst'])}\nBRONTEKST: {bron}")
+        prompt = f"""Schrijf voor elk verhaal hieronder een langere uitleg voor een student van 20,
+in het Nederlands (Vlaams), eenvoudige en levendige taal, VOLLEDIG in je eigen woorden.
 Neem nooit zinnen letterlijk over uit de brontekst. Gebruik enkel feiten die in de brontekst
 of korte versie staan; verzin niets. Weinig info? Schrijf dan minder.
 
 Per verhaal 3 alinea's van elk 40 à 70 woorden:
 1) wat er precies gebeurd is, 2) de achtergrond / context, 3) wat er nu volgt of wat het betekent.
 
-Geef JSON: {{"meer": {{"0": ["alinea 1", "alinea 2", "alinea 3"], "1": [...], ...}}}}
+Geef JSON met het verhaalnummer als sleutel, bijvoorbeeld:
+{{"meer": {{"{groep[0][0]}": ["alinea 1", "alinea 2", "alinea 3"]}}}}
 
 {chr(10).join(blokken)}"""
-    try:
         data = vraag_gemini(prompt, stop=False)
-    except Exception as e:  # noqa: BLE001
-        log(f"  ! langere uitleg mislukt: {e}")
-        return
-    meer = (data or {}).get("meer", {})
-    for i, s in enumerate(stories):
-        m = meer.get(str(i)) or meer.get(i)
-        if isinstance(m, list) and m:
-            s["meer"] = [str(x) for x in m][:4]
-
+        meer = data.get("meer", data) if isinstance(data, dict) else data
+        if isinstance(meer, list):  # soms een lijst in plaats van een woordenboek
+            meer = {str(i): m for (i, _), m in zip(groep, meer)}
+        if not isinstance(meer, dict):
+            log(f"  ! langere uitleg: onverwacht antwoord ({type(data).__name__})")
+            continue
+        for i, s in groep:
+            m = meer.get(str(i)) or meer.get(f"VERHAAL {i}")
+            if isinstance(m, dict):
+                m = list(m.values())
+            if isinstance(m, str):
+                m = [x for x in m.split("\n") if x.strip()]
+            if isinstance(m, list) and m:
+                s["meer"] = [str(x) for x in m][:4]
+    log(f"Langere uitleg voor {sum(1 for s in stories if s.get('meer'))} van {len(stories)} verhalen")
 
 def vraag_gemini(prompt, stop=True):
     key = os.environ.get("GEMINI_API_KEY", "").strip()
