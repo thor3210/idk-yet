@@ -29,9 +29,9 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 Archiv
 .why b{display:block;font-size:14px;margin-bottom:2px}
 .src{margin-top:14px;font-size:13px;opacity:.85;position:relative;z-index:3}
 .src a{color:inherit;margin-right:12px}
-.cover h1{font-weight:900;font-size:clamp(52px,15vw,76px);line-height:.95;letter-spacing:-.03em;margin-top:auto}
+.cover h1{font-weight:900;font-size:clamp(44px,13vw,72px);line-height:.95;letter-spacing:-.03em;margin-top:auto}
 .cover .d{font-size:20px;font-weight:500;margin:14px 0 26px}
-.toc{list-style:none;padding:0;display:grid;gap:8px;margin-bottom:auto;font-size:16px}
+.cover{overflow-y:auto}.toc{list-style:none;padding:0;display:grid;gap:6px;margin-bottom:auto;font-size:15px;line-height:1.35}
 .toc li{display:flex;gap:10px;align-items:baseline}
 .toc i{font-style:normal;width:10px;height:10px;border-radius:3px;background:var(--dot);flex:none;transform:translateY(1px)}
 .hint{font-size:14px;opacity:.7;margin-top:22px}
@@ -68,7 +68,7 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 Archiv
 <script>
 
 
-const C={"België":["#ffd23f","#111"],"Dichtbij":["#ff8a3d","#111"],"Wereld":["#e8352b","#fff"],"Europa":["#1f47ff","#fff"],"Geld":["#f2efe6","#111"],"Tech":["#151515","#7cf2ff"],"Sport":["#0e8f4f","#fff"]};
+const C={"België":["#ffd23f","#111"],"Dichtbij":["#ff8a3d","#111"],"Wereld":["#e8352b","#fff"],"Europa":["#1f47ff","#fff"],"Samenleving":["#ff5fa2","#111"],"Cultuur & Media":["#6f2cff","#fff"],"Geld":["#f2efe6","#111"],"Tech":["#151515","#7cf2ff"],"Sport":["#0e8f4f","#fff"]};
 const col=c=>C[c]||["#222","#fff"];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 async function run(){
@@ -79,7 +79,7 @@ const cover=`<section class="s cover" style="--c:#0d0d0d;--k:#fff">
 <h1>Jouw dag in 2 minuten</h1><div class="d">${esc(D.datum)}</div>
 <ul class="toc">${S.map(s=>`<li><i style="--dot:${col(s.cat)[0]}"></i>${esc(s.titel)}</li>`).join('')}</ul>
 <div class="hint">Swipe of tik rechts om te starten →<br>Interessant? Tik op Lees meer of swipe omhoog.</div></section>`;
-const end=`<section class="s cover" style="--c:#0d0d0d;--k:#fff"><h1>Dat was 't.</h1><div class="d">Morgen om 6u36 staat er een nieuwe editie klaar.</div><div class="hint">Bijgewerkt ${esc(D.bijgewerkt)}</div></section>`;
+const end=`<section class="s cover" style="--c:#0d0d0d;--k:#fff"><h1>Dat was 't.</h1><div class="d">Morgen vroeg staat er een nieuwe editie klaar.</div><div class="hint">Bijgewerkt ${esc(D.bijgewerkt)}</div></section>`;
 tr.innerHTML=cover+S.map((s,i)=>{const [c,k]=col(s.cat);return `<section class="s" style="--c:${c};--k:${k}">
 <span class="chip">${esc(s.cat)}</span><h2>${esc(s.titel)}</h2>
 ${s.tekst.map(p=>`<p>${esc(p)}</p>`).join('')}

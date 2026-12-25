@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 import feedparser
 
 MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
-CATS = ["België", "Dichtbij", "Wereld", "Europa", "Geld", "Tech", "Sport"]
+CATS = ["België", "Dichtbij", "Wereld", "Europa", "Samenleving", "Cultuur & Media", "Geld", "Tech", "Sport"]
 
 # Pas deze lijst gerust aan. Een feed die niet werkt, wordt gewoon overgeslagen.
 FEEDS = [
@@ -25,6 +25,8 @@ FEEDS = [
     ("Regio", "https://news.google.com/rss/search?q=Kortrijk+OR+%22West-Vlaanderen%22+OR+Gent+when:1d&hl=nl&gl=BE&ceid=BE:nl"),
     ("Economie", "https://news.google.com/rss/search?q=economie+OR+prijzen+OR+koopkracht+when:1d&hl=nl&gl=BE&ceid=BE:nl"),
     ("Sporza", "https://sporza.be/nl.rss.xml"),
+    ("Cultuur & media", "https://news.google.com/rss/search?q=film+OR+muziek+OR+serie+OR+influencer+OR+game+OR+PlayStation+when:1d&hl=nl&gl=BE&ceid=BE:nl"),
+    ("Samenleving", "https://news.google.com/rss/search?q=jongeren+OR+studenten+OR+school+when:1d&hl=nl&gl=BE&ceid=BE:nl"),
     ("Tweakers", "https://feeds.feedburner.com/tweakers/mixed"),
     ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
     ("Euronews", "https://www.euronews.com/rss?level=theme&name=news"),
@@ -62,7 +64,44 @@ def haal_artikels():
                          "tekst": re.sub(r"\s+", " ", samenvatting).strip(), "link": it.get("link", "")})
             n += 1
         log(f"  {naam}: {n} artikels")
+    haal_nwsnwsnws(arts)
     return arts
+
+
+NWS_HOME = "https://www.vrt.be/nwsnwsnws/nl"
+
+
+def haal_nwsnwsnws(arts, max_posts=15):
+    """Haal de recente posts van nws.nws.nws (VRT NWS voor jongeren) op: geen RSS, dus via de site."""
+    try:
+        req = urllib.request.Request(NWS_HOME, headers={"User-Agent": "Mozilla/5.0 nieuws-stories"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            html = r.read().decode("utf-8", errors="ignore")
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! nws.nws.nws overgeslagen: {e}")
+        return
+    gisteren = (nu - timedelta(days=2)).strftime("%Y/%m/%d")
+    links = []
+    for m in re.finditer(r'(/nwsnwsnws/nl/post/(\d{4}/\d{2}/\d{2})/[^"\'?#\s<>]+?/?)(?=["\'?#\s<>])', html):
+        url, dag = "https://www.vrt.be" + m.group(1), m.group(2)
+        if dag >= gisteren and url not in links:
+            links.append(url)
+    n = 0
+    for url in links[:max_posts]:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 nieuws-stories"})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                page = r.read(600_000).decode("utf-8", errors="ignore")
+        except Exception:  # noqa: BLE001
+            continue
+        def meta(prop):
+            mm = re.search(r'<meta[^>]+(?:property|name)="%s"[^>]+content="([^"]*)"' % prop, page)
+            return re.sub(r"\s+", " ", mm.group(1)).strip() if mm else ""
+        titel = meta("og:title") or url.rstrip("/").split("/")[-1]
+        tekst = meta("og:description")
+        arts.append({"id": len(arts), "bron": "nws.nws.nws", "titel": titel, "tekst": tekst[:300], "link": url})
+        n += 1
+    log(f"  nws.nws.nws: {n} posts")
 
 
 def artikel_tekst(url):
@@ -151,6 +190,13 @@ def vraag_gemini(prompt, stop=True):
 
 
 def main():
+    try:
+        with open("docs/data.json", encoding="utf-8") as f:
+            if json.load(f).get("datum") == datum and os.environ.get("FORCE") != "1":
+                log("Het nieuws van vandaag staat er al, niets te doen.")
+                return
+    except Exception:  # noqa: BLE001
+        pass
     arts = haal_artikels()
     if len(arts) < 10:
         sys.exit("Te weinig artikels gevonden.")
@@ -159,11 +205,18 @@ def main():
 een student van 20 uit Kortrijk (België) die dit 's ochtends op zijn gsm leest.
 
 Hieronder staan de artikels van het afgelopen etmaal, elk met een nummer.
-Kies er de 8 à 10 belangrijkste, ongeveer:
-2 à 3 België, 1 Dichtbij (Kortrijk/West-Vlaanderen/Gent, alleen als er iets is),
-2 Wereld, 1 Europa, 1 Geld, 1 Tech, 1 Sport (vooral Belgisch voetbal).
-Voeg artikels over hetzelfde onderwerp samen. Blijf neutraal bij politiek.
-Schrijf in het Nederlands (Vlaams), eenvoudige taal, in je eigen woorden.
+Kies er 12 à 15 uit, ongeveer:
+3 België, 1 Dichtbij (Kortrijk/West-Vlaanderen/Gent, alleen als er iets is),
+2 Wereld, 1 Europa, 2 Samenleving (wat jongeren raakt: school, werk, sociale media, opvallende verhalen),
+2 Cultuur & Media (films, series, muziek, games, influencers, overlijdens van bekende mensen),
+1 Geld, 1 Tech, 1 à 2 Sport (vooral Belgisch voetbal).
+Artikels van "nws.nws.nws" (het jongerennieuws van VRT NWS) zijn extra relevant: neem de
+interessantste daarvan zeker mee. Voeg artikels over hetzelfde onderwerp samen. Blijf neutraal bij politiek.
+
+Schrijf in de stijl van nws.nws.nws: in het Nederlands (Vlaams), eenvoudig, direct en levendig,
+alsof je het aan een leeftijdsgenoot uitlegt, in je eigen woorden.
+Koppen zijn kort en pakkend; mag een vraag of een opvallend detail zijn ("Wie was Clint Eastwood?"),
+maar nooit misleidend of clickbait. De eerste alinea vertelt meteen het nieuws.
 
 Geef JSON: {{"stories": [{{
   "cat": een van {CATS},

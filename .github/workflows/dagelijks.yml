@@ -2,7 +2,11 @@ name: Dagelijkse nieuws-stories
 
 on:
   schedule:
-    - cron: "36 5 * * *"   # 06u36 Belgische wintertijd (07u36 in de zomer)
+    # GitHub start geplande runs vaak uren te laat, dus: drie pogingen vroeg in de nacht.
+    # Het script stopt meteen als het nieuws van vandaag er al staat.
+    - cron: "17 2 * * *"
+    - cron: "47 3 * * *"
+    - cron: "23 5 * * *"
   workflow_dispatch:        # knop "Run workflow" om zelf te starten
 
 permissions:
@@ -20,6 +24,7 @@ jobs:
       - run: python generate.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
       - name: Opslaan
         run: |
           git config user.name "nieuws-bot"
